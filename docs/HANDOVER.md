@@ -16,7 +16,7 @@ Optional checks (need Chrome; set `CHROME_PATH` if it is not at `/usr/bin/google
 
 ## Host: GitHub Pages
 
-`.github/workflows/deploy.yml` builds `main` and publishes `dist` on every merge, and again every day at 00:05 IST so the site moves to Live and Over on the fest dates.
+`.github/workflows/publish.yml` builds `main` and publishes `dist` on every merge, and again every day at 00:05 IST so the site moves to Live and Over on the fest dates.
 
 A private repository needs a paid GitHub plan for Pages (Pro for a personal account, Team for an organisation). The published site is public either way.
 
@@ -25,7 +25,7 @@ A private repository needs a paid GitHub plan for Pages (Pro for a personal acco
 1. Settings, Pages: set Source to **GitHub Actions**.
 2. Same screen: set Custom domain to `mdiimperium.com` and save. No `CNAME` file is needed.
 3. At the domain's DNS provider, remove the old site's records for `@` and `www`, then add the records below. Leave mail records (`MX`, `TXT`) alone.
-4. Settings, Secrets and variables, Actions, Variables: add `SITE_LIVE` = `true`. Then run Actions, Deploy, "Run workflow".
+4. Settings, Secrets and variables, Actions, Variables: add `SITE_LIVE` = `true`. Then run Actions, Publish website, "Run workflow".
 5. When the certificate is ready (up to 24 hours), tick **Enforce HTTPS** in Settings, Pages.
 6. Run the checks in "Check after going live" below.
 

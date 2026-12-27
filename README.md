@@ -25,7 +25,7 @@ public/                  files served as is: favicon, share image, robots, _redi
 content-fixtures/        sample data to test every page state (never shipped)
 scripts/                 link, accessibility and overflow checks; preview helper
 docs/                    how to run it (see below)
-.github/workflows/       CI on every PR, deploy to GitHub Pages on merge and daily, so the stage flips by itself
+.github/workflows/       publish.yml: checks every PR, publishes to GitHub Pages on merge and daily, so the stage flips by itself
 ```
 
 ## Skin

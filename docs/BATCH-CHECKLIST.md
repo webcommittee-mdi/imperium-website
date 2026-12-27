@@ -4,7 +4,7 @@ Target: under 30 minutes from data in hand to live.
 
 1. Owner team sends data in the agreed sheet tab (events, artists or sponsors).
 2. Create a branch, edit the JSON, add images, open a pull request.
-3. Checks run automatically: schema, build, links, accessibility, fixtures.
+3. Checks run automatically: schema, build, links, accessibility, layout.
 4. Open the preview link. Check the 3 pages the batch touches, at desktop and phone width.
 5. Approver merges. GitHub Pages deploys in a few minutes.
 6. Rollback: revert the pull request.

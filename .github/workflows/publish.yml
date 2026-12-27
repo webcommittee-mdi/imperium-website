@@ -1,0 +1,59 @@
+# The only workflow in this repository.
+#   Pull request      builds the site and checks links, accessibility and layout. Publishes nothing.
+#   Push to main      builds the site, then publishes it on GitHub Pages.
+#   Daily, 00:05 IST  publishes again, so the site moves to Live and Over on the fest dates.
+# Publishing stays off until the repository variable SITE_LIVE is true. Setup: docs/HANDOVER.md.
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '35 18 * * *' # 18:35 UTC = 00:05 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # No daily runs while the site is not live.
+    if: github.event_name != 'schedule' || vars.SITE_LIVE == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Build (fails on missing or wrong content)
+        run: npm run build
+      - name: Check types, links, accessibility and layout
+        if: github.event_name == 'pull_request'
+        run: npm run types && npm run check
+      - name: Pack the site for publishing
+        if: vars.SITE_LIVE == 'true' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: vars.SITE_LIVE == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
