@@ -1,0 +1,218 @@
+/* C&D layer: REC mode, viewfinder frame, and later floating nav, credits, opener.
+   Colours, fonts, sizes and durations come from the token file. Replaceable as one file. */
+
+/* REC HUD: bottom-right, clear of the left edge where text starts. Mono 12px, text colour (never red text; the dot is red) */
+.rec-hud{position:fixed;right:max(var(--gutter,20px),18px);bottom:var(--space-5,24px);z-index:80;display:flex;align-items:center;gap:var(--space-3,12px);font:700 var(--size-label)/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c-text);background:var(--c-canvas);padding:7px 10px;border-radius:var(--radius);pointer-events:none}
+.rec-hud b{width:9px;height:9px;border-radius:50%;background:var(--c-primary)}
+.rec-hud span{color:var(--c-text)}
+.rec-hud em{font-style:normal}
+@media (prefers-reduced-motion:no-preference){.rec-hud b{animation:rec 1.4s steps(1) infinite}}
+body:has(dialog[open]) .rec-hud{display:none}
+
+/* Viewfinder frame: four corner marks on the whole viewport */
+.vf-page{position:fixed;inset:10px;z-index:79;pointer-events:none}
+.vf-page i{position:absolute;width:22px;height:22px;border:0 solid rgba(242,239,232,.55)}
+.vf-page .tl{top:0;left:0;border-top-width:1.5px;border-left-width:1.5px}
+.vf-page .tr{top:0;right:0;border-top-width:1.5px;border-right-width:1.5px}
+.vf-page .bl{bottom:0;left:0;border-bottom-width:1.5px;border-left-width:1.5px}
+.vf-page .br{bottom:0;right:0;border-bottom-width:1.5px;border-right-width:1.5px}
+@media (max-width:640px){.vf-page{inset:6px}.vf-page i{width:14px;height:14px}}
+body:has(dialog[open]) .vf-page{display:none}
+/* hero draws its own frame, so its corners stay and the page frame hides while the hero is the whole screen is not needed */
+
+
+/* Floating pill nav: a rounded bar that floats over the page, hairline border, blurred surface */
+[data-skin=digital] .site-header{background:transparent;backdrop-filter:none;border-bottom:0;pointer-events:none}
+[data-skin=digital] .site-header .container.bar{pointer-events:auto;position:relative;margin:var(--space-3) auto 0;width:calc(100% - 2 * var(--gutter));max-width:var(--container-max);height:64px;padding:0 var(--space-3) 0 var(--space-5);background:rgba(25,25,25,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--c-line);border-radius:var(--radius-pill,999px)}
+[data-skin=digital] .site-header .btn{border-radius:var(--radius-pill,999px)}
+[data-skin=digital] .nav .btn{padding:12px 22px;min-height:44px;font-size:16px}
+[data-skin=digital] .site-header .logo-link img{height:44px}
+[data-skin=digital] .menu-toggle{border-radius:var(--radius-pill,999px);padding:8px 18px}
+@media (max-width:1240px){
+  [data-skin=digital] .nav{top:calc(100% + var(--space-2));left:0;right:0;border:1px solid var(--c-line);border-radius:var(--radius);background:var(--c-surface);padding:var(--space-3) var(--space-5) var(--space-5)}
+}
+@media (max-width:860px){[data-skin=digital] .site-header .container.bar{height:56px;width:calc(100% - 24px);padding:0 var(--space-2) 0 var(--space-4)}[data-skin=digital] .site-header .logo-link img{height:36px}}
+
+/* Event poster hover: title slides, arrow appears, deep red wipe (already on the row) */
+[data-skin=digital] a.ev::after{display:block!important;content:"\2192";position:absolute;inset:50% 0 auto auto;background:none;width:auto;height:auto;transform:translate(-8px,-50%);opacity:0;font:400 var(--size-heading)/1 var(--font-display);color:var(--c-text)}
+[data-skin=digital] a.ev{padding-right:var(--space-8)}
+[data-skin=digital] a.ev:hover::after,[data-skin=digital] a.ev:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+[data-skin=digital] a.ev h3{transition:transform var(--dur-base) var(--ease-out)}
+[data-skin=digital] a.ev:hover h3,[data-skin=digital] a.ev:focus-visible h3{transform:translateX(var(--space-3))}
+@media (prefers-reduced-motion:no-preference){[data-skin=digital] a.ev::after{transition:opacity var(--dur-base),transform var(--dur-base) var(--ease-out)}}
+@media (prefers-reduced-motion:reduce){[data-skin=digital] a.ev:hover h3,[data-skin=digital] a.ev:focus-visible h3{transform:none}}
+
+/* End credits: slow roll, role in mono, name in display. Static list under reduced motion */
+
+/* Stickers: decorative halftone graphics, rotated, overlapping section edges, never behind text */
+.stk{position:absolute;z-index:3;height:auto;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));transform:translate3d(var(--tx,0px),calc(var(--ty,0px) + var(--py,0px)),0) rotate(var(--rot,0deg)) rotateX(var(--tiltx,0deg)) rotateY(var(--tilty,0deg)) scale(var(--sc,1));transform-origin:50% 60%}
+@media (hover:hover) and (pointer:fine){.stk{cursor:grab;touch-action:none}.stk.peeled{cursor:grabbing;--sc:1.1;filter:drop-shadow(0 22px 26px rgba(0,0,0,.6))}}
+@media (hover:none),(pointer:coarse){.stk{pointer-events:none}}
+.hero-grid{position:relative}
+.tk-stk{right:3%;bottom:calc(50% + 118px);--rot:9deg}
+.page-hero{position:relative}
+.ph-stk-1{right:9%;bottom:-34px;--rot:-9deg}
+.ph-stk-2{right:22%;bottom:-22px;--rot:7deg}
+@media (max-width:1000px){.tk-stk{display:none}}
+@media (max-width:860px){.ph-stk{display:none}}
+@media (prefers-reduced-motion:no-preference){.stk{transition:transform var(--dur-base) var(--ease-out),filter var(--dur-base)}.stk.dragging{transition:none}.stk.dropped{animation:sticker-drop 450ms var(--ease-out)}}
+@keyframes sticker-drop{0%{--sc:1.1}40%{transform:translate3d(var(--tx,0px),calc(var(--ty,0px) + var(--py,0px) + 6px),0) rotate(var(--rot,0deg)) scale(.96)}100%{}}
+
+/* Scene transition: shutter plus a short film-burn flash on the new page */
+@keyframes burn-in{0%{filter:brightness(2.6) sepia(1) saturate(2.2) hue-rotate(-18deg)}60%{filter:brightness(1.35) sepia(.4)}100%{filter:none}}
+::view-transition-new(root){animation:420ms var(--ease-out) 280ms both shutter-in,var(--dur-base) var(--ease-out) 280ms both burn-in}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* Film countdown opener: first visit per session, home only, injected by script, skippable */
+.opener{position:fixed;inset:0;z-index:200;background:var(--c-canvas);display:grid;place-items:center;overflow:hidden}
+.opener .half{position:absolute;left:0;right:0;height:50%;background:var(--c-canvas);z-index:0;transition:transform var(--dur-base) var(--ease-out)}
+.opener .half.t{top:0}.opener .half.b{bottom:0}
+.opener.go .half.t{transform:translateY(-101%)}.opener.go .half.b{transform:translateY(101%)}
+.opener .ring{position:relative;z-index:1;width:min(62vmin,420px);aspect-ratio:1;border:2px solid var(--c-text);border-radius:50%;display:grid;place-items:center;transition:opacity var(--dur-base)}
+.opener.go .ring,.opener.go .skip-op{opacity:0}
+.opener .ring::before,.opener .ring::after{content:"";position:absolute;background:rgba(242,239,232,.35)}
+.opener .ring::before{left:-12%;right:-12%;top:50%;height:1px}
+.opener .ring::after{top:-12%;bottom:-12%;left:50%;width:1px}
+.opener .num{font:var(--weight-display) min(40vmin,280px)/1 var(--font-display);color:var(--c-text);animation:op-pop .4s steps(1) both}
+.opener .tag{position:absolute;z-index:1;left:0;right:0;bottom:12vh;text-align:center;font:400 var(--size-label)/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--c-text)}
+.opener .skip-op{position:absolute;z-index:3;right:var(--gutter,20px);top:var(--space-5);font:700 var(--size-label)/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c-text);background:transparent;border:1px solid var(--c-border-strong);padding:10px 14px;border-radius:var(--radius);cursor:pointer}
+.opener .skip-op:focus-visible{outline:3px solid var(--c-gold);outline-offset:3px}
+@keyframes op-pop{0%{opacity:0;transform:scale(1.12)}20%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(.97)}}
+
+/* ===== Quick fixes ===== */
+/* Hero headline: three lines at any width, sized from its own column and the viewport height */
+[data-skin=digital] .hero-copy{container-type:inline-size}
+[data-skin=digital] .hero h1{font-size:min(var(--size-hero),19cqi,17vh)}
+@media (max-width:860px){[data-skin=digital] .hero h1{font-size:min(var(--size-hero),21cqi)}}
+
+/* Home events: one strip until real events exist */
+.lineup-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3) var(--space-6);padding:var(--space-6) 0;border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(242,239,232,.08) 22px 34px) 0 var(--space-3)/100% 10px no-repeat}
+.lineup-strip .d{font:var(--weight-display) var(--size-heading)/1 var(--font-display);text-transform:uppercase;color:var(--c-text)}
+.lineup-strip .by{font:400 var(--size-label)/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c-text)}
+
+/* Floating nav: denser surface, shrinks once the page scrolls */
+[data-skin=digital] .site-header .container.bar{background:rgba(25,25,25,.94);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);transition:height var(--dur-base) var(--ease-out),margin var(--dur-base) var(--ease-out),box-shadow var(--dur-base)}
+[data-skin=digital] .site-header .logo-link img{transition:height var(--dur-base) var(--ease-out)}
+.site-header.scrolled .container.bar{height:52px!important;margin-top:var(--space-2)!important;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.site-header.scrolled .logo-link img{height:34px!important}
+.site-header.scrolled .nav .btn{min-height:38px;padding:8px 18px}
+.rec-hud{z-index:81}
+
+/* Reduced motion: no ticker, no grain, no sweep, no opener, no roll */
+@media (prefers-reduced-motion:reduce){
+  body::after,.grain::after{display:none}
+  .ticker .tk,.opener{animation:none!important}
+  .opener{display:none!important}
+  .site-header .container.bar,.site-header .logo-link img{transition:none}
+}
+body.hero-in .rec-hud{opacity:0;transition:opacity var(--dur-base)}
+
+/* ===== Lit-screen hero (art round 2, move 1) =====
+   Black and red duotone, projector flicker, slow red light sweep. All values from tokens.
+   Photo slot: theme tokens media.hero / media.heroSmall. A real still or a loop poster drops in with no code change. */
+.hero-photo{background:radial-gradient(70% 90% at 78% 40%,color-mix(in srgb,var(--grade-red) 38%,transparent),transparent 70%),linear-gradient(120deg,var(--c-canvas),var(--c-deep-red) 140%)}
+.hero-photo::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:.55;background:radial-gradient(50% 70% at 82% 38%,color-mix(in srgb,var(--burn-a) 32%,transparent),transparent 70%)}
+@media (prefers-reduced-motion:no-preference){
+  .hero-photo{animation:projector-flicker var(--flicker-time,8s) linear infinite}
+  .hero-photo::before{opacity:1;background:linear-gradient(100deg,transparent 38%,color-mix(in srgb,var(--burn-a) 34%,transparent) 50%,transparent 62%) 0 0/260% 100% no-repeat;animation:light-sweep var(--sweep-time,9s) ease-in-out infinite}
+}
+@keyframes projector-flicker{0%,100%{opacity:1}6%{opacity:var(--flicker-opacity,.96)}9%{opacity:1}34%{opacity:1}36%{opacity:var(--flicker-opacity,.96)}38%{opacity:.985}41%{opacity:1}72%{opacity:1}74%{opacity:var(--flicker-opacity,.96)}77%{opacity:1}}
+@keyframes light-sweep{0%{background-position:130% 0}60%,100%{background-position:-30% 0}}
+
+/* ===== Day reel (art round 2, move 2) =====
+   Desktop with motion: the section pins and scroll advances the three day frames, REC timecode follows scroll,
+   a red cue mark flashes at each cut. Phone and reduced motion: plain stacked frames, nothing pinned. */
+.reel .spr{display:block!important;height:22px;background:radial-gradient(var(--c-canvas) 0 3px,transparent 3.5px) 0 50%/30px 22px repeat-x var(--c-surface);border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);--reel-sprocket:var(--c-canvas)}
+.reel .spr{background:linear-gradient(90deg,transparent 0 9px,var(--c-canvas) 9px 21px,transparent 21px 30px) 0 50%/30px 10px repeat-x,var(--c-surface)}
+.reel .frame .sc{position:absolute;top:24px;right:24px;font:700 var(--size-label)/1 var(--font-mono);letter-spacing:.14em;color:var(--c-text)}
+.reel-hud{display:none}
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){
+  [data-skin=digital] .reel-pin{height:200vh!important;position:relative}
+  [data-skin=digital] .reel-stick{position:sticky!important;top:calc((100vh - min(66vh,600px))/2)}
+  [data-skin=digital] .reel-stick .frame{min-height:min(66vh,600px)}
+  .reel-pin .reel-hud{display:flex;align-items:center;gap:var(--space-3);position:absolute;top:calc(22px + var(--space-5));left:var(--gutter);z-index:4;font:700 var(--size-label)/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c-text)}
+  .reel-hud b{width:9px;height:9px;border-radius:50%;background:var(--c-primary);animation:rec 1.4s steps(1) infinite}
+  .reel-hud em{font-style:normal}
+  .reel-hud .cue{position:absolute;left:calc(100vw - 2 * var(--gutter) - 56px);top:0;width:18px;height:18px;border-radius:50%;background:var(--c-primary);opacity:0}
+  .reel.cut .reel-hud .cue{animation:cue-flash 600ms steps(2) 1}
+  .reel-pin .frame .d{margin-top:var(--space-6)}
+}
+@keyframes cue-flash{0%{opacity:1;transform:scale(1.6)}50%{opacity:0}100%{opacity:1;transform:scale(1)}}
+@media (min-width:861px) and (prefers-reduced-motion:no-preference){.reel.cut .frame.open{animation:cut-in var(--dur-base) var(--ease-out)}@keyframes cut-in{from{filter:brightness(1.8)}to{filter:none}}}
+body.reel-on .rec-hud{opacity:0}
+
+/* ===== Poster hover (art round 2, move 3) =====
+   Hover or keyboard focus on an event row floats its poster beside the title. Generated type poster until a real
+   poster image path (events.json posterUrl) exists. Touch screens skip the preview. */
+.poster.gen{display:none}
+@media (hover:hover) and (pointer:fine){
+  [data-skin=digital] a.ev .poster{display:flex!important;position:absolute;left:54%;top:50%;width:190px;aspect-ratio:3/4;z-index:6;pointer-events:none;opacity:0;transform:translateY(-50%) rotate(5deg) scale(.92);box-shadow:0 18px 40px rgba(0,0,0,.55);overflow:hidden;background:var(--c-surface)}
+  [data-skin=digital] a.ev:hover .poster,[data-skin=digital] a.ev:focus-visible .poster{opacity:1;transform:translateY(-50%) rotate(-3deg) scale(1)}
+  [data-skin=digital] a.ev .poster img{width:100%;height:100%;object-fit:cover}
+  [data-skin=digital] a.ev .poster.gen{flex-direction:column;justify-content:space-between;padding:var(--space-4);color:#fff;background:radial-gradient(circle,rgba(9,9,9,.5) 1.3px,transparent 1.8px) 0 0/7px 7px,linear-gradient(180deg,var(--c-primary) 0%,var(--c-primary) 55%,var(--c-deep-red) 130%)}
+  .poster.gen .pg-d,.poster.gen .pg-c{font:700 var(--size-label)/1.2 var(--font-mono);letter-spacing:.14em;text-transform:uppercase}
+  .poster.gen .pg-n{font:var(--weight-display) clamp(2rem,3vw,2.75rem)/.95 var(--font-display);text-transform:uppercase;letter-spacing:.01em;text-shadow:0 2px 0 rgba(9,9,9,.35);overflow-wrap:anywhere}
+}
+@media (prefers-reduced-motion:no-preference){[data-skin=digital] a.ev .poster{transition:opacity var(--dur-base),transform var(--dur-base) var(--ease-out)}}
+@media (prefers-reduced-motion:reduce){[data-skin=digital] a.ev .poster{transition:none}}
+
+/* row wipe: keep the deep red gradient on hover (the base a.ev:hover colour would otherwise reset it) */
+[data-skin=digital] a.ev:hover,[data-skin=digital] a.ev:focus-visible{background:linear-gradient(90deg,var(--c-deep-red),var(--c-deep-red)) 0 0/100% 100% no-repeat}
+
+/* ===== Sticker motion (art round 2, move 4) =====
+   Three parallax depths on scroll, pointer tilt, peel-and-drop drag (mouse and pen only). Never on touch. Max count from token --sticker-max. */
+.stk[data-depth="1"]{z-index:3}.stk[data-depth="3"]{z-index:5}
+.site-footer{position:relative}
+.footer-stk{right:6%;bottom:calc(var(--space-9) + var(--space-6));--rot:-8deg}
+/* keep the fixed REC HUD off the end of the footer */
+@media (max-width:860px){.footer-stk{display:none}}
+
+/* ===== REC HUD layout ===== */
+.rec-hud{pointer-events:none}
+.rec-hud>span{display:flex;align-items:center;gap:var(--space-3)}
+/* phones: no HUD, so nothing covers the text */
+@media (max-width:640px){.rec-hud{display:none}}
+
+/* End credits: the whole footer is one centred roll. Auto-scrolls, pauses on hover/focus, scrolls by hand, links stay live. */
+.end-credits{position:relative;margin:var(--space-6) 0 var(--space-4);border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);-webkit-mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.credits-scroll{height:clamp(300px,44vh,420px);overflow-y:auto;scrollbar-width:none;overscroll-behavior:auto;outline-offset:-3px;touch-action:pan-y}
+.credits-scroll::-webkit-scrollbar{display:none}
+.credits-set{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--space-7);padding:var(--space-8) 0}
+.credits-set .logo-link img{width:min(420px,70vw);height:auto}
+.credits-set .tag,.credits-set .strap{margin:0}
+.credits-set h2{font:400 var(--size-label)/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--c-text-muted);margin:0 0 var(--space-3)}
+.credits-set ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2)}
+.credits-set section a{font:var(--weight-display) clamp(1.75rem,3.4vw,2.75rem)/1.15 var(--font-display);text-transform:uppercase;letter-spacing:.02em;color:var(--c-text);text-decoration:none;display:inline-block;padding:2px 6px}
+.credits-set section a:hover,.credits-set section a:focus-visible{color:var(--c-primary)}
+.credits-set .cr li{font:var(--weight-display) clamp(1.75rem,3.4vw,2.75rem)/1.15 var(--font-display);text-transform:uppercase;letter-spacing:.02em}
+.credits-set .strap{color:var(--c-cream,var(--c-text));font:400 1rem/1.4 var(--font-body)}
+@media (prefers-reduced-motion:reduce){.credits-set[aria-hidden]{display:none}}
+
+/* Stickers fade out while any part is under the floating nav, so they never sit behind it or its buttons */
+.stk.nav-hide{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.stk{transition:transform var(--dur-base) var(--ease-out),filter var(--dur-base),opacity var(--dur-fast)}}
+
+/* One size for every section heading (C&D --text-heading) */
+[data-skin=digital] .intro-body h2.h,[data-skin=digital] .club-block h2.h,[data-skin=digital] .panel h2.name,[data-skin=digital] #team h2,[data-skin=digital] .day-head{font:var(--weight-display) var(--size-heading)/1 var(--font-display);text-transform:uppercase;letter-spacing:.01em}
+[data-skin=digital] .person.big h2,[data-skin=digital] .team-group h3{font-size:clamp(1.5rem,2.2vw,2rem)}
+/* 12px labels carry information, so they use film white */
+[data-skin=digital] .sec-head .kick,[data-skin=digital] .intro-body .kick,[data-skin=digital] .closing .kick{color:var(--c-text)}
+/* Team photos: one grey treatment, framed on the face */
+[data-skin=digital] .person .ph img{filter:grayscale(1) contrast(1.08)!important;animation:none!important;object-position:50% 25%}
+[data-skin=digital] .person .ph::after{display:none!important}
+/* Footer: contact line that never moves, under the credits */
+/* Phone hero: the button is on the first screen */
+@media (max-width:640px){
+  [data-skin=digital] .hero{padding-top:calc(var(--space-7) + var(--space-2))}
+  [data-skin=digital] .hero-grid{padding-top:var(--space-5);gap:var(--space-5)}
+  [data-skin=digital] .hero-copy{gap:var(--space-4)}
+  .hero .vf .rec,.ticket .adm{display:none}
+  .ticket{--ticket-pad:20px}
+  .tk-body{gap:12px;padding-top:20px;padding-bottom:22px}
+  .ticket ul{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px}
+  .ticket .stub{padding-top:28px;padding-bottom:20px}
+}
+/* Copy that differs by input: mouse or touch */
+.touch-only{display:none}
+@media (hover:none){.mouse-only{display:none}.touch-only{display:block}}
+.spotl .tg{min-height:44px}

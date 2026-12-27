@@ -1,0 +1,144 @@
+{
+  "$meta": {
+    "file": "themes/life-in-frames/tokens.theme.json",
+    "themeKey": "life-in-frames",
+    "edition": 2027,
+    "name": "Life in Frames",
+    "tagline": "Life in Frames",
+    "version": "0.3.0",
+    "date": "2026-12-18",
+    "status": "draft",
+    "note": "C&D palette applied. Theme colours point at identity tokens so one file changes everything."
+  },
+  "colour": {
+    "accent": {
+      "$value": "{colour.gold}",
+      "$type": "color",
+      "status": "decided",
+      "use": "C&D gold. About 5% accent: live state, highlights, small links"
+    },
+    "accent-hover": {
+      "$value": "#D8B27A",
+      "$type": "color",
+      "status": "provisional",
+      "use": "Gold hover"
+    },
+    "on-accent": {
+      "$value": "{colour.canvas}",
+      "$type": "color",
+      "status": "provisional",
+      "use": "Text on gold"
+    },
+    "hero-surface": {
+      "$value": "{colour.canvas}",
+      "$type": "color",
+      "status": "provisional",
+      "use": "Projector black behind hero and film strip"
+    },
+    "glow": {
+      "$value": "{colour.cream}",
+      "$type": "color",
+      "status": "provisional",
+      "use": "Soft highlight. Cream"
+    },
+    "glow-gradient": {
+      "$value": "radial-gradient(60% 50% at 50% 40%, rgba(220,203,170,0.22) 0%, rgba(103,21,29,0.18) 40%, rgba(9,9,9,0) 70%)",
+      "$type": "gradient",
+      "status": "provisional"
+    },
+    "red-to-gold": {
+      "$value": "linear-gradient(90deg, #D71920 0%, #C49A55 100%)",
+      "$type": "gradient",
+      "status": "decided",
+      "use": "Thin rules and title underlines only"
+    }
+  },
+  "font": {
+    "family-display": {
+      "$value": "'Bebas Neue', Impact, 'Arial Narrow', sans-serif",
+      "$type": "fontFamily",
+      "status": "proposed",
+      "use": "Display. Weight 400 uppercase"
+    },
+    "lockup": {
+      "$value": "assets/themes/life-in-frames/lockup.svg",
+      "status": "missing",
+      "use": "Use C&D artwork, never re-set in a font"
+    },
+    "family-note": {
+      "$value": "'Space Mono', ui-monospace, monospace",
+      "$type": "fontFamily",
+      "status": "proposed",
+      "use": "Annotation lines only: max 1 per section, short, aria-hidden"
+    }
+  },
+  "motif": {
+    "viewfinder": "Corner brackets, rule-of-thirds hairlines, letterbox bars on the hero only",
+    "timecode": "Mono REC dot + ticking HH:MM:SS:FF on the hero. Static under reduced motion",
+    "scene-marker": "Section label: gold number + mono title + hairline to the edge ('01 The blank page')",
+    "ruled-rows": "Event lists as full-width rows: timecode, big name, club, status, arrow. Hover wipes deep red from left, 450ms",
+    "outlined-word": "One stroked word per headline, 2px stroke, transparent fill. Slots use stroke only ('Reveal soon')",
+    "handwriting-note": "Permanent Marker annotation with a drawn arrow pointing at the subject",
+    "expanding-days": "Three full-height panels, one open, outlined numeral, flex transition. Stacked on phone",
+    "photo-treatment": "Greyscale, contrast 1.15, deep red multiply, bottom scrim",
+    "marquee-ticker": "Mono caps strip between hairlines on the photo band, 28s loop"
+  },
+  "overrides": {
+    "$note": "Identity keys this theme is allowed to override. Anything else is ignored.",
+    "button-primary-bg": "{colour.primary}",
+    "button-primary-bg-hover": "{colour.primary-hover}",
+    "button-primary-text": "#FFFFFF",
+    "hero-bg": "{colour.hero-surface}",
+    "heading-display-font": "{font.family-display}"
+  },
+  "labels": {
+    "$note": "Strings live in themes/life-in-frames/labels.json. Listed here so the slots are visible.",
+    "day1": "Inciting Incident",
+    "day2": "Rising Action",
+    "day3": "Climax",
+    "nautica-round1": "Screening Room",
+    "nautica-round2": "Rough Cut",
+    "nautica-round3": "OPEN: 'The Final Cut' clashes with old theme name. Suggest 'Premiere'",
+    "stage-announced": "Coming Soon",
+    "stage-open": "Now Casting",
+    "stage-live": "Rolling",
+    "stage-over": "That's a Wrap",
+    "404": "Scene missing. This frame got cut in the edit."
+  },
+  "skin": {
+    "$value": "digital",
+    "status": "decided",
+    "use": "Surface skin. C&D can replace src/styles/digital.css or delete this key"
+  },
+  "reducedMotion": "No ticker, no timecode tick, no entrance rise, no hover preview, no wipe or panel transition (instant). Content identical",
+  "swapWhenCDArrives": {
+    "fixed": [
+      "structure and page order",
+      "no-cards rule and hairline system",
+      "section pattern: scene marker, content, hairline",
+      "ruled rows and expanding days components",
+      "a11y, perf budget, auto stages",
+      "body face readable sans"
+    ],
+    "swappable": [
+      "display font",
+      "note font",
+      "mono font",
+      "colour tokens",
+      "photo grade colours",
+      "lockup and logo",
+      "handwritten note copy",
+      "hero arrangement"
+    ]
+  },
+  "media": {
+    "$note": "Image paths a real still or loop poster drops into. Keep the same keys.",
+    "hero": "/media/2027/photos/hero.webp",
+    "heroSmall": "/media/2027/photos/hero-sm.webp",
+    "heroWidth": 1600,
+    "heroHeight": 900,
+    "days": ["/media/2027/photos/day1.webp", "/media/2027/photos/day2.webp", "/media/2027/photos/day3.webp"],
+    "club": "/media/2027/photos/club.webp",
+    "stage": "/media/2027/photos/stage.webp"
+  }
+}

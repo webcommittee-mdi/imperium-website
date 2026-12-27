@@ -1,0 +1,6 @@
+---
+// The team lives on the Club page.
+import Redirect from '../../layouts/Redirect.astro';
+import { pages } from '../../lib/content';
+---
+<Redirect to="/club/#team" title={pages.team.title} linkText={pages.club.ctaTeam} />

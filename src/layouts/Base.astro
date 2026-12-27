@@ -1,0 +1,95 @@
+---
+import '@fontsource/bebas-neue/latin-400.css';
+import '@fontsource-variable/dm-sans/wght.css';
+import '@fontsource/space-mono/latin-400.css';
+import '@fontsource/space-mono/latin-700.css';
+import '@fontsource/permanent-marker/latin-400.css';
+import '@fontsource/gochi-hand/latin-400.css';
+import '../styles/global.css';
+import '../styles/motion.css';
+import '../styles/interactive.css';
+import '../styles/digital.css';
+import '../styles/cd.css';
+import '../styles/street.css';
+import '../styles/tones.css';
+import bebas from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url';
+import dmSans from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import StreetFx from '../components/StreetFx.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+import { current, identityTokens } from '../lib/content';
+import { tokensToCss } from '../lib/tokens';
+
+interface Props { title: string; description: string; path: string; jsonLd?: object; noindex?: boolean; image?: string }
+const { title, description, path, jsonLd, noindex, image: imagePath = '/media/og-default.jpg' } = Astro.props;
+const css = tokensToCss(identityTokens, current.theme.tokens);
+const canonical = new URL(path, Astro.site).href;
+const image = new URL(imagePath, Astro.site).href;
+---
+<!doctype html>
+<html lang="en" class="street" data-skin={current.theme.tokens.skin?.$value ?? undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#090909" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Imperium" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title.includes('MDI Gurgaon') ? title : `${title}. MDI Gurgaon.`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={bebas} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={dmSans} as="font" type="font/woff2" crossorigin />
+    <style set:html={css}></style>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <StreetFx />
+    <script is:inline define:vars={{ tagline: current.theme.labels.tagline }}>
+    // Film countdown opener. Home only, first visit this session, skipped for reduced motion. Content stays in the page underneath.
+    (function () {
+      try {
+        if (location.pathname !== '/' || sessionStorage.getItem('imperium-opener') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        sessionStorage.setItem('imperium-opener', '1');
+        var o = document.createElement('div'); o.className = 'opener';
+        o.innerHTML = '<i class="half t"></i><i class="half b"></i><div class="ring" aria-hidden="true"><span class="num">3</span></div><div class="tag" aria-hidden="true"></div><button type="button" class="skip-op">Skip intro</button>';
+        o.querySelector('.tag').textContent = tagline;
+        document.body.insertBefore(o, document.body.firstChild);
+        // While the opener covers the page, keyboard focus stays on Skip.
+        function cover(on) { ['.site-header', 'main', '.site-footer', '.skip', '.rec-hud'].forEach(function (s) { var e = document.querySelector(s); if (e) e.inert = on; }); }
+        document.addEventListener('DOMContentLoaded', function () { if (!done) cover(true); });
+        var n = 3, num = o.querySelector('.num'), done = false;
+        function end() { if (done) return; done = true; clearInterval(iv); cover(false); o.classList.add('go'); setTimeout(function () { o.remove(); }, 500); }
+        var iv = setInterval(function () { n--; if (n < 1) { end(); return; } num.textContent = n; num.style.animation = 'none'; void num.offsetWidth; num.style.animation = ''; }, 400);
+        o.addEventListener('click', end); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') end(); });
+      } catch (e) {}
+    })();
+    </script>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header currentPath={path} />
+    <div class="vf-page" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <div class="rec-hud"><span aria-hidden="true"><b></b>REC <time id="rec-tc">00:00:00:00</time></span><span aria-hidden="true">SC <em id="rec-sc">01</em></span></div>
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/site.js';
+    </script>
+    <Analytics />
+  </body>
+</html>

@@ -1,0 +1,516 @@
+{
+  "groupPhoto": null,
+  "secretary": {
+    "name": "Anushka Arora",
+    "role": "Secretary",
+    "photo": {
+      "src": "/media/2027/team/anushka-arora.webp",
+      "alt": "Anushka Arora"
+    },
+    "linkedin": "https://www.linkedin.com/in/anushkaarora19"
+  },
+  "groups": [
+    {
+      "area": "Marketing",
+      "members": [
+        {
+          "name": "Arnima Sharma",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/arnima-sharma.webp",
+            "alt": "Arnima Sharma"
+          },
+          "linkedin": "https://www.linkedin.com/in/arnimasharma"
+        },
+        {
+          "name": "Aryamaan Phadnis",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/aryamaan-phadnis.webp",
+            "alt": "Aryamaan Phadnis"
+          },
+          "linkedin": "https://www.linkedin.com/in/aryamaan-phadnis"
+        },
+        {
+          "name": "Ayaan Khan Pathan",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/ayaan-khan-pathan.webp",
+            "alt": "Ayaan Khan Pathan"
+          },
+          "linkedin": "https://www.linkedin.com/in/ayaan-khan-2090a019b"
+        },
+        {
+          "name": "Shishir Mishra",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/shishir-mishra.webp",
+            "alt": "Shishir Mishra"
+          },
+          "linkedin": "https://www.linkedin.com/in/shishir-mishra-b7a523218"
+        },
+        {
+          "name": "Alina Azfar",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/alina-azfar.webp",
+            "alt": "Alina Azfar"
+          },
+          "linkedin": "https://www.linkedin.com/in/alinaaz"
+        },
+        {
+          "name": "Ayush Malhotra",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/ayush-malhotra.webp",
+            "alt": "Ayush Malhotra"
+          },
+          "linkedin": "https://www.linkedin.com/in/ayush-malhotra-7b499121a"
+        },
+        {
+          "name": "Bhoomika Hinduja",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/bhoomika-hinduja.webp",
+            "alt": "Bhoomika Hinduja"
+          },
+          "linkedin": "https://www.linkedin.com/in/bhoomika-hinduja"
+        },
+        {
+          "name": "Kabir Chandola",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/kabir-chandola.webp",
+            "alt": "Kabir Chandola"
+          },
+          "linkedin": "https://www.linkedin.com/in/kabir-chandola-017923222"
+        },
+        {
+          "name": "Parineeta Khetan",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/parineeta-khetan.webp",
+            "alt": "Parineeta Khetan"
+          },
+          "linkedin": "https://www.linkedin.com/in/parineeta-khetan-99404b26b"
+        },
+        {
+          "name": "Riddhi Mohindra",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/riddhi-mohindra.webp",
+            "alt": "Riddhi Mohindra"
+          },
+          "linkedin": "https://www.linkedin.com/in/riddhi-mohindra"
+        }
+      ]
+    },
+    {
+      "area": "Sponsorship",
+      "members": [
+        {
+          "name": "Anurag Panda",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/anurag-panda.webp",
+            "alt": "Anurag Panda"
+          },
+          "linkedin": "https://www.linkedin.com/in/anurag-panda-911971189"
+        },
+        {
+          "name": "Preet Kunwar Singh",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/preet-kunwar-singh.webp",
+            "alt": "Preet Kunwar Singh"
+          },
+          "linkedin": "https://www.linkedin.com/in/preet-kunwar-singh"
+        },
+        {
+          "name": "Rushi Bhalerao",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/rushi-bhalerao.webp",
+            "alt": "Rushi Bhalerao"
+          },
+          "linkedin": "https://www.linkedin.com/in/rushi-bhalerao"
+        },
+        {
+          "name": "Utkarsh Agarwal",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/utkarsh-agarwal.webp",
+            "alt": "Utkarsh Agarwal"
+          },
+          "linkedin": "https://www.linkedin.com/in/utkarsh-agarwal-835785114"
+        },
+        {
+          "name": "Aayush Mantri",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/aayush-mantri.webp",
+            "alt": "Aayush Mantri"
+          },
+          "linkedin": "https://www.linkedin.com/in/aayush-mantri-1b575b199"
+        },
+        {
+          "name": "Ikshit Singhal",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/ikshit-singhal.webp",
+            "alt": "Ikshit Singhal"
+          },
+          "linkedin": "https://www.linkedin.com/in/ikshit-singhal-61300121b"
+        },
+        {
+          "name": "Kshitij Ramrakhiani",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/kshitij-ramrakhiani.webp",
+            "alt": "Kshitij Ramrakhiani"
+          },
+          "linkedin": "https://www.linkedin.com/in/kshitij-ramrakhiani-47159118a"
+        },
+        {
+          "name": "Lakshay Mehra",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/lakshay-mehra.webp",
+            "alt": "Lakshay Mehra"
+          },
+          "linkedin": "https://www.linkedin.com/in/lakshaymehra"
+        },
+        {
+          "name": "Priyanshi Garg",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/priyanshi-garg.webp",
+            "alt": "Priyanshi Garg"
+          },
+          "linkedin": "https://www.linkedin.com/in/priyanshi-garg-980135129"
+        },
+        {
+          "name": "Rahul",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/rahul.webp",
+            "alt": "Rahul"
+          },
+          "linkedin": "https://www.linkedin.com/in/rahul-garg-166951299"
+        },
+        {
+          "name": "Rahul Kumar Singh",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/rahul-kumar-singh.webp",
+            "alt": "Rahul Kumar Singh"
+          },
+          "linkedin": "https://www.linkedin.com/in/rahul-kumar-singh-003a8a1b5"
+        }
+      ]
+    },
+    {
+      "area": "Nautica",
+      "members": [
+        {
+          "name": "Aayush Banka",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/aayush-banka.webp",
+            "alt": "Aayush Banka"
+          },
+          "linkedin": "https://www.linkedin.com/in/aayushbanka"
+        },
+        {
+          "name": "Divya Goyal",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/divya-goyal.webp",
+            "alt": "Divya Goyal"
+          },
+          "linkedin": "https://www.linkedin.com/in/divya-goyal-in"
+        },
+        {
+          "name": "Aarjav Jain",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/aarjav-jain.webp",
+            "alt": "Aarjav Jain"
+          },
+          "linkedin": "https://www.linkedin.com/in/aarjav-jain-98456528a"
+        },
+        {
+          "name": "Harshpreet Singh Sabharwal",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/harshpreet-singh-sabharwal.webp",
+            "alt": "Harshpreet Singh Sabharwal"
+          },
+          "linkedin": "https://www.linkedin.com/in/harshps1001"
+        },
+        {
+          "name": "Rishita Ahuja",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/rishita-ahuja.webp",
+            "alt": "Rishita Ahuja"
+          },
+          "linkedin": "https://www.linkedin.com/in/rishita-ahuja-5176591ba"
+        }
+      ]
+    },
+    {
+      "area": "Event Management",
+      "members": [
+        {
+          "name": "Akash Gupta",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/akash-gupta.webp",
+            "alt": "Akash Gupta"
+          },
+          "linkedin": "https://www.linkedin.com/in/akashguptaaa"
+        },
+        {
+          "name": "Dhruvi Shethiya",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/dhruvi-shethiya.webp",
+            "alt": "Dhruvi Shethiya"
+          },
+          "linkedin": "https://www.linkedin.com/in/dhruvishethiya"
+        },
+        {
+          "name": "Jay Mehta",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/jay-mehta.webp",
+            "alt": "Jay Mehta"
+          },
+          "linkedin": "https://www.linkedin.com/in/jay-mehta9"
+        },
+        {
+          "name": "Kirti Agarwal",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/kirti-agarwal.webp",
+            "alt": "Kirti Agarwal"
+          },
+          "linkedin": "https://www.linkedin.com/in/kirti-agarwal-815b551a6"
+        },
+        {
+          "name": "Shantanu Jain",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/shantanu-jain.webp",
+            "alt": "Shantanu Jain"
+          },
+          "linkedin": "https://www.linkedin.com/in/shantanu-jain-661255199"
+        },
+        {
+          "name": "Shrasthi Gupta",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/shrasthi-gupta.webp",
+            "alt": "Shrasthi Gupta"
+          },
+          "linkedin": "https://www.linkedin.com/in/shrasthi"
+        },
+        {
+          "name": "Siddharth Singhal",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/siddharth-singhal.webp",
+            "alt": "Siddharth Singhal"
+          },
+          "linkedin": "https://www.linkedin.com/in/sidddharthsinghal"
+        },
+        {
+          "name": "Tushar Sharma",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/tushar-sharma.webp",
+            "alt": "Tushar Sharma"
+          },
+          "linkedin": "https://www.linkedin.com/in/tsharma975"
+        },
+        {
+          "name": "Astha Veerwani",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/astha-veerwani.webp",
+            "alt": "Astha Veerwani"
+          },
+          "linkedin": "https://www.linkedin.com/in/astha-veerwani-7b6540211"
+        },
+        {
+          "name": "Ishika Kiran",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/ishika-kiran.webp",
+            "alt": "Ishika Kiran"
+          },
+          "linkedin": "https://www.linkedin.com/in/ishika-kiran-73a1791b5"
+        },
+        {
+          "name": "Kalluri Sri Kartikeya",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/kalluri-sri-kartikeya.webp",
+            "alt": "Kalluri Sri Kartikeya"
+          },
+          "linkedin": "https://www.linkedin.com/in/kartik-kalluri-647493232"
+        },
+        {
+          "name": "Prabhveer Singh Khurana",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/prabhveer-singh-khurana.webp",
+            "alt": "Prabhveer Singh Khurana"
+          },
+          "linkedin": "https://www.linkedin.com/in/prabhveersk"
+        },
+        {
+          "name": "Pranav Jain",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/pranav-jain.webp",
+            "alt": "Pranav Jain"
+          },
+          "linkedin": "https://www.linkedin.com/in/pranav-jain-39486a1a7"
+        },
+        {
+          "name": "Rashi Sahu",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/rashi-sahu.webp",
+            "alt": "Rashi Sahu"
+          },
+          "linkedin": "https://www.linkedin.com/in/rashisahu"
+        },
+        {
+          "name": "Vansh Garg",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/vansh-garg.webp",
+            "alt": "Vansh Garg"
+          },
+          "linkedin": "https://www.linkedin.com/in/vansh-garg-a6120b210"
+        },
+        {
+          "name": "Varun Vinod Kale",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/varun-vinod-kale.webp",
+            "alt": "Varun Vinod Kale"
+          },
+          "linkedin": "https://www.linkedin.com/in/varun-kale-1746741a5"
+        },
+        {
+          "name": "Vedang Gaur",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/vedang-gaur.webp",
+            "alt": "Vedang Gaur"
+          },
+          "linkedin": "https://www.linkedin.com/in/vedanggaur29"
+        }
+      ]
+    },
+    {
+      "area": "Creativity and Design",
+      "members": [
+        {
+          "name": "Raghav Garg",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/raghav-garg.webp",
+            "alt": "Raghav Garg"
+          },
+          "linkedin": "https://www.linkedin.com/in/raghav-garg-31938b300"
+        },
+        {
+          "name": "Rahul Sunov",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/rahul-sunov.webp",
+            "alt": "Rahul Sunov"
+          },
+          "linkedin": "https://www.linkedin.com/in/rahulsunov"
+        },
+        {
+          "name": "Sakshi Agarwal",
+          "level": "senior",
+          "photo": {
+            "src": "/media/2027/team/sakshi-agarwal.webp",
+            "alt": "Sakshi Agarwal"
+          },
+          "linkedin": "https://www.linkedin.com/in/sakshi-agarwal-9638081b6"
+        },
+        {
+          "name": "Aniket Bendale",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/aniket-bendale.webp",
+            "alt": "Aniket Bendale"
+          },
+          "linkedin": "https://www.linkedin.com/in/aniket-bendale"
+        },
+        {
+          "name": "Anisha Saraogi",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/anisha-saraogi.webp",
+            "alt": "Anisha Saraogi"
+          },
+          "linkedin": "https://www.linkedin.com/in/anisha-saraogi-2845a7204"
+        },
+        {
+          "name": "Anvi Ananya",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/anvi-ananya.webp",
+            "alt": "Anvi Ananya"
+          },
+          "linkedin": "https://www.linkedin.com/in/anvi-ananya"
+        },
+        {
+          "name": "Gaurika Suri",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/gaurika-suri.webp",
+            "alt": "Gaurika Suri"
+          },
+          "linkedin": "https://www.linkedin.com/in/gaurika-suri-76a659200"
+        },
+        {
+          "name": "Palash Lulla",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/palash-lulla.webp",
+            "alt": "Palash Lulla"
+          },
+          "linkedin": "https://www.linkedin.com/in/palash-lulla"
+        },
+        {
+          "name": "Samdisha Kapur",
+          "level": "junior",
+          "photo": {
+            "src": "/media/2027/team/samdisha-kapur.webp",
+            "alt": "Samdisha Kapur"
+          },
+          "linkedin": "https://www.linkedin.com/in/samdisha-kapur-a24133287"
+        }
+      ]
+    }
+  ],
+  "jointSecretary": {
+    "name": "Prajjwal Somani",
+    "role": "Joint Secretary",
+    "photo": {
+      "src": "/media/2027/team/prajjwal-somani.webp",
+      "alt": "Prajjwal Somani"
+    },
+    "linkedin": "https://www.linkedin.com/in/prajjwal-somani-1bb6a1212"
+  }
+}

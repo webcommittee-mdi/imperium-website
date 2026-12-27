@@ -1,0 +1,206 @@
+/* Motion and art direction. Theme decoration only: nothing here moves content or changes structure.
+   Plan: docs/MOTION.md. Budget: CSS only plus ~1 KB of JS (sponsor pause). */
+:root{
+  --dur-develop:1500ms;--dur-hero:2800ms;
+  --ease-out:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.6,0,.8,.2);--reveal:44px;
+}
+
+/* ---- Frame cut: page change (cross-document view transition, no JS) ---- */
+@view-transition{navigation:auto}
+.site-header{view-transition-name:site-header}
+::view-transition-group(root){animation-duration:700ms}
+::view-transition-old(root){animation:280ms var(--ease-in) both shutter-out}
+::view-transition-new(root){animation:420ms var(--ease-out) 280ms both shutter-in}
+@keyframes shutter-out{to{clip-path:inset(50% 0 50% 0);opacity:.3}}
+@keyframes shutter-in{from{clip-path:inset(50% 0 50% 0)}to{clip-path:inset(0)}}
+
+/* ---- Hover and focus: quiet lifts ---- */
+.btn{transition:background var(--dur-base),transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-base)}
+.btn-primary:hover,.btn-primary:focus-visible{transform:translateY(-3px);box-shadow:0 10px 28px rgba(215,25,32,.4)}
+a.ev,a.frame{transition:transform var(--dur-base) var(--ease-out),background var(--dur-base)}
+a.ev:hover,a.ev:focus-visible{transform:translateY(-8px)}
+a.ev:hover,a.ev:focus-visible{border-top-color:var(--t-accent-hover)}
+
+/* ---- Grain (static SVG noise) on hero and page headers ---- */
+.grain{position:relative}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---- Home hero: still photo, scrim, lights up on every load ---- */
+.hero{isolation:isolate}
+.hero-photo{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--c-canvas)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;opacity:1;filter:brightness(1.7) contrast(1.15) saturate(1.2)}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c-canvas) 0%,rgba(9,9,9,.72) 42%,rgba(9,9,9,.1) 100%),linear-gradient(0deg,var(--c-canvas) 0%,transparent 35%)}
+.hero-bars{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-bars::before,.hero-bars::after{content:"";position:absolute;left:0;right:0;height:0;background:#000}
+.hero-bars::before{top:0}.hero-bars::after{bottom:0}
+.hero-bars::before,.hero-bars::after{height:50%;animation:bars-open 2.2s var(--ease-out) .2s forwards}
+@keyframes bars-open{to{height:0}}
+.hero-photo img{animation:lights-up var(--dur-hero) var(--ease-out) both}
+@keyframes lights-up{from{opacity:0;transform:scale(1.12);filter:brightness(.2)}to{opacity:1;transform:none}}
+.hero h1{animation:rise 900ms var(--ease-out) 100ms both}
+.hero .lede,.hero .kick{animation:rise 700ms var(--ease-out) 250ms both}
+.ticket{animation:slide-in 500ms var(--ease-out) 200ms both}
+@keyframes rise{from{opacity:0;transform:translateY(64px)}to{opacity:1;transform:none}}
+@keyframes slide-in{from{opacity:0;transform:translateX(60px) rotate(2deg)}to{opacity:1;transform:none}}
+
+/* ---- Marquee bulbs: chase for about 6 s, then hold lit ---- */
+.bulbs{position:relative}
+.bulbs::before,.bulbs::after{content:"";position:absolute;inset:-8px;border:4px dotted var(--t-accent);box-shadow:0 0 18px rgba(196,154,85,.55);border-radius:inherit;pointer-events:none}
+.bulbs::after{border-color:var(--t-glow);opacity:0;animation:chase 1s steps(1) 6}
+@keyframes chase{0%{opacity:0}50%{opacity:1}}
+.ticket .btn.bulbs::before{border-color:var(--t-accent)}
+.ticket .btn.bulbs::after{border-color:#fff}
+
+/* ---- Stage badge dot ---- */
+.stage[data-stage=announced] .dot{animation:breathe 3s ease-in-out 2;box-shadow:0 0 16px var(--t-accent)}
+.stage[data-stage=live] .dot{box-shadow:0 0 0 0 rgba(61,214,140,.6);animation:ring 2s ease-out 3}
+@keyframes breathe{50%{opacity:.5}}
+@keyframes ring{to{box-shadow:0 0 0 22px rgba(61,214,140,0)}}
+
+/* ---- Develop: duotone photo turns to colour on view or hover ---- */
+.ev .poster:has(img),.photos button,.person .ph:has(img),.club-block .pic{position:relative;overflow:hidden}
+.ev .poster img,.person .ph img,.club-block .pic img{filter:grayscale(1) contrast(1.05);transition:filter var(--dur-develop) var(--ease-out)}
+.ev .poster:has(img)::after,.person .ph:has(img)::after,.club-block .pic::after{content:"";position:absolute;inset:0;background:var(--c-primary);mix-blend-mode:color;opacity:1;transition:opacity var(--dur-develop) var(--ease-out);pointer-events:none}
+a.ev:hover .poster img,a.ev:focus-visible .poster img,.person:hover .ph img,.person:focus-within .ph img,.club-block .pic:hover img{filter:none}
+a.ev:hover .poster::after,a.ev:focus-visible .poster::after,.person:hover .ph::after,.person:focus-within .ph::after,.club-block .pic:hover::after{opacity:0}
+.club-block .pic img{width:100%;height:100%;object-fit:cover}
+
+/* ---- Reel: day frames with photos, sprockets travel, swipe row on phones ---- */
+.frame{background:var(--c-surface)}
+.frame > span.shot{position:absolute;inset:0;z-index:0;pointer-events:none}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,9,.15) 0%,rgba(9,9,9,.88) 100%)}
+a.frame:hover .shot::after,a.frame:focus-visible .shot::after{background:linear-gradient(180deg,rgba(9,9,9,0) 0%,rgba(9,9,9,.8) 100%)}
+@media (max-width:860px){
+  .frames{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .frame{flex:0 0 78%;scroll-snap-align:center;min-height:260px}
+}
+
+/* ---- Scroll-driven effects (progressive: static where unsupported) ---- */
+@supports (animation-timeline:view()){
+  .sec .sec-head,.intro-body>*,.round,.steps li,.sec .grid>*,.closing>*{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  .sec .grid>*:nth-child(2),.round:nth-child(2){animation-range:entry 6% entry 66%}
+  .sec .grid>*:nth-child(3),.round:nth-child(3){animation-range:entry 12% entry 72%}
+  .spr{animation:travel linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  .frame{animation:develop-frame linear both;animation-timeline:view();animation-range:cover 8% cover 60%}
+  .ev .poster:has(img) img,.person .ph img,.club-block .pic img{animation:develop-img linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+  .ev .poster:has(img)::after,.person .ph:has(img)::after,.club-block .pic::after{animation:develop-tint linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+}
+@supports (animation-timeline:scroll()){
+  .site-header .bar{animation:shrink linear both;animation-timeline:scroll();animation-range:0 200px}
+  .hero-photo img{animation-name:drift;animation-timeline:scroll();animation-range:0 600px;animation-fill-mode:both;animation-duration:auto}
+}
+@keyframes reveal{from{opacity:0;transform:translateY(var(--reveal))}to{opacity:1;transform:none}}
+@keyframes travel{from{background-position-x:0}to{background-position-x:-700px}}
+@keyframes develop-frame{from{filter:grayscale(1) brightness(.45) contrast(1.2)}to{filter:none}}
+@keyframes develop-img{from{filter:grayscale(1) contrast(1.05)}to{filter:none}}
+@keyframes develop-tint{from{opacity:1}to{opacity:0}}
+@keyframes shrink{to{height:56px}}
+@keyframes drift{to{transform:translateY(60px);opacity:.5}}
+
+/* ---- 404 film burn (gold, never orange) ---- */
+.burn .inner{position:relative;overflow:hidden}
+.burn .inner::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(220,203,170,.8),rgba(196,154,85,.45) 35%,transparent 65%);animation:burn 2.4s ease-out both}
+@keyframes burn{from{opacity:1;transform:scale(.2)}to{opacity:0;transform:scale(2.2)}}
+
+/* ---- Footer strap, sponsor pause ---- */
+.site-footer .strap{font:400 20px var(--font-note);color:var(--t-glow);margin:0 0 16px}
+.pause{background:transparent;color:var(--c-text);border:1.5px solid var(--c-border-strong);border-radius:var(--radius);padding:6px 14px;font:600 13px var(--font-body);cursor:pointer}
+
+/* ---- Reduced motion: final frames, no chase, 120 ms crossfade ---- */
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root){animation:120ms linear both fade-out}
+  ::view-transition-new(root){animation:120ms linear both fade-in}
+  @keyframes fade-out{to{opacity:0}}@keyframes fade-in{from{opacity:0}}
+  .hero-bars::before,.hero-bars::after,.bulbs::after{animation:none;height:0;opacity:0}
+  .hero-photo img,.hero h1,.hero .lede,.hero .kick,.ticket,
+  .stage .dot,.sec .sec-head,.intro-body>*,.round,.steps li,.sec .grid>*,.closing>*,.spr,.frame,.site-header .bar,.hero-photo img,.burn .inner::before{animation:none!important}
+  .ev .poster img,.person .ph img,.club-block .pic img{filter:none!important;transition:none}
+  .ev .poster::after,.person .ph::after,.club-block .pic::after{display:none}
+  .burn .inner::before{display:none}
+  .strip .track{animation:none}
+  a.ev:hover{transform:none}
+}
+
+/* =============================================================
+   Interactive pass: pinned reel, ticket tear-off, stubs, lightbox,
+   Nautica line draw and counter, end credits
+   ============================================================= */
+
+/* ---- Ticket tear-off: hovering loosens the stub, pressing the button rips it, then it goes back ---- */
+/* site.js cuts both pieces along one ragged edge, so they fit until torn. The stub overlaps the body by that edge. */
+.ticket .stub{position:relative;margin-top:-12px;transform-origin:100% 0;transition:transform .45s cubic-bezier(.3,1.5,.5,1),filter .3s}
+.ticket .perf{position:absolute;left:var(--ticket-pad);right:var(--ticket-pad);top:13px;border-top:3px dashed rgba(255,255,255,.6);transition:opacity .15s}
+@media (hover:hover){.ticket:hover .stub{transform:rotate(-2deg)}.ticket:hover .perf{opacity:.35}}
+.ticket .stub:has(:focus-visible){transform:rotate(-2deg)}
+.ticket.torn .stub{transform:translate(-6px,24px) rotate(-6deg);filter:drop-shadow(0 14px 14px rgba(0,0,0,.7))}
+.ticket.torn .perf{opacity:0}
+
+/* ---- Event cards: the "Register for competitions on Unstop" line is a stub that tears on hover ---- */
+.ev .by{display:block;position:relative;margin-top:8px;padding-top:12px;border-top:2px dashed var(--c-border-strong);transform-origin:0 0;transition:transform var(--dur-base) var(--ease-out),background var(--dur-base),color var(--dur-base),padding var(--dur-base)}
+a.ev:hover .by,a.ev:focus-visible .by{transform:translate(8px,6px) rotate(2.5deg);background:var(--t-accent);color:var(--t-on-accent);padding:12px 12px;border-radius:0;font-weight:700;box-shadow:0 10px 20px rgba(0,0,0,.35)}
+
+/* ---- Pinned horizontal reel (home, desktop, motion allowed) ---- */
+@supports (animation-timeline:view()){
+  @media (min-width:861px) and (prefers-reduced-motion:no-preference){
+    .reel-pin{height:280vh;view-timeline-name:--pin;view-timeline-axis:block;position:relative}
+    .reel-stick{position:sticky;top:11vh}
+    .reel-stick .frames{width:max-content;padding:0 14px;animation:reel-slide linear both;animation-timeline:--pin;animation-range:contain 0% contain 100%}
+    .reel-stick .frame{width:min(62vw,820px);min-height:min(62vh,520px);animation:develop-frame linear both;animation-timeline:view(inline);animation-range:cover 5% cover 45%}
+    .reel-stick .frame .act{font-size:clamp(48px,6vw,96px)}
+    .reel-stick .reel{overflow:hidden}
+  }
+}
+@keyframes reel-slide{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100vw - 28px))}}
+
+/* ---- Nautica rounds: line draws, dots light in order ---- */
+.rounds{position:relative}
+@supports (animation-timeline:view()){
+  @media (min-width:961px) and (prefers-reduced-motion:no-preference){
+    .rounds::before{content:"";position:absolute;left:0;right:0;top:-14px;height:4px;background:var(--t-accent);box-shadow:0 0 14px rgba(196,154,85,.6);transform-origin:left;animation:draw linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+    .rounds .round{position:relative}
+    .rounds .round::after{content:"";position:absolute;top:-23px;left:20px;width:18px;height:18px;border-radius:50%;background:var(--c-canvas);border:3px solid var(--t-accent);animation:dot-on linear both;animation-timeline:view()}
+    .rounds .round:nth-child(1)::after{animation-range:entry 10% cover 20%}
+    .rounds .round:nth-child(2)::after{animation-range:entry 20% cover 30%}
+    .rounds .round:nth-child(3)::after{animation-range:entry 30% cover 40%}
+  }
+}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes dot-on{from{background:var(--c-canvas);box-shadow:none}to{background:var(--t-accent);box-shadow:0 0 18px var(--t-accent)}}
+
+/* ---- Projector lightbox ---- */
+dialog.lightbox{width:min(96vw,1280px);max-width:none;max-height:96vh;padding:24px;border:0;background:transparent;color:var(--c-text);overflow:visible}
+dialog.lightbox::backdrop{background:radial-gradient(circle at 50% 45%,rgba(220,203,170,.12),transparent 60%),rgba(9,9,9,.96)}
+dialog.lightbox[open]{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px}
+.lb-frame{margin:0;position:relative}
+.lb-frame img{display:block;margin-inline:auto;width:auto;height:auto;max-width:100%;max-height:80vh;border-radius:var(--radius);box-shadow:0 0 90px rgba(220,203,170,.28)}
+.lb-frame figcaption{text-align:center;margin-top:14px}
+.lb-close{position:fixed;top:16px;right:16px;z-index:2}
+.lb-nav{font-size:22px;padding:14px 20px}
+dialog.lightbox[open]{animation:lb-open 700ms var(--ease-out) both}
+@keyframes lb-open{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+dialog.lightbox[open] .lb-frame img{animation:lb-frame 800ms var(--ease-out) both}
+@keyframes lb-frame{from{clip-path:inset(34% 0 34% 0);filter:brightness(2.4)}to{clip-path:inset(0);filter:none}}
+.lb-frame img.swap{animation:lb-swap 420ms var(--ease-out) both}
+@keyframes lb-swap{from{opacity:0;filter:brightness(2)}to{opacity:1;filter:none}}
+/* Phone: close button, photo, then the two arrows side by side */
+@media (max-width:640px){
+  dialog.lightbox[open]{grid-template-columns:1fr 1fr}
+  .lb-close{position:static;grid-column:1/-1;justify-self:end}
+  .lb-frame{grid-column:1/-1}
+  .lb-prev{order:1}.lb-next{order:2}
+  .lb-nav{justify-content:center}
+  .lb-frame img{width:100%;max-height:60vh;object-fit:contain}
+}
+
+/* ---- End credits: team names roll once ---- */
+@media (prefers-reduced-motion:reduce){
+  .ev .by{transition:none}
+  .ticket .stub,.ticket .perf{transition:none}
+  .ticket .stub,.ticket:hover .stub,.ticket.torn .stub,.ticket .stub:has(:focus-visible){transform:none;filter:none}
+  .ticket.torn .perf{opacity:1;border-top-color:var(--c-gold)}
+  a.ev:hover .by,a.ev:focus-visible .by{transform:none}
+  dialog.lightbox[open],dialog.lightbox[open] .lb-frame img,.lb-frame img.swap{animation:none}
+  .reel-pin{height:auto}.reel-stick{position:static}
+}

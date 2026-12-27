@@ -1,0 +1,6 @@
+---
+import StageBadge from './StageBadge.astro';
+import { labels } from '../lib/content';
+import { stage } from '../lib/links';
+---
+<div class="stage-banner"><StageBadge /><span class="line">{labels.stageLine[stage]}</span></div>

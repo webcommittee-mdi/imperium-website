@@ -1,0 +1,39 @@
+---
+// Film strip of three day frames. Each day leads with highlights or an artist (days.json).
+// linkTo makes each frame a link to that day on another page. Without it the frames are plain text.
+import { current, fill, pages } from '../lib/content';
+import { photoSrcset, photoSizes } from '../lib/photos';
+interface Props { linkTo?: string; showArtists?: boolean }
+const { linkTo, showArtists = false } = Astro.props;
+const Frame = linkTo ? 'a' : 'div';
+const t = current.theme.labels;
+const y = current.edition.year;
+const home = pages.home;
+const shots = await Promise.all((current.theme.tokens.media.days as string[]).map(async (src) => ({ src, srcset: await photoSrcset(src) })));
+const revealed = showArtists && current.edition.lineupRevealed;
+---
+<div class="reel">
+  <div class="reel-hud" aria-hidden="true"><b></b>REC <time class="rh-tc">00:00:00:00</time><i class="cue"></i></div>
+  <div class="spr" aria-hidden="true"></div>
+  <div class={linkTo ? 'frames' : 'frames plain'}>
+    {[1, 2, 3].map((n, i) => {
+      const focus = current.days.find((d) => d.n === n)?.focus ?? 'highlights';
+      const hl = current.highlights.filter((h) => h.day === n).map((h) => h.title);
+      const ar = revealed ? current.artists.filter((a) => a.day === n).map((a) => a.name) : [];
+      const items = focus === 'artist' ? [...ar, ...hl] : [...hl, ...ar];
+      return (
+        <Frame class={`frame${focus === 'artist' ? ' bulbs' : ''}`} href={linkTo ? `/${y}/${linkTo}/#day-${n}` : undefined}>
+          <span class="shot"><img src={shots[i].src} srcset={shots[i].srcset} sizes={photoSizes.day} alt="" loading="lazy" decoding="async" /></span>
+          {focus === 'artist' && <i class="spot" aria-hidden="true"></i>}
+          <span class="sc" aria-hidden="true">0{n}</span>
+          <span class="d">{fill(t.dayLabel, { n })}{focus === 'artist' ? ' \u00b7 Artist night' : ''}</span>
+          <div>
+            <span class="act">{t.dayNames[i]}</span>
+            {items.length > 0 ? <ul>{items.slice(0, 3).map((x) => <li>{x}</li>)}</ul> : <span class="sub">{focus === 'artist' ? home.artistsSoon : home.highlightsSoon}</span>}
+          </div>
+        </Frame>
+      );
+    })}
+  </div>
+  <div class="spr" aria-hidden="true"></div>
+</div>

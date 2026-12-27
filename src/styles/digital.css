@@ -1,0 +1,221 @@
+/* Digital identity v2 (Life in Frames). Applies when <html data-skin="digital">.
+   Token-driven: fonts, colours and radius come from content/tokens.identity.json and the theme file.
+   No boxed cards. Structure = scene markers, hairlines, type scale, ruled rows, day panels.
+   Replaceable: C&D can overwrite this file or delete "skin" from content/themes/<theme>/tokens.theme.json. */
+[data-skin=digital]{--rule:var(--c-line,rgba(242,239,232,.22))}
+[data-skin=digital] body{background:radial-gradient(900px 600px at 85% -5%,rgba(103,21,29,.45),transparent 60%),var(--c-canvas);background-attachment:fixed}
+
+/* ---------- type ---------- */
+[data-skin=digital] .sec-head h2,[data-skin=digital] .closing h2,[data-skin=digital] .page-hero h1,[data-skin=digital] .hero h1,[data-skin=digital] .dh h3,[data-skin=digital] .stat,[data-skin=digital] .round .n{font-family:var(--font-display);font-weight:var(--weight-display);text-transform:uppercase;letter-spacing:.01em}
+[data-skin=digital] .hero h1{font-size:clamp(34px,4.8vw,72px);line-height:.95}
+[data-skin=digital] .page-hero h1{font-size:clamp(40px,6.2vw,96px);line-height:.92;overflow-wrap:anywhere}
+[data-skin=digital] .sec-head h2,[data-skin=digital] .closing h2{font-size:clamp(38px,6vw,96px);line-height:.92;overflow-wrap:anywhere}
+[data-skin=digital] .out{color:transparent;-webkit-text-stroke:2px var(--c-gold);paint-order:stroke fill}
+[data-skin=digital] .lede,[data-skin=digital] .sec-body{max-width:62ch}
+[data-skin=digital] .kick,[data-skin=digital] .ef .k,[data-skin=digital] .frame .d,[data-skin=digital] .ev .d,[data-skin=digital] .band-label,[data-skin=digital] .dh .dl,[data-skin=digital] .hud,[data-skin=digital] .film-counter,[data-skin=digital] .site-footer h2,[data-skin=digital] .chipn{font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+[data-skin=digital] .note{font-family:var(--font-note);font-size:24px;color:var(--t-glow);transform:rotate(-4deg);display:inline-block;text-shadow:0 0 18px rgba(220,203,170,.45);pointer-events:none}
+
+/* ---------- scene markers and hairlines ---------- */
+[data-skin=digital] main{counter-reset:sec}
+[data-skin=digital] .sec{counter-increment:sec;border-top:1px solid var(--rule)}
+[data-skin=digital] .sec-head .kick,[data-skin=digital] .intro-body .kick,[data-skin=digital] .closing .kick{display:flex;align-items:center;gap:14px;transform:none;color:var(--c-text-muted);margin-bottom:18px}
+[data-skin=digital] .sec-head .kick::after,[data-skin=digital] .intro-body .kick::after{content:"";flex:1;height:1px;background:var(--rule);min-width:40px}
+[data-skin=digital] .sec-head > div{flex:1}
+[data-skin=digital] .page-hero + .sec,[data-skin=digital] .sec:has(#viewsw),[data-skin=digital] #view-list,[data-skin=digital] #view-timeline{border-top:0}
+/* the List / Timeline switch is a toolbar strip, not a full section */
+[data-skin=digital] .sec:has(#viewsw){padding-block:var(--space-6)}
+
+/* ---------- no boxes ---------- */
+[data-skin=digital] .card,[data-skin=digital] .ev,[data-skin=digital] .round,[data-skin=digital] .panel,[data-skin=digital] .notice,[data-skin=digital] .stage-banner,[data-skin=digital] .tlnow,[data-skin=digital] .person .ph,[data-skin=digital] .club-block .pic,[data-skin=digital] .tlday,[data-skin=digital] .ef{background:transparent;border:0;border-radius:var(--radius-card,0);box-shadow:none}
+[data-skin=digital] .card,[data-skin=digital] .round{border-top:1px solid var(--rule);padding:22px 0 8px;transform:none}
+[data-skin=digital] .grid{gap:0 48px}
+[data-skin=digital] .round .n{font-size:72px;color:transparent;-webkit-text-stroke:1.5px var(--c-gold)}
+[data-skin=digital] .stage-banner{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0}
+[data-skin=digital] .stat{color:var(--c-text)}
+[data-skin=digital] .panel{padding:32px 0;border-top:1px solid var(--rule)}
+
+/* ---------- ruled event rows ---------- */
+[data-skin=digital] .grid:has(> .ev){grid-template-columns:1fr;gap:0}
+[data-skin=digital] .ev{display:grid;grid-template-columns:140px 1fr auto;align-items:center;gap:8px 32px;padding:20px 0;border-top:1px solid var(--rule);transform:none;position:relative;isolation:isolate;overflow:visible;color:var(--c-text);background:linear-gradient(90deg,var(--c-deep-red),var(--c-deep-red)) 0 0/0% 100% no-repeat}
+[data-skin=digital] .grid:has(> .ev) > .ev:last-child{border-bottom:1px solid var(--rule)}
+[data-skin=digital] .ev .poster{display:none}
+[data-skin=digital] .ev .body{display:contents}
+[data-skin=digital] .ev .d{color:var(--c-text-muted)}
+[data-skin=digital] .ev h3{font:var(--weight-display) clamp(1.75rem,2.8vw,2.5rem)/1 var(--font-display);text-transform:uppercase;letter-spacing:.01em;background:none;width:auto;padding:0;margin:0}
+[data-skin=digital] .ev .by{border:0;padding:0;margin:0;background:none;transform:none;box-shadow:none;font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--c-text-muted)}
+[data-skin=digital] a.ev:hover,[data-skin=digital] a.ev:focus-visible{background-size:100% 100%;transform:none;border-top-color:transparent}
+[data-skin=digital] a.ev:hover .by,[data-skin=digital] a.ev:focus-visible .by{background:none;color:var(--c-text);box-shadow:none;transform:none;padding:0;font-weight:600}
+[data-skin=digital] .ev::before,[data-skin=digital] .ev::after{display:none}
+@media (prefers-reduced-motion:no-preference){[data-skin=digital] .ev{transition:background-size 450ms var(--ease-out)}}
+@media (max-width:720px){[data-skin=digital] .ev{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- expanding day panels (stacked on phone) ---------- */
+[data-skin=digital] .reel{background:transparent;padding:0}
+[data-skin=digital] .reel .spr{display:none}
+[data-skin=digital] .reel-pin{height:auto!important}
+[data-skin=digital] .reel-stick{position:static!important}
+[data-skin=digital] .reel .frames,[data-skin=digital] .reel-stick .frames{display:flex;width:auto!important;overflow:visible;padding:0;gap:0;animation:none!important;transform:none!important;cursor:default;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+[data-skin=digital] .frame,[data-skin=digital] .reel-stick .frame{flex:1 1 0;width:auto;min-height:min(60vh,520px);border-radius:0;border-left:1px solid var(--rule);background-color:transparent;padding:28px var(--gutter) 28px 24px;position:relative;overflow:hidden;animation:none!important}
+[data-skin=digital] .frame:first-child{border-left:0}
+[data-skin=digital] .frame.open{flex:3 1 0}
+[data-skin=digital] .frame .act{font-size:clamp(20px,2.4vw,36px);overflow-wrap:anywhere;hyphens:auto;transition:font-size 600ms var(--ease-out),color 450ms;color:transparent;-webkit-text-stroke:1.5px var(--c-text);transition:color 450ms}
+[data-skin=digital] .frame.open .act{color:var(--c-text);font-size:clamp(34px,5vw,80px)}
+[data-skin=digital] .frame ul,[data-skin=digital] .frame .sub{opacity:.0}
+[data-skin=digital] .frame.open ul,[data-skin=digital] .frame.open .sub{opacity:1}
+@media (prefers-reduced-motion:no-preference){[data-skin=digital] .frame{transition:flex 600ms var(--ease-out)}[data-skin=digital] .frame ul,[data-skin=digital] .frame .sub{transition:opacity 450ms}}
+@media (prefers-reduced-motion:reduce){[data-skin=digital] .frame ul,[data-skin=digital] .frame .sub{opacity:1}[data-skin=digital] .frame .act{color:var(--c-text)}}
+@media (max-width:860px){
+  [data-skin=digital] .reel .frames,[data-skin=digital] .reel-stick .frames{flex-direction:column}
+  [data-skin=digital] .frame,[data-skin=digital] .reel-stick .frame{flex:none;min-height:0;border-left:0;border-top:1px solid var(--rule)}
+  [data-skin=digital] .frame:first-child{border-top:0}
+  [data-skin=digital] .frame ul,[data-skin=digital] .frame .sub{opacity:1}
+  [data-skin=digital] .frame .act{color:var(--c-text);font-size:clamp(30px,8vw,48px)}
+}
+[data-skin=digital] .frame.bulbs::before,[data-skin=digital] .frame.bulbs::after,[data-skin=digital] .bulbs::before,[data-skin=digital] .bulbs::after{display:none}
+
+/* ---------- viewfinder hero + timecode ---------- */
+[data-skin=digital] .hero{padding-top:96px}
+[data-skin=digital] .vf{position:absolute;inset:88px var(--gutter) 24px;pointer-events:none;z-index:2}
+[data-skin=digital] .vf i{position:absolute;width:28px;height:28px;border:0 solid var(--c-text)}
+[data-skin=digital] .vf .tl{top:0;left:0;border-top-width:2px;border-left-width:2px}
+[data-skin=digital] .vf .tr{top:0;right:0;border-top-width:2px;border-right-width:2px}
+[data-skin=digital] .vf .bl{bottom:0;left:0;border-bottom-width:2px;border-left-width:2px}
+[data-skin=digital] .vf .br{bottom:0;right:0;border-bottom-width:2px;border-right-width:2px}
+[data-skin=digital] .vf .third{position:absolute;top:0;bottom:0;width:1px;background:var(--rule);opacity:.5}
+[data-skin=digital] .vf .v1{left:33.333%}[data-skin=digital] .vf .v2{left:66.666%}
+[data-skin=digital] .vf .rec{position:absolute;top:10px;left:50%;transform:translateX(-50%);font:600 12px/1 var(--font-mono);letter-spacing:.14em;color:var(--c-text);display:flex;align-items:center;gap:8px}
+[data-skin=digital] .vf .rec b{width:9px;height:9px;border-radius:50%;background:var(--c-primary)}
+@media (prefers-reduced-motion:no-preference){[data-skin=digital] .vf .rec b{animation:rec 1.4s steps(1) infinite}@keyframes rec{50%{opacity:.15}}}
+[data-skin=digital] .ticket{position:relative}
+[data-skin=digital] .ticket .note{position:absolute;top:-38px;left:-8px;color:var(--t-glow)}
+[data-skin=digital] .hero-photo img{filter:grayscale(1) contrast(1.15)}
+[data-skin=digital] .hero-photo::after{content:"";position:absolute;inset:0;background:var(--c-deep-red);mix-blend-mode:multiply;opacity:.9}
+@media (max-width:860px){[data-skin=digital] .vf .third,[data-skin=digital] .ticket .note{display:none}}
+
+/* ---------- ticker ---------- */
+[data-skin=digital] .ticker{overflow:hidden;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0;white-space:pre;font:600 12px/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--c-text-muted)}
+[data-skin=digital] .ticker .tk{display:inline-flex}
+@media (prefers-reduced-motion:no-preference){[data-skin=digital] .ticker .tk{animation:tick 28s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}}
+
+/* ---------- timeline rows, buttons, chrome ---------- */
+[data-skin=digital] .tlday::before,[data-skin=digital] .tlday::after{display:none}
+[data-skin=digital] .tlday{padding:0}
+[data-skin=digital] .ef{border-top:1px solid var(--rule);padding:14px 0}
+[data-skin=digital] .ef[data-s=announced]{border-top-color:var(--c-gold)}
+[data-skin=digital] .ef[data-s=live]{background:linear-gradient(90deg,rgba(196,154,85,.16),transparent 70%);border-top-color:var(--t-accent)}
+[data-skin=digital] .ef[data-s=slot]{border-top-style:dashed}
+[data-skin=digital] .ef[data-s=slot] .n{color:transparent;-webkit-text-stroke:1px var(--c-text-muted)}
+[data-skin=digital] .ef .go,[data-skin=digital] .more{color:var(--t-accent);font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+[data-skin=digital] .dh{border-bottom:0}
+[data-skin=digital] .chipn{border-radius:0}
+[data-skin=digital] .btn,[data-skin=digital] .chips button,[data-skin=digital] .chips a{border-radius:var(--radius)}
+[data-skin=digital] .btn-primary{box-shadow:0 0 28px rgba(215,25,32,.35)}
+[data-skin=digital] .site-header{background:rgba(9,9,9,.6);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+[data-skin=digital] .site-footer{background:transparent;border-top:1px solid var(--rule)}
+[data-skin=digital] .stage .dot{background:var(--t-accent)}
+
+/* ===== Readability pass: calmer type, bigger small text, steadier spacing ===== */
+[data-skin=digital] .sec-head h2,[data-skin=digital] .closing h2,[data-skin=digital] .page-hero h1,[data-skin=digital] .hero h1,[data-skin=digital] .dh h3,[data-skin=digital] .stat,[data-skin=digital] .round .n,[data-skin=digital] .ev h3,[data-skin=digital] .frame .act{font-weight:var(--weight-display);letter-spacing:.01em}
+[data-skin=digital] .hero h1{font-size:var(--size-hero);line-height:.92}
+[data-skin=digital] .page-hero h1{font-size:var(--size-heading);line-height:.95}
+[data-skin=digital] .sec-head h2,[data-skin=digital] .closing h2{font-size:var(--size-heading);line-height:.98}
+[data-skin=digital] .stat{font-size:clamp(2.5rem,4vw,3.5rem)}
+[data-skin=digital] .ev h3{font-size:clamp(1.75rem,2.6vw,2.5rem);line-height:1.05}
+[data-skin=digital] .round .n{font-size:72px}
+[data-skin=digital] .dh h3{font-size:clamp(2rem,3vw,2.75rem)}
+/* outlined word: home hero only */
+[data-skin=digital] .page-hero .out{color:inherit;-webkit-text-stroke:0}
+/* handwriting: the one note on the hero ticket, smaller */
+[data-skin=digital] .note{font-size:20px}
+/* labels: larger and clearer */
+[data-skin=digital] .kick,[data-skin=digital] .ef .k,[data-skin=digital] .frame .d,[data-skin=digital] .ev .d,[data-skin=digital] .band-label,[data-skin=digital] .dh .dl,[data-skin=digital] .hud,[data-skin=digital] .film-counter,[data-skin=digital] .site-footer h2,[data-skin=digital] .chipn,[data-skin=digital] .ev .by,[data-skin=digital] .ef .go,[data-skin=digital] .more{font-size:var(--size-label);font-weight:400;letter-spacing:.1em}
+[data-skin=digital] .kick,[data-skin=digital] .ev .d,[data-skin=digital] .band-label,[data-skin=digital] .dh .dl,[data-skin=digital] .ev .by{color:var(--c-text)}
+[data-skin=digital] .ticker,[data-skin=digital] .vf .rec{font-size:13px;letter-spacing:.14em}
+[data-skin=digital] .ef .k{color:var(--c-text)}
+/* reading text */
+[data-skin=digital] body{font-size:var(--size-body);line-height:1.6}
+[data-skin=digital] .lede{font-size:clamp(18px,1.5vw,21px);line-height:1.6}
+[data-skin=digital] .sec-body{font-size:18px;line-height:1.6;margin-top:20px}
+[data-skin=digital] .intro-body p.lede{font-size:clamp(18px,1.5vw,21px)}
+[data-skin=digital] .card p,[data-skin=digital] .round span,[data-skin=digital] .ef .r,[data-skin=digital] .frame ul,[data-skin=digital] .frame .sub{font-size:16px;line-height:1.55}
+[data-skin=digital] .muted{color:var(--c-text)}
+/* rhythm: one spacing scale */
+[data-skin=digital] .sec-head{margin-bottom:clamp(28px,3.5vw,44px);gap:16px 32px}
+[data-skin=digital] .sec-head .kick,[data-skin=digital] .intro-body .kick,[data-skin=digital] .closing .kick{margin-bottom:20px}
+[data-skin=digital] .sec-head h2{margin:0}
+[data-skin=digital] .intro-body{gap:20px}
+[data-skin=digital] .container{padding-left:var(--gutter);padding-right:var(--gutter)}
+[data-skin=digital] .card,[data-skin=digital] .round{padding:24px 0 12px}
+[data-skin=digital] .grid{row-gap:12px}
+[data-skin=digital] .ev{padding:18px 0;grid-template-columns:132px minmax(0,1fr) auto;column-gap:32px}
+[data-skin=digital] .frame,[data-skin=digital] .reel-stick .frame{min-height:min(52vh,440px);padding:24px 24px 28px}
+[data-skin=digital] .frame .act{font-size:clamp(1.75rem,2.6vw,2.5rem)}
+[data-skin=digital] .frame.open .act{font-size:clamp(2.5rem,4.6vw,4.5rem)}
+[data-skin=digital] .hero-grid{padding-top:40px;padding-bottom:16px;align-items:center}
+[data-skin=digital] .hero .container[style]{margin-top:32px!important}
+[data-skin=digital] .closing{gap:20px}
+[data-skin=digital] .btn{padding:14px 24px;min-height:48px;font:700 18px/1 var(--font-body);letter-spacing:0;text-transform:none}
+@media (max-width:860px){
+  [data-skin=digital] .hero h1{font-size:clamp(3.25rem,16vw,4.5rem)}
+  [data-skin=digital] .page-hero h1{font-size:clamp(2.5rem,12vw,3.25rem)}
+  [data-skin=digital] .sec-head h2,[data-skin=digital] .closing h2{font-size:clamp(2.25rem,10vw,3rem)}
+  [data-skin=digital] .frame .act,[data-skin=digital] .frame.open .act{font-size:clamp(2.25rem,9vw,3rem)}
+  [data-skin=digital] .vf{inset:76px 12px 12px}
+  [data-skin=digital] .hero-grid{padding-top:24px}
+}
+@media (max-width:720px){
+  [data-skin=digital] .ev{grid-template-columns:1fr;row-gap:6px}
+  [data-skin=digital] .ev .by{justify-self:start}
+  [data-skin=digital] .vf .bl,[data-skin=digital] .vf .br{display:none}
+}
+
+/* ===== Alignment pass: one gutter, one measure, one spacing scale (all values from tokens) ===== */
+/* reading text: one measure, left aligned to the same edge as headings */
+[data-skin=digital] .lede,[data-skin=digital] .sec-body,[data-skin=digital] .intro-body p,[data-skin=digital] .sec-head p,[data-skin=digital] .closing p,[data-skin=digital] .card p,[data-skin=digital] .panel p{max-width:var(--measure,64ch)}
+[data-skin=digital] .intro-body{max-width:none;gap:var(--space-5)}
+[data-skin=digital] .intro-body h2.h{margin:0}
+/* One spacing rule: every background band has the same padding above and below (--sec-pad) and no outer margin.
+   Trailing margins are removed so the visible space matches the padding. */
+[data-skin=digital] .page-hero .inner,[data-skin=digital] .site-footer{padding-block:var(--sec-pad)}
+[data-skin=digital] .site-footer{margin-top:0}
+[data-skin=digital] main .sec > .container > :last-child{margin-bottom:0}
+[data-skin=digital] .banner-strip{padding-block:var(--space-6)}
+[data-skin=digital] .sec-head{margin-bottom:var(--space-7)}
+[data-skin=digital] .sec-head h2{margin:0 0 var(--space-4)}
+[data-skin=digital] .sec-head .kick,[data-skin=digital] .intro-body .kick,[data-skin=digital] .closing .kick{margin-bottom:var(--space-5)}
+[data-skin=digital] .hero .container[style]{margin-top:var(--space-6)!important}
+/* hero: headline and mono label share the container edge, nothing clipped */
+[data-skin=digital] .hero{padding-top:var(--space-9);padding-bottom:var(--sec-pad)}
+[data-skin=digital] .hero-copy{gap:var(--space-5)}
+[data-skin=digital] .hero h1{line-height:1;padding-top:.04em;margin-left:-.03em}
+[data-skin=digital] .vf{inset:88px var(--gutter) var(--space-5)}
+/* stats: even grid, number over label, one baseline per row */
+[data-skin=digital] .intro-stats,[data-skin=digital] .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6) var(--space-6);margin-top:var(--space-6);align-items:start}
+[data-skin=digital] .intro-stats > div,[data-skin=digital] .stats > div{display:flex;flex-direction:column;gap:var(--space-2);border-top:1px solid var(--rule);padding-top:var(--space-4)}
+[data-skin=digital] .intro-stats .stat,[data-skin=digital] .stats .stat{display:block;font-size:clamp(2.5rem,4.2vw,3.5rem);line-height:1}
+[data-skin=digital] .intro-stats .muted,[data-skin=digital] .stats .muted{font-size:1rem;line-height:1.3}
+/* Club page: five numbers, one row on wide screens; on phones the odd last one takes the full row */
+@media (min-width:961px){[data-skin=digital] .stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:640px){[data-skin=digital] .intro-stats,[data-skin=digital] .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){[data-skin=digital] .stats > div:last-child:nth-child(odd){grid-column:1 / -1}}
+/* Nautica round dots centred on their column */
+@media (min-width:961px){[data-skin=digital] .rounds .round::after{left:50%;transform:translateX(-50%)}}
+/* footer: tagline gets room, same left edge */
+[data-skin=digital] .site-footer .top{margin-bottom:var(--space-7)}
+[data-skin=digital] .site-footer .strap{margin:0 0 var(--space-6)}
+[data-skin=digital] .site-footer .brand .muted{margin-top:var(--space-4)!important}
+@media (max-width:860px){[data-skin=digital] .hero{padding-top:calc(var(--space-9) + var(--space-5))}[data-skin=digital] .vf{inset:76px 12px 12px}}
+/* closings align to the same left edge as every other section */
+[data-skin=digital] .closing{text-align:left;align-items:flex-start;gap:var(--space-5)}
+[data-skin=digital] .closing h2{max-width:26ch}
+[data-skin=digital] .notice{text-align:left;padding:var(--space-6) 0}
+[data-skin=digital] .club-block .txt{gap:var(--space-5)}
+
+/* Day frames that are not links: all three open, nothing that looks clickable */
+[data-skin=digital] .frames.plain .frame .act{color:var(--c-text);-webkit-text-stroke:0}
+[data-skin=digital] .frames.plain .frame ul,[data-skin=digital] .frames.plain .frame .sub{opacity:1}
+html.street .frames.plain .frame:hover{transform:none}
+html.street .frames.plain .frame:hover .sc{animation:none}
+
+/* Gallery: photos start on the first screen */
+[data-skin=digital] .album .sec-head{margin-bottom:24px}

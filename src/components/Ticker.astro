@@ -1,0 +1,6 @@
+---
+// Mono caps marquee strip between hairlines. 28s loop, one per page, off under reduced motion.
+const { items = [] } = Astro.props;
+const line = items.join('  \u00b7  ');
+---
+<div class="ticker" aria-hidden="true"><div class="tk"><span>{line}  &middot;  </span><span>{line}  &middot;  </span></div></div>

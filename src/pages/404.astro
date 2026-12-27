@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Btn from '../components/Btn.astro';
+import PageHero from '../components/PageHero.astro';
+import { current, labels } from '../lib/content';
+import { year } from '../lib/links';
+const n = current.theme.labels.notFound;
+---
+<Base title="Page not found | Imperium" description="That page does not exist." path="/404/" noindex={true}>
+  <PageHero burn={true} kicker="404" title={n.title} lede={n.body}>
+    <div class="btn-row"><Btn href="/">{labels.system.notFound.cta}</Btn><Btn href={`/${year}/events/`} kind="line">Events</Btn></div>
+  </PageHero>
+</Base>

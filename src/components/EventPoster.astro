@@ -1,0 +1,10 @@
+---
+// Poster for an event row. Real poster when the event has posterUrl (C&D posters drop in through content),
+// otherwise a generated type poster (Bebas on halftone red). Shown as a floating preview on hover in the digital skin.
+import { current, fill } from '../lib/content';
+const { e, alt = true } = Astro.props;
+const t = current.theme.labels;
+---
+{e.posterUrl
+  ? <div class="poster"><img src={e.posterUrl} alt={alt ? `${e.name} poster` : ''} loading="lazy" width="640" height="480" /></div>
+  : <div class="poster gen" aria-hidden="true"><span class="pg-d">{e.day ? fill(t.dayLabel, { n: e.day }) : 'Day TBA'}</span><b class="pg-n">{e.name}</b><span class="pg-c">{e.club ?? 'Imperium'}</span></div>}

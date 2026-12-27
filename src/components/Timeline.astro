@@ -1,0 +1,86 @@
+---
+// Three-day timeline: one film strip per day, Morning / Afternoon / Night rows.
+// Frames fill as events are announced. A status field per event (announced, live, done) drives the look.
+import { buildTimeline } from '../lib/timeline';
+import { current, fill } from '../lib/content';
+import { eventLinkLabel } from '../lib/links';
+const { nightsOnly = false } = Astro.props;
+const tl = buildTimeline();
+const t = current.theme.labels;
+const K: Record<string, string> = { announced: 'Announced', live: 'Rolling', done: "That's a wrap" };
+const todayN = tl.today?.n ?? 1;
+---
+<div class="tlwrap" data-today={todayN}>
+  <div class={`tlnow${tl.hasLive ? ' on' : ''}`} aria-live="polite"><span class="dot" aria-hidden="true"></span><b class="nt">{tl.now[0]}</b><span class="ns">{tl.now[1]}</span></div>
+  <div class="tltabs" role="tablist" aria-label="Choose a day" hidden>
+    {tl.days.map((d) => <button type="button" role="tab" data-d={d.n} aria-selected={d.n === todayN ? 'true' : 'false'}>Day {d.n}</button>)}
+  </div>
+  <div class="tl">
+    {tl.days.map((d) => (
+      <section class={`tlday${tl.today?.n === d.n ? ' today' : ''}`} data-d={d.n} aria-labelledby={`tlh${d.n}`}>
+        <header class="dh"><span class="dl">{fill(t.dayLabel, { n: d.n })}</span><h3 id={`tlh${d.n}`}>{d.name}</h3>{tl.today?.n === d.n && tl.anyReal && <span class="chipn">{d.live ? 'On now' : 'Today'}</span>}</header>
+        {d.bands.filter((b) => !nightsOnly || b.key === 'night').map((b) => (
+          <div class="bd"><h4 class="band-label">{b.label}</h4>
+            <ul class="fl">
+              {b.frames.map((f) => (
+                <>
+                  {f.status === 'live' && d.all.find((x) => x.status === 'live')?.id === f.id && <li class="nowl" aria-hidden="true"><span>Now</span></li>}
+                  <li class={`ef${f.status === 'live' ? ' bulbs' : ''}`} data-s={f.status} data-base={f.status} data-type={f.type} data-club={f.club ?? ''} data-name={f.name ?? ''} data-st={f.startISO ? Date.parse(f.startISO) : undefined} data-en={f.endISO ? Date.parse(f.endISO) : undefined}>
+                    <div class="tx">
+                      <span class="k">{f.slot ? `Frame ${String(f.n).padStart(2, '0')}` : `${f.club} \u00b7 ${K[f.status]}`}</span>
+                      <b class="n">{f.slot ? 'Reveal soon' : f.name}</b>
+                      {!f.slot && (f.start || f.venue) && <span class="r">{[f.start && f.end ? `${f.start} to ${f.end}` : f.start, f.venue].filter(Boolean).join(' \u00b7 ')}</span>}
+                      {!f.slot && <span class="r rs">{f.result ?? 'Results on Unstop'}</span>}
+                      {f.url && f.status !== 'done' && <a class="go" href={f.url} target="_blank" rel="noopener">{eventLinkLabel} <span aria-hidden="true">&#8599;</span></a>}
+                    </div>
+                  </li>
+                </>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var w = document.currentScript.previousElementSibling; if (!w) return;
+    var K = { announced: 'Announced', live: 'Rolling', done: "That's a wrap" };
+    var days = [].slice.call(w.querySelectorAll('.tlday')), btns = [].slice.call(w.querySelectorAll('.tltabs button')), tabs = w.querySelector('.tltabs');
+    var frames = [].slice.call(w.querySelectorAll('.ef'));
+    var sel = +w.dataset.today || 1;
+    function show() { days.forEach(function (d) { d.classList.toggle('on', +d.dataset.d === sel); }); btns.forEach(function (b) { b.setAttribute('aria-selected', String(+b.dataset.d === sel)); }); }
+    // Status follows the clock when an event has times. Otherwise the status field from the content file is used.
+    function tick() {
+      var now = Date.now(), c = { slot: 0, announced: 0, live: 0, done: 0 }, liveDay = 0;
+      frames.forEach(function (f) {
+        var base = f.dataset.base, st = base, s = +f.dataset.st, e = +f.dataset.en;
+        if (base !== 'slot' && !isNaN(s) && !isNaN(e)) st = now >= e ? 'done' : now >= s ? 'live' : (base === 'done' || base === 'live' ? 'announced' : base);
+        if (st !== f.dataset.s) {
+          f.dataset.s = st; f.classList.toggle('bulbs', st === 'live');
+          var k = f.querySelector('.k'); if (k && st !== 'slot') k.textContent = f.dataset.club + ' \u00b7 ' + K[st];
+        }
+        c[st]++;
+        if (st === 'live') liveDay = +f.closest('.tlday').dataset.d;
+      });
+      days.forEach(function (d) {
+        var old = d.querySelector('.nowl'); if (old) old.remove();
+        var first = d.querySelector('.ef[data-s=live]');
+        if (first) { var li = document.createElement('li'); li.className = 'nowl'; li.setAttribute('aria-hidden', 'true'); li.innerHTML = '<span>Now</span>'; first.parentNode.insertBefore(li, first); }
+        var ch = d.querySelector('.chipn'); if (ch) ch.textContent = first ? 'On now' : 'Today';
+      });
+      var real = c.announced + c.live + c.done, nt, ns;
+      var lv = frames.filter(function (f) { return f.dataset.s === 'live'; }), nx = frames.filter(function (f) { return f.dataset.s === 'announced'; })[0];
+      if (real && c.done === real) { nt = "That's a wrap"; ns = 'Thank you for three days. Photos soon.'; }
+      else if (lv.length) { nt = 'Rolling now'; ns = lv.map(function (f) { return f.dataset.name; }).join(' \u00b7 '); }
+      else if (nx) { nt = 'Next up'; ns = nx.dataset.name; }
+      else { nt = 'Coming soon'; ns = 'Announcements go up on Instagram first.'; }
+      var now_ = w.querySelector('.tlnow'); now_.classList.toggle('on', lv.length > 0);
+      w.querySelector('.nt').textContent = nt; w.querySelector('.ns').textContent = ns;
+      if (liveDay && liveDay !== sel && !w.dataset.touched) { sel = liveDay; show(); }
+    }
+    if (tabs) { tabs.hidden = false; w.classList.add('js'); show(); btns.forEach(function (b) { b.addEventListener('click', function () { w.dataset.touched = '1'; sel = +b.dataset.d; show(); }); }); }
+    tick(); setInterval(tick, 30000);
+  })();
+</script>

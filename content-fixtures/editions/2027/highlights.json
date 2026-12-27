@@ -1,0 +1,23 @@
+{
+  "highlights": [
+    {
+      "id": "h1",
+      "day": 1,
+      "title": "Sample opening show",
+      "line": "Sample line about the highlight.",
+      "tag": "Opening"
+    },
+    {
+      "id": "h2",
+      "day": 1,
+      "title": "Sample finals",
+      "line": "Sample line."
+    },
+    {
+      "id": "h3",
+      "day": 2,
+      "title": "Sample cultural night",
+      "line": "Sample line."
+    }
+  ]
+}

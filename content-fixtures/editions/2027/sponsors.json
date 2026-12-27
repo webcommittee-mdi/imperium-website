@@ -1,0 +1,40 @@
+{
+  "sponsors": [
+    {
+      "id": "s0",
+      "name": "Sample Alpha",
+      "logo": "/media/fixtures/logo-alpha.svg",
+      "url": "https://example.com",
+      "days": [
+        1,
+        2,
+        3
+      ],
+      "order": 0,
+      "mouSigned": true
+    },
+    {
+      "id": "s1",
+      "name": "Sample Beta",
+      "logo": "/media/fixtures/logo-beta.svg",
+      "url": "https://example.com",
+      "days": [
+        1
+      ],
+      "order": 1,
+      "mouSigned": true
+    },
+    {
+      "id": "s2",
+      "name": "Sample Gamma",
+      "logo": "/media/fixtures/logo-gamma.svg",
+      "url": "https://example.com",
+      "days": [
+        2,
+        3
+      ],
+      "order": 2,
+      "mouSigned": true
+    }
+  ]
+}

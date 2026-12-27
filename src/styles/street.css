@@ -1,0 +1,93 @@
+/* STREET SKIN (look only). Layout untouched. Scoped to html.street, so removing the class (or this file) gives back the archive look.
+   Palette: C&D deck only. Red only on primary buttons, live tag and REC dot.
+   Hand font is one CSS variable, --hand (Permanent Marker). Handwritten text is set in capitals; pick a face whose capitals read as capitals. */
+html.street{--hand:'Permanent Marker','Gochi Hand',cursive;--hand-scale:.92;--numf:'Permanent Marker','Gochi Hand',cursive;--note:'Gochi Hand','Caveat Brush',cursive;--burg:var(--c-deep-red,#67151D);--gold:var(--c-gold,#C49A55);--cream:var(--c-cream,#DCCBAA);--char:var(--c-surface,#191919);--edge:max(var(--gutter,32px),calc((100vw - 1280px)/2 + var(--gutter,32px)));--hs:clamp(2px,.35vw,6px)}
+/* handwritten words: sprinkled, never body */
+html.street .hw{font-family:var(--hand);font-weight:400;text-transform:uppercase;font-size:calc(1em*var(--hand-scale));line-height:.7;display:inline-block;vertical-align:baseline;transform:rotate(-3deg);color:var(--cream);letter-spacing:0;-webkit-text-stroke:0;text-shadow:var(--hs) var(--hs) 0 var(--burg);padding:0 .06em}
+html.street h1.display .out{-webkit-text-stroke:0;color:var(--cream)}
+html.street h1.display,html.street .sec-head h2,html.street .intro .h,html.street .closing h2,html.street .club-block h2.h,html.street .page-hero h1{text-shadow:var(--hs) var(--hs) 0 var(--burg)}
+html.street h1.display .hw{font-size:calc(.8em*var(--hand-scale));margin-left:.04em}
+html.street .page-hero h1 .hw,html.street .closing h2 .hw{font-size:calc(.8em*var(--hand-scale))}
+@media(max-width:1000px){html.street h1.display .hw{font-size:calc(.7em*var(--hand-scale))}}
+@media(max-width:640px){html.street .hw{font-size:calc(.78em*var(--hand-scale))}html.street h1.display .hw{font-size:calc(.62em*var(--hand-scale))}html.street .page-hero h1 .hw{font-family:inherit;transform:none;text-shadow:inherit;color:inherit;font-size:1em;padding:0}}
+/* buttons: flat red, hard cream offset, tiny tilt */
+html.street .btn-primary,html.street .ticket .btn{background:var(--c-primary,#D71920);color:#fff;border-radius:0;box-shadow:4px 4px 0 var(--cream);transform:rotate(-1deg);transition:transform .15s,box-shadow .15s}
+html.street .btn-primary:hover,html.street .ticket .btn:hover{background:var(--c-primary,#D71920);color:#fff;transform:rotate(0) translate(-2px,-2px);box-shadow:7px 7px 0 var(--cream)}
+html.street .btn-line{outline:2px dashed var(--gold);outline-offset:-3px;border-radius:0}
+html.street .btn-line:hover{outline-style:solid;transform:rotate(1deg)}
+/* nav active and hover: marker underline */
+html.street .nav .link:hover,html.street .nav .link[aria-current]{text-decoration:underline wavy var(--gold) 2px;text-underline-offset:8px}
+/* hero ticket becomes a charcoal stub */
+html.street .ticket{--ticket-bg:var(--char);--ticket-edge:var(--cream);color:var(--cream)}
+html.street .ticket .note{font-family:var(--note);text-transform:uppercase;font-size:22px;color:var(--gold);transform:rotate(-6deg);text-shadow:none}
+/* stage banner as a gold ticket-end tag */
+html.street .stage-banner{background:transparent}
+html.street .stage-banner .stage{background:var(--gold);color:#090909;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%);padding:8px 14px 8px 22px}
+/* stats and round numbers: hand numerals, alternating tilt */
+html.street .intro-stats .stat{text-transform:uppercase;font-family:var(--numf);font-weight:400;color:var(--cream);text-shadow:var(--hs) var(--hs) 0 var(--burg);display:block;width:fit-content;white-space:nowrap}
+html.street .intro-stats>div:nth-child(odd) .stat{transform:rotate(-3deg)}html.street .intro-stats>div:nth-child(even) .stat{transform:rotate(2deg)}
+/* ticker as tape */
+html.street .ticker{background:var(--char);color:var(--cream);transform:rotate(-.7deg);box-shadow:0 -2px 0 var(--cream),0 2px 0 var(--cream);position:relative;z-index:3}
+/* event rows: dashed poster slots, hand day note */
+html.street .ev .poster:not(.gen){outline:2px dashed #858585;outline-offset:-2px}
+html.street .ev .body .d{font-family:var(--note);text-transform:uppercase;letter-spacing:0;font-size:18px;line-height:12px;height:12px;color:var(--gold)}
+html.street a.ev{transition:transform .2s}
+html.street a.ev:hover{transform:rotate(-.4deg)}
+/* nautica panel: no card, dashed rules; rounds with hand numerals */
+html.street .panel{background:transparent;outline:2px dashed var(--c-border-subtle);outline-offset:-2px}
+html.street .round{background:transparent;border-top-color:transparent;outline:2px dashed var(--c-border-subtle);outline-offset:-2px;border-radius:0}
+html.street .round .n{text-transform:uppercase;font-family:var(--numf);font-weight:400;color:var(--cream);text-shadow:var(--hs) var(--hs) 0 var(--burg);display:block;transform:rotate(-4deg)}
+/* day frames: keep photo and sprockets, hand day label */
+html.street .frame .d{font-family:var(--note);text-transform:uppercase;letter-spacing:0;font-size:20px;line-height:12px;height:12px;color:var(--cream)}
+html.street .frame .act{text-shadow:var(--hs) var(--hs) 0 var(--burg);background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 3px no-repeat;padding-bottom:6px;transition:background-size var(--dur-slow,800ms) var(--ease-out,ease)}
+html.street .frame:hover .act,html.street .frame:focus-visible .act{background-size:100% 3px}
+html.street .frame{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}html.street .frame:hover{transform:rotate(-.8deg) scale(1.01)}
+/* sponsor slots: taped dashed */
+html.street .slot{outline:2px dashed #858585;outline-offset:-2px;background:transparent;position:relative;border-radius:0}
+html.street .slot::before{content:"";position:absolute;left:50%;top:-9px;width:44px;height:16px;margin-left:-22px;background:rgba(220,203,170,.8);transform:rotate(-3deg)}
+/* club picture as a white-edged sticker */
+html.street .club-block .pic{outline:6px solid var(--c-text,#F2EFE8);border-radius:0;transform:rotate(-1.2deg);box-shadow:8px 8px 0 var(--burg)}
+/* stickers and notes: absolute overlays inside existing sections, no layout impact */
+html.street .si{position:absolute;width:var(--w);height:auto;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg));filter:drop-shadow(0 5px 0 rgba(0,0,0,.5));cursor:grab;touch-action:none;z-index:6;user-select:none;-webkit-user-drag:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .18s}
+html.street .si:hover{transform:translate(var(--dx,0),var(--dy,0)) rotate(calc(var(--r,0deg)*-.6)) scale(1.07)}
+html.street .si.nav-hide{opacity:0;pointer-events:none}
+html.street .si.drag{cursor:grabbing;transition:none;z-index:20}
+html.street .hn{text-transform:uppercase;position:absolute;margin:0;z-index:5;pointer-events:none;font-family:var(--note);font-size:clamp(20px,2vw,28px);line-height:1;color:var(--cream);transform:rotate(var(--r,-4deg));white-space:nowrap}
+html.street main .sec,html.street .hero,html.street .page-hero{position:relative}
+/* the older component stickers are replaced by the overlays above */
+html.street .tk-stk,html.street .footer-stk{display:none}
+html.street .nw{white-space:nowrap;display:inline-block}
+/* room for letter tails, and for text inside dashed frames */
+html.street .hw{padding-bottom:.12em}
+html.street .panel{padding:clamp(20px,3vw,40px)}
+html.street .round{padding:20px}
+html.street .round>*{overflow-wrap:break-word}
+@media (prefers-reduced-motion:no-preference){html.street .si.in{animation:st-slap .5s cubic-bezier(.2,1.6,.4,1) backwards}@keyframes st-slap{from{opacity:0;scale:2.2;rotate:25deg}}}
+@media(max-width:860px){html.street .hn{display:none}html.street .si.hide-s{display:none}}
+@media (hover:none){html.street .si{cursor:default;pointer-events:none}}
+
+/* hero: halftone dots fading from the bottom-left corner (CSS only), spray-in headline, line boil */
+html.street .hero::after{content:"";position:absolute;left:0;bottom:0;width:min(46vw,560px);height:min(46vw,420px);pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(242,239,232,.16) 1.3px,transparent 1.6px) 0 0/10px 10px;-webkit-mask:radial-gradient(70% 70% at 0 100%,#000,transparent);mask:radial-gradient(70% 70% at 0 100%,#000,transparent)}
+@media (prefers-reduced-motion:no-preference){
+  html.street .hero h1.display{animation:st-spray .9s steps(9) backwards}
+  @keyframes st-spray{from{clip-path:inset(0 100% 0 0);filter:blur(5px)}to{clip-path:inset(0 0 0 0);filter:blur(0)}}
+  html.street .boil-on{filter:url(#st-boil-a)}
+  html.street .boil-on.f2{filter:url(#st-boil-b)}html.street .boil-on.f3{filter:url(#st-boil-c)}html.street .boil-on.f4{filter:url(#st-boil-d)}
+}
+/* event names: shift and tilt on hover or focus; status tags sit at an angle */
+html.street a.ev h3{transition:transform var(--dur-base,450ms) var(--ease-out,ease);transform-origin:0 70%}
+@media (hover:hover){html.street a.ev:hover h3{transform:translateX(14px) rotate(-1.5deg)}}
+html.street a.ev:focus-visible h3{transform:translateX(14px) rotate(-1.5deg)}
+/* day numerals: hand, burgundy shadow, wobble on hover */
+html.street .frame .sc{font:var(--weight-display) clamp(1.75rem,3vw,2.5rem)/1 var(--font-display);letter-spacing:.02em;text-shadow:var(--hs) var(--hs) 0 var(--burg);display:inline-block;transform-origin:0 100%}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){html.street .frame:hover .sc{animation:st-wobble .5s ease-in-out}}
+@keyframes st-wobble{25%{transform:rotate(-4deg)}60%{transform:rotate(3deg)}100%{transform:none}}
+html.street body,html.street main{overflow-x:clip}
+
+/* footer: credits only. The roll autoplays, pauses on hover and focus, wheel or touch scrolls it, links stay live */
+html.street .credits-set .tag,html.street .credits-set .strap{font-family:var(--hand);text-transform:uppercase;font-size:calc(34px*var(--hand-scale));line-height:1.1;color:var(--cream);transform:rotate(-2deg)}
+html.street .credits-set section a{display:inline-block;padding:2px 6px;transition:transform .2s,color .2s}
+html.street .credits-set section a:hover,html.street .credits-set section a:focus-visible{color:var(--cream);text-decoration:underline wavy var(--gold) 3px;text-underline-offset:8px;transform:rotate(-2deg) scale(1.04)}
+html.street .credits-set section a:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+/* hand letters drop below the line, so the text after them starts lower */
+html.street .page-hero h1:has(.hw),html.street .sec-head h2:has(.hw),html.street .intro .h:has(.hw),html.street .closing h2:has(.hw){margin-bottom:.45em}

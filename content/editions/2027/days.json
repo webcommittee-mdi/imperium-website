@@ -1,0 +1,16 @@
+{
+  "days": [
+    {
+      "n": 1,
+      "focus": "highlights"
+    },
+    {
+      "n": 2,
+      "focus": "highlights"
+    },
+    {
+      "n": 3,
+      "focus": "artist"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+---
+// Photo viewer for every .photos button on the page: arrows move between photos, Esc or a click outside closes it.
+---
+<dialog class="lightbox" id="lb" aria-label="Photo viewer">
+  <button class="btn btn-ghost lb-close" id="lb-close" aria-label="Close">Close</button>
+  <button class="btn btn-ghost lb-nav lb-prev" id="lb-prev" aria-label="Previous photo">&larr;</button>
+  <figure class="lb-frame"><img alt="" id="lb-img" /><figcaption id="lb-cap" class="muted"></figcaption></figure>
+  <button class="btn btn-ghost lb-nav lb-next" id="lb-next" aria-label="Next photo">&rarr;</button>
+</dialog>
+<script>
+  // Projector lightbox: opens as a 2.39:1 frame, arrows or buttons move between photos, Esc returns focus to the photo.
+  const lb = document.getElementById('lb') as HTMLDialogElement;
+  const img = document.getElementById('lb-img') as HTMLImageElement;
+  const cap = document.getElementById('lb-cap')!;
+  const tiles = [...document.querySelectorAll<HTMLButtonElement>('.photos button')];
+  let i = 0, from: HTMLElement | null = null;
+  const show = (n: number) => {
+    i = (n + tiles.length) % tiles.length;
+    const b = tiles[i];
+    img.classList.remove('swap'); void img.offsetWidth; img.classList.add('swap');
+    img.src = b.dataset.full!; img.alt = b.dataset.alt!; cap.textContent = b.dataset.alt!;
+  };
+  tiles.forEach((b, n) => b.addEventListener('click', () => { from = b; show(n); lb.showModal(); }));
+  document.getElementById('lb-close')?.addEventListener('click', () => lb.close());
+  document.getElementById('lb-prev')?.addEventListener('click', () => show(i - 1));
+  document.getElementById('lb-next')?.addEventListener('click', () => show(i + 1));
+  lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('close', () => from?.focus());
+</script>

@@ -1,0 +1,17 @@
+---
+import { outlineLast } from '../lib/outline';
+// Letterbox page header: black bars top and bottom, ink band between.
+import Sticker from './Sticker.astro';
+const { kicker, title, lede, plain = false, burn = false, stickers = [] } = Astro.props;
+---
+<section class={`page-hero grain${plain ? ' plain' : ''}${burn ? ' burn' : ''}`}>
+  <div class="bar" aria-hidden="true"></div>
+  <div class="inner"><div class="container">
+    {kicker && <span class="kick">{kicker}</span>}
+    <h1 set:html={outlineLast(title)}></h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div></div>
+  <div class="bar" aria-hidden="true"></div>
+  {stickers.map((s: any, i: number) => <Sticker name={s.name} w={s.w ?? 120} class={`ph-stk ph-stk-${i + 1}`} />)}
+</section>

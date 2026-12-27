@@ -1,0 +1,24 @@
+{
+  "faq": [
+    {
+      "group": "Competitions",
+      "question": "Who can enter the competitions?",
+      "answer": "Competitions are open to everyone. Each competition lists its eligibility and team size on its Unstop page."
+    },
+    {
+      "group": "Competitions",
+      "question": "What does it cost to take part?",
+      "answer": "Any entry fee is shown on the competition's Unstop page before you register."
+    },
+    {
+      "group": "Venue",
+      "question": "Where is MDI Gurgaon?",
+      "answer": "Mehrauli Road, Sukhrali, Gurugram 122007, Haryana."
+    },
+    {
+      "group": "Contact",
+      "question": "Who do I contact?",
+      "answer": "Write to imperium@mdi.ac.in, or message Imperium on Instagram."
+    }
+  ]
+}

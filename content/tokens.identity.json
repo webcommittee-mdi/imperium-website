@@ -1,0 +1,382 @@
+{
+  "$meta": {
+    "file": "tokens.identity.json",
+    "layer": "identity (constant every year, never changed by a theme)",
+    "version": "0.3.0",
+    "date": "2026-12-18",
+    "status": "C&D palette applied (step 1 of redesign). Replaces identity v2 violet",
+    "format": "W3C design tokens style: $value, $type. status = confirmed | provisional | proposed",
+    "note": "Values from C&D design brief (tokens.identity.cd.json). One-file visual swap: colours, fonts, sizes, radius, grain all live here. No violet. Primary red only for fills, rules, REC dot and type 24px+, never small text."
+  },
+  "colour": {
+    "ink": {
+      "$value": "#252525",
+      "$type": "color",
+      "status": "decided",
+      "use": "Raised surface (C&D surfaceAlt)"
+    },
+    "canvas": {
+      "$value": "#090909",
+      "$type": "color",
+      "status": "decided",
+      "use": "Page background (C&D bg)"
+    },
+    "surface": {
+      "$value": "#191919",
+      "$type": "color",
+      "status": "decided",
+      "use": "Header, footer, panels (C&D surface)"
+    },
+    "surface-raised": {
+      "$value": "#252525",
+      "$type": "color",
+      "status": "decided",
+      "use": "Hovered rows, menus, modals (C&D surfaceAlt)"
+    },
+    "border-subtle": {
+      "$value": "#383838",
+      "$type": "color",
+      "status": "decided",
+      "use": "Decorative dividers (C&D border)"
+    },
+    "border-strong": {
+      "$value": "#858585",
+      "$type": "color",
+      "status": "decided",
+      "use": "Input and chip borders that must be seen (3:1+)"
+    },
+    "text": {
+      "$value": "#F2EFE8",
+      "$type": "color",
+      "status": "decided",
+      "use": "Body, headings and every small label on dark (C&D text)"
+    },
+    "text-muted": {
+      "$value": "#858585",
+      "$type": "color",
+      "status": "decided",
+      "use": "Secondary text at 16px and up only (5.4:1 on bg, 4.76:1 on surface). Use text colour for 12px labels"
+    },
+    "primary": {
+      "$value": "#D71920",
+      "$type": "color",
+      "status": "decided",
+      "use": "Brand red. Fills, rules, REC dot and type 24px+ only. Never small text. White label on it is 5.19:1"
+    },
+    "primary-hover": {
+      "$value": "#B5141A",
+      "$type": "color",
+      "status": "decided",
+      "use": "Primary button hover and pressed. White label stays above 4.5:1"
+    },
+    "deep-red": {
+      "$value": "#67151D",
+      "$type": "color",
+      "status": "decided",
+      "use": "Row wipe, hero tint, dark red fills. Text on it passes easily"
+    },
+    "gold": {
+      "$value": "#C49A55",
+      "$type": "color",
+      "status": "decided",
+      "use": "About 5% accent. Live state, highlights, small links. 7.68:1 on bg"
+    },
+    "cream": {
+      "$value": "#DCCBAA",
+      "$type": "color",
+      "status": "decided",
+      "use": "Optional vintage cream for glow and soft highlights"
+    },
+    "muted-blue": {
+      "$value": "#526777",
+      "$type": "color",
+      "status": "decided",
+      "use": "Decoration only, never text"
+    },
+    "paper": {
+      "$value": "#DCCBAA",
+      "$type": "color",
+      "status": "decided",
+      "use": "Rare light sections. Dark text on top"
+    },
+    "success": {
+      "$value": "#3DD68C",
+      "$type": "color",
+      "status": "provisional",
+      "use": "Stage = Live / Open dot (functional status colour)"
+    },
+    "error": {
+      "$value": "#FF6B81",
+      "$type": "color",
+      "status": "provisional",
+      "use": "Errors and 404 accents"
+    },
+    "logo-flame-start": {
+      "$value": "#ee1879",
+      "$type": "color",
+      "status": "decided",
+      "use": "LOGO ONLY (C&D deck p5). Never a UI colour"
+    },
+    "logo-flame-end": {
+      "$value": "#fbae56",
+      "$type": "color",
+      "status": "decided",
+      "use": "LOGO ONLY (C&D deck p5). Never a UI colour"
+    },
+    "logo-flame-mid": {
+      "$value": "#f2624c",
+      "$type": "color",
+      "status": "decided",
+      "use": "LOGO ONLY. C&D logo coral. Never a UI colour"
+    },
+    "logo-black": {
+      "$value": "#080604",
+      "$type": "color",
+      "status": "decided",
+      "use": "LOGO ONLY. C&D logo black. Never a UI colour"
+    },
+    "line": {
+      "$value": "rgba(242,239,232,0.22)",
+      "$type": "color",
+      "status": "decided",
+      "use": "Hairline rules and grid lines (decorative, never the only cue)"
+    },
+    "film": {
+      "$value": "{colour.cream}",
+      "$type": "color",
+      "status": "decided",
+      "use": "Section tone light: background (Vintage Cream #DCCBAA). Pair only with ink-on-film text"
+    },
+    "ink-on-film": {
+      "$value": "#090909",
+      "$type": "color",
+      "status": "decided",
+      "use": "Text on light tone (12.5:1)"
+    },
+    "muted-on-film": {
+      "$value": "#454545",
+      "$type": "color",
+      "status": "decided",
+      "use": "Secondary text on light tone, 16px and up (6.0:1). Steel grey and #5a5a5a fail on cream"
+    },
+    "accent-on-film": {
+      "$value": "{colour.deep-red}",
+      "$type": "color",
+      "status": "decided",
+      "use": "Links, small accents and outlines on light tone (7.7:1). Gold and red fail for small text on cream"
+    },
+    "line-on-film": {
+      "$value": "rgba(9,9,9,0.22)",
+      "$type": "color",
+      "status": "decided",
+      "use": "Hairlines on film tone (decorative)"
+    },
+    "border-on-film": {
+      "$value": "#6b6b6b",
+      "$type": "color",
+      "status": "decided",
+      "use": "Borders that must be seen on light tone (3.3:1)"
+    },
+    "muted-on-burgundy": {
+      "$value": "{colour.cream}",
+      "$type": "color",
+      "status": "decided",
+      "use": "Secondary text on burgundy tone (7.7:1). Steel grey fails there (3.3:1)"
+    },
+    "border-on-burgundy": {
+      "$value": "rgba(242,239,232,0.5)",
+      "$type": "color",
+      "status": "decided",
+      "use": "Dashed outlines and borders on burgundy tone"
+    },
+    "line-strong": {
+      "$value": "#858585",
+      "$type": "color",
+      "status": "decided",
+      "use": "Borders that must be seen (3:1+)"
+    }
+  },
+  "gradient": {
+    "dusk": {
+      "$value": "linear-gradient(180deg, #090909 0%, #191919 60%, #67151D 100%)",
+      "$type": "gradient",
+      "status": "decided",
+      "use": "Hero and section backdrops. Black to deep red"
+    }
+  },
+  "font": {
+    "family-heading": {
+      "$value": "'Bebas Neue', Impact, 'Arial Narrow', sans-serif",
+      "$type": "fontFamily",
+      "status": "proposed",
+      "use": "Display and headings. Bebas has one weight (400), uppercase"
+    },
+    "family-body": {
+      "$value": "'DM Sans Variable', 'DM Sans', 'Noto Sans Devanagari', system-ui, sans-serif",
+      "$type": "fontFamily",
+      "status": "confirmed-by-use",
+      "use": "Every paragraph and UI string"
+    },
+    "family-devanagari": {
+      "$value": "'Noto Sans Devanagari', sans-serif",
+      "$type": "fontFamily",
+      "status": "proposed",
+      "use": "Hindi words in headings and copy"
+    },
+    "weight": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "black": 800,
+      "display": 400
+    },
+    "size": {
+      "$note": "C&D sizes. hero for the home hero, heading for page heroes and section heads",
+      "hero": {
+        "$value": "clamp(4rem, 11vw, 10rem)",
+        "status": "decided"
+      },
+      "heading": {
+        "$value": "clamp(2rem, 5vw, 4rem)",
+        "status": "decided"
+      },
+      "body": {
+        "$value": "1rem",
+        "status": "decided"
+      },
+      "label": {
+        "$value": "0.75rem",
+        "status": "decided",
+        "use": "Mono caps, 0.1em tracking, text colour"
+      }
+    },
+    "line-height": {
+      "tight": 1.05,
+      "heading": 1.15,
+      "body": 1.6
+    },
+    "family-mono": {
+      "$value": "'Space Mono', ui-monospace, monospace",
+      "$type": "fontFamily",
+      "status": "proposed",
+      "use": "Timecodes, labels, meta. 12px+, uppercase, text colour (not muted, not red)"
+    },
+    "rule": "Display, mono and note faces never set a paragraph"
+  },
+  "space": {
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "24px",
+    "6": "32px",
+    "7": "48px",
+    "8": "64px",
+    "9": "96px"
+  },
+  "radius": {
+    "base": {
+      "$value": "2px",
+      "$type": "dimension",
+      "status": "decided",
+      "use": "One radius everywhere (buttons, inputs, chips, media)"
+    },
+    "none": "0px",
+    "card": {
+      "$value": "0px",
+      "$type": "dimension",
+      "status": "decided",
+      "use": "No boxed cards"
+    },
+    "pill": "999px"
+  },
+  "layout": {
+    "container-max": "1280px",
+    "gutter-desktop": "clamp(20px, 4vw, 56px)",
+    "gutter-mobile": "20px",
+    "breakpoints": {
+      "mobile": "390px",
+      "tablet": "768px",
+      "desktop": "1440px"
+    },
+    "container": "full-bleed sections, text inset by gutter only",
+    "section-pad": "clamp(56px, 8vw, 112px)",
+    "separator": "1px solid {colour.line}",
+    "measure": "64ch",
+    "$note": "One left gutter (--gutter), one measure for reading text (--measure), one section pad (--sec-pad), one spacing scale (--space-1 to --space-9)"
+  },
+  "motion": {
+    "duration-fast": "180ms",
+    "duration-base": "450ms",
+    "duration-slow": "800ms",
+    "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "reduced-motion": "Respect prefers-reduced-motion: no parallax, no auto-rolling strips, fades only",
+    "duration-develop": "1500ms",
+    "duration-hero": "2800ms",
+    "easing-in": "cubic-bezier(0.6, 0, 0.8, 0.2)",
+    "stagger": "80ms",
+    "reveal-distance": "44px",
+    "easing-out": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+    "wipe": "450ms",
+    "panel": "600ms",
+    "rise": "900ms",
+    "ticker": "28s linear, max once per section",
+    "timecode-fps": 12,
+    "$note": "C&D: 180ms fast, 450ms smooth (base), 800ms cinematic (slow)"
+  },
+  "focus": {
+    "ring": "0 0 0 3px {colour.gold}",
+    "status": "decided"
+  },
+  "rules": [
+    "No boxed or rounded cards. Structure comes from hairlines, type scale and photo",
+    "Palette split about 65% black and surface, 20% text, 10% red, 5% gold",
+    "Red is for fills, rules, the REC dot and type 24px and up. Never small text",
+    "White label on red buttons, 18px bold",
+    "No violet anywhere",
+    "Outlined (stroked) type for at most one word per headline"
+  ],
+  "effects": {
+    "grain-opacity": {
+      "$value": "0.12",
+      "status": "decided",
+      "use": "Film grain overlay on the whole page. 0 turns it off"
+    },
+    "grade-red": {
+      "$value": "#D71920",
+      "status": "decided",
+      "use": "Red used to grade photos and loops (duotone with black)"
+    },
+    "burn-a": {
+      "$value": "#D71920",
+      "status": "decided",
+      "use": "Film burn start (red)"
+    },
+    "burn-b": {
+      "$value": "#C49A55",
+      "status": "decided",
+      "use": "Film burn end (projector gold)"
+    },
+    "flicker-opacity": {
+      "$value": "0.96",
+      "status": "decided",
+      "use": "Lowest opacity of the projector flicker (1 = off)"
+    },
+    "flicker-time": {
+      "$value": "8s",
+      "status": "decided",
+      "use": "Projector flicker loop length"
+    },
+    "sweep-time": {
+      "$value": "9s",
+      "status": "decided",
+      "use": "Red light sweep loop length"
+    },
+    "sticker-max": {
+      "$value": "8",
+      "status": "decided",
+      "use": "Most stickers allowed on screen at once"
+    }
+  }
+}

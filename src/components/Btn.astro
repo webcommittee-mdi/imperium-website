@@ -1,0 +1,4 @@
+---
+const { href, external = false, kind = 'primary' } = Astro.props;
+---
+<a class={`btn btn-${kind}`} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}><slot /></a>

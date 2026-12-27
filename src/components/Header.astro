@@ -1,0 +1,18 @@
+---
+import { stageButton, p, navItems } from '../lib/links';
+const { currentPath = '/' } = Astro.props;
+const btn = stageButton();
+const nav = navItems();
+const yearHome = p('/{year}/');
+const isCurrent = (href: string) => (href === yearHome ? currentPath === href : currentPath.startsWith(href));
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="wordmark logo-link" href="/"><img src="/brand/imperium27-white-noring.webp" alt="Imperium 27" width="420" height="171" /></a>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      {nav.map((n) => <a class="link" href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      <a class="btn btn-primary" href={btn.href} target={btn.external ? '_blank' : undefined} rel={btn.external ? 'noopener' : undefined}>{btn.short}</a>
+    </nav>
+  </div>
+</header>

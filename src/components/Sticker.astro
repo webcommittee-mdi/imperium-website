@@ -1,0 +1,5 @@
+---
+// Decorative halftone sticker (C&D). Never conveys content: alt empty, aria-hidden. Rotated, overlapping a section edge.
+const { name, class: cls = '', w = 140 } = Astro.props;
+---
+<img class={`stk ${cls}`} src={`/brand/stickers/sticker-${name}.webp`} alt="" aria-hidden="true" width={w} loading="lazy" decoding="async" />

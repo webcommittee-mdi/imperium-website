@@ -1,0 +1,14 @@
+---
+// Short story block: a heading and one or two short paragraphs.
+const { kicker, heading, paras = [], id, tone } = Astro.props;
+---
+<section class="sec intro" id={id} data-tone={tone}>
+  <div class="container">
+    <div class="intro-body">
+      {kicker && <span class="kick">{kicker}</span>}
+      {heading && <h2 class="h">{heading}</h2>}
+      {paras.filter(Boolean).map((t: string) => <p class="lede">{t}</p>)}
+      <slot />
+    </div>
+  </div>
+</section>

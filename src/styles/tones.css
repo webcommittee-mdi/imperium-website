@@ -1,0 +1,49 @@
+/* SECTION TONES (light tone = Vintage Cream via the film tokens). Skin only: a section picks a background with data-tone="dark|charcoal|burgundy|light".
+   No tone means dark (the page background). Colours come from tokens, so one file change re-tones the site.
+   Each tone redeclares the text, line and accent variables the rest of the CSS already reads, so components
+   (buttons, links, stickers, focus ring) follow without per-component rules.
+   Light tone rules: text is ink, red only for large words and fills, no gold, muted text only at 16px and up. */
+
+[data-tone]{background:var(--tone-bg);color:var(--c-text)}
+[data-tone=dark]{--tone-bg:var(--c-canvas)}
+
+[data-tone=charcoal]{--tone-bg:var(--c-surface)}
+
+[data-tone=burgundy]{
+  --tone-bg:var(--c-deep-red);
+  --c-text-muted:var(--c-muted-on-burgundy);
+  --c-line:var(--c-border-on-burgundy);
+  --c-border-subtle:var(--c-border-on-burgundy);
+  --c-border-strong:var(--c-border-on-burgundy);
+  --rule:var(--c-line);
+  --t-accent:var(--c-gold);
+  --burg:var(--c-canvas);
+}
+
+[data-tone=light]{
+  --tone-bg:var(--c-film);
+  --c-text:var(--c-ink-on-film);
+  --c-text-muted:var(--c-muted-on-film);
+  --c-line:var(--c-line-on-film);
+  --c-border-subtle:var(--c-line-on-film);
+  --c-border-strong:var(--c-border-on-film);
+  --rule:var(--c-line-on-film);
+  --c-gold:var(--c-accent-on-film);
+  --gold:var(--c-accent-on-film);
+  --cream:var(--c-ink-on-film);
+  --burg:var(--c-primary);
+  --t-accent:var(--c-accent-on-film);
+  position:relative;
+}
+/* pasted-paper feel: faint halftone on the right edge, behind the content */
+[data-tone=light]::before{content:"";position:absolute;right:0;top:0;bottom:0;width:min(34vw,420px);pointer-events:none;z-index:0;
+  background:radial-gradient(circle,color-mix(in srgb,var(--c-ink-on-film) 16%,transparent) 1.3px,transparent 1.7px) 0 0/10px 10px;
+  -webkit-mask:linear-gradient(to left,#000,transparent);mask:linear-gradient(to left,#000,transparent)}
+[data-tone=light]>:not(.si):not(.hn){position:relative;z-index:1}
+/* large handwritten words take the red, the one place red text is allowed on light */
+html.street [data-tone=light] .hw{color:var(--c-primary);text-shadow:none}
+[data-tone=light] .sec-head h2,[data-tone=light] .intro .h,[data-tone=light] .intro-stats .stat{text-shadow:var(--hs) var(--hs) 0 color-mix(in srgb,var(--c-primary) 28%,transparent)}
+[data-tone=light] .intro-stats .stat{color:var(--c-ink-on-film)}
+[data-tone=light] .slot::before{background:color-mix(in srgb,var(--c-gold) 55%,transparent)}
+[data-tone=light] .si{filter:drop-shadow(0 4px 0 color-mix(in srgb,var(--c-ink-on-film) 22%,transparent))}
+[data-tone=light] :focus-visible{outline-color:var(--c-ink-on-film)}

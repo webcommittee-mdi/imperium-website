@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import StageBanner from '../../components/StageBanner.astro';
+import Intro from '../../components/Intro.astro';
+import Days from '../../components/Days.astro';
+import { pages, current, fill, site, labels } from '../../lib/content';
+import { formatRange } from '../../lib/stage';
+import StageCta from '../../components/StageCta.astro';
+import { year, stage, registerLine } from '../../lib/links';
+
+export function getStaticPaths() { return [{ params: { year: String(site.currentEdition) } }]; }
+
+const c = pages.year;
+const e = current.edition;
+const t = current.theme.labels;
+const when = formatRange(e.dates.start, e.dates.end);
+const v = { year, dates: when };
+// Registration steps make sense only before the fest starts.
+const canRegister = stage === 'announced' || stage === 'open';
+---
+<Base title={fill(c.title, v)} description={fill(c.description, v)} path={`/${year}/`}>
+  <PageHero stickers={[{ name: 'camera-red', w: 140 }]} kicker={t.tagline} title={fill(c.h1, v)} lede={c.heroLede}><div class="btn-row"><StageCta /></div></PageHero>
+  <div class="container banner-strip"><StageBanner /></div>
+
+  <Intro tone="light" kicker={c.intro.kicker} heading={c.intro.heading} paras={[c.intro.p1]} />
+
+  <section class="sec" data-tone="charcoal">
+    <div class="container sec-head" style="margin-bottom:24px"><div><span class="kick">{c.nightsKicker}</span><h2>{c.nightsHeading}</h2><p class="lede muted" style="margin:16px 0 0;max-width:640px">{c.nightsBody}</p></div></div>
+    <Days showArtists={true} />
+  </section>
+
+  {canRegister && (
+  <section class="sec" id="register" style="scroll-margin-top:96px">
+    <div class="container">
+      <div class="sec-head"><div><span class="kick">{c.getInKicker}</span><h2>{c.getInHeading}</h2><p class="lede muted sec-body">{registerLine} {c.getInBody}</p></div></div>
+      <ol class="steps">{c.steps.map((x: string) => <li>{x}</li>)}</ol>
+    </div>
+  </section>
+  )}
+
+  <section class="sec">
+    <div class="container">
+      <div class="panel" style="align-items:center">
+        <div class="l"><span class="kick">{c.unstopKicker}</span><h2 class="name">{c.unstopHeading}</h2><p class="lede" style="margin:0">{c.unstopBody}</p></div>
+        <div class="r" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:20px"><StageCta /><p class="muted" style="margin:0">{labels.footer.brandLine}</p></div>
+      </div>
+      {current.faq.length > 0 && (
+        <div class="faq" id="faq" style="margin-top:64px">
+          <h2 class="sub-h">{c.faqHeading}</h2>
+          {current.faq.map((f) => <details><summary>{f.question}</summary><p class="muted" style="margin-top:12px">{f.answer}</p></details>)}
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

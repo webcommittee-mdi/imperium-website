@@ -1,0 +1,29 @@
+{
+  "themeName": "Life in Frames",
+  "tagline": "Life in Frames",
+  "heroKicker": "MDI Gurgaon",
+  "dayNames": [
+    "Prom Night",
+    "Neon Night",
+    "Pro Night"
+  ],
+  "dayLabel": "Day {n}",
+  "stageLabels": {
+    "announced": "Coming Soon",
+    "open": "Now Casting",
+    "live": "Rolling",
+    "over": "That's a Wrap"
+  },
+  "nauticaRounds": [
+    "Round 1",
+    "Round 2",
+    "Round 3"
+  ],
+  "eventsLabel": "Now Showing",
+  "eventsEmpty": "The 2027 event list is not out yet.",
+  "lineupLabel": "Coming Attractions",
+  "notFound": {
+    "title": "Cut! This scene is missing.",
+    "body": "The page you were after is not here. Head back home, or jump to the events."
+  }
+}

@@ -1,0 +1,8 @@
+---
+// Every album is on the Gallery page itself. Old album links land on that year.
+import Redirect from '../../layouts/Redirect.astro';
+import { pages, albumYears } from '../../lib/content';
+
+export function getStaticPaths() { return albumYears.map((y) => ({ params: { year: String(y) } })); }
+---
+<Redirect to={`/gallery/#${Astro.params.year}`} title={pages.gallery.title} linkText={pages.gallery.h1} />

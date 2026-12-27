@@ -1,0 +1,96 @@
+{
+  "nav": [
+    {
+      "label": "Imperium {year}",
+      "path": "/{year}/"
+    },
+    {
+      "label": "Events",
+      "path": "/{year}/events/"
+    },
+    {
+      "label": "Nautica",
+      "path": "/{year}/nautica/"
+    },
+    {
+      "label": "Showstoppers",
+      "path": "/{year}/showstoppers/"
+    },
+    {
+      "label": "Sponsors",
+      "path": "/{year}/sponsors/"
+    },
+    {
+      "label": "Gallery",
+      "path": "/gallery/"
+    },
+    {
+      "label": "The Club",
+      "path": "/club/"
+    }
+  ],
+  "stageButton": {
+    "announced": {
+      "label": "Follow for updates",
+      "short": "Follow",
+      "target": "instagram"
+    },
+    "open": {
+      "label": "Register for competitions on Unstop",
+      "short": "Register",
+      "target": "fest"
+    },
+    "live": {
+      "label": "See today's schedule",
+      "short": "Schedule",
+      "target": "/{year}/events/"
+    },
+    "over": {
+      "label": "See the gallery",
+      "short": "Gallery",
+      "target": "/gallery/"
+    }
+  },
+  "footer": {
+    "contactHeading": "Get in touch",
+    "registerHeading": "Competitions",
+    "colFest": "Fest",
+    "colClub": "Club",
+    "brandLine": "The annual flagship festival of MDI Gurgaon."
+  },
+  "system": {
+    "notFound": {
+      "cta": "Back to home"
+    }
+  },
+  "stageLine": {
+    "announced": "Registration opens soon",
+    "open": "Registration open",
+    "live": "Happening now",
+    "over": "Edition complete"
+  },
+  "handWords": [
+    "2027",
+    "festival",
+    "campus",
+    "day",
+    "night",
+    "stage",
+    "nautica",
+    "team",
+    "theme",
+    "imperium",
+    "glance",
+    "showstoppers",
+    "events",
+    "partners",
+    "gallery",
+    "numbers"
+  ],
+  "registerLine": {
+    "announced": "Registration for competitions opens soon on Unstop.",
+    "open": "Competitions are open on Unstop.",
+    "live": "Imperium is on now at MDI Gurgaon.",
+    "over": "This edition is complete. Photographs are in the gallery."
+  }
+}

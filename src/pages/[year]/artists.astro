@@ -1,0 +1,9 @@
+---
+// The page is called Showstoppers now. This keeps the old address working on any host.
+import Redirect from '../../layouts/Redirect.astro';
+import { pages, site, fill } from '../../lib/content';
+
+const year = site.currentEdition;
+export function getStaticPaths() { return [{ params: { year: String(site.currentEdition) } }]; }
+---
+<Redirect to={`/${year}/showstoppers/`} title={fill(pages.showstoppers.title, { year })} linkText={pages.showstoppers.h1} />

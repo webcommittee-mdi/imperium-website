@@ -1,0 +1,8 @@
+---
+// The one register button. Its label and link follow the stage (content/labels.json "stageButton").
+import { stageButton, nauticaButton } from '../lib/links';
+import Btn from './Btn.astro';
+const { nautica = false } = Astro.props;
+const b = nautica ? nauticaButton() : stageButton();
+---
+<Btn href={b.href} external={b.external}>{b.label}</Btn>

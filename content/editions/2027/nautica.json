@@ -1,0 +1,20 @@
+{
+  "stages": [
+    {
+      "n": 1,
+      "name": "Quiz",
+      "line": "A timed quiz opens the competition."
+    },
+    {
+      "n": 2,
+      "name": "Business simulation",
+      "line": "Teams run a company in real time."
+    },
+    {
+      "n": 3,
+      "name": "Case",
+      "line": "One business problem. One pitch to the judges."
+    }
+  ],
+  "prizeLine": null
+}

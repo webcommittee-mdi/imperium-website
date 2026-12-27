@@ -1,0 +1,11 @@
+{
+  "artists": [
+    {
+      "id": "a3",
+      "name": "Sample DJ",
+      "day": 3,
+      "why": "Sample reason.",
+      "tag": "DJ"
+    }
+  ]
+}

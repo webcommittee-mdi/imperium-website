@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import Intro from '../../components/Intro.astro';
+import PageHero from '../../components/PageHero.astro';
+import StageCta from '../../components/StageCta.astro';
+import { pages, current, fill, site, loadGallery } from '../../lib/content';
+import { year, target, stage, registerLine } from '../../lib/links';
+
+export function getStaticPaths() { return [{ params: { year: String(site.currentEdition) } }]; }
+
+const c = pages.nautica;
+const t = current.theme.labels;
+const n = current.nautica;
+const un = target('nautica');
+// Named only when last edition's gallery file has winners.
+const lastWinners = loadGallery(year - 1).nautica;
+const winners = current.gallery.nautica;
+---
+<Base title={fill(c.title, { year })} description={c.description} image="/media/og-nautica.jpg" path={`/${year}/nautica/`}>
+  <PageHero stickers={[{ name: 'lightning', w: 52 }]} kicker={c.kicker} title={c.h1} lede={c.subhead}>
+    <div class="btn-row"><StageCta nautica={true} /></div>
+  </PageHero>
+  <Intro tone="light" heading={c.intro.heading} paras={[c.intro.p1]} />
+  <section class="sec" data-tone="charcoal">
+    <div class="container grid cols-2">
+      <div><span class="kick">{c.eligibilityHeading}</span><p class="lede" style="margin-top:12px">{c.eligibilityBody}</p></div>
+      <div><span class="kick">{c.resultsHeading}</span><p class="lede" style="margin-top:12px">{c.resultsBody}{lastWinners && ` ${fill(c.lastWinners, { winner: lastWinners.winner })}`}</p></div>
+    </div>
+  </section>
+  <section class="sec" data-tone="burgundy">
+    <div class="container">
+      <div class="panel" style="display:block">
+        <div class="film-counter" aria-hidden="true"><span>Round</span><b class="fc-n">01</b><span>/ 03</span></div>
+        <div class="r rounds" style="gap:16px">
+          {n.stages.map((s, i) => (
+            <div class="round"><span class="n">0{i + 1}</span><b>{t.nauticaRounds[i]}: {s.name}</b><span>{s.line}</span>{stage === 'open' && <a href={un.href} target="_blank" rel="noopener">{c.stageNote}</a>}</div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+  {stage === 'over' ? (winners && (
+    <section class="sec"><div class="container closing"><h2>{winners.winner}</h2><p class="lede" style="margin:0">Winners of Nautica {year}.</p></div></section>
+  )) : (
+    <section class="sec"><div class="container closing"><span class="kick">{c.prizesHeading}</span><p class="lede" style="margin:0">{n.prizeLine ?? c.prizesBody} {registerLine}</p>{stage !== 'live' && <h2>{c.prizesClosing}</h2>}<StageCta nautica={true} /></div></section>
+  )}
+</Base>

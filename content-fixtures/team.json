@@ -1,0 +1,36 @@
+{
+  "groupPhoto": null,
+  "secretary": {
+    "name": "Sample Secretary",
+    "role": "Club Secretary",
+    "photo": null
+  },
+  "groups": [
+    {
+      "area": "Marketing",
+      "members": [
+        {
+          "name": "Sample One",
+          "role": "Lead",
+          "photo": null
+        },
+        {
+          "name": "Sample Two",
+          "role": "Member",
+          "photo": null
+        }
+      ]
+    },
+    {
+      "area": "Sponsorship",
+      "members": [
+        {
+          "name": "Sample Three",
+          "role": "Lead",
+          "photo": null
+        }
+      ]
+    }
+  ],
+  "pastTeams": []
+}

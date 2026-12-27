@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Intro from '../../components/Intro.astro';
+import PageHero from '../../components/PageHero.astro';
+import Btn from '../../components/Btn.astro';
+import SponsorLogo from '../../components/SponsorLogo.astro';
+import { pages, current, fill, site } from '../../lib/content';
+import { year } from '../../lib/links';
+
+export function getStaticPaths() { return [{ params: { year: String(site.currentEdition) } }]; }
+
+const c = pages.sponsors;
+const t = current.theme.labels;
+const all = [...current.sponsors].sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+const email = site.contactEmail;
+---
+<Base title={fill(c.title, { year })} description={fill(c.description, { year })} path={`/${year}/sponsors/`}>
+  <PageHero stickers={[{ name: 'rock-hand', w: 90 }]} kicker={c.kicker} title={c.h1} lede={fill(c.subhead, { year })} />
+  <Intro tone="light" paras={[all.length ? c.intro : c.introEmpty]} />
+  <section class="sec">
+    <div class="container">
+      {all.length > 0 && (<>
+        <div class="chips" role="group" aria-label="Filter by day" id="chips">
+          <button aria-pressed="true" data-d="">{c.all}</button>
+          {[1, 2, 3].map((n) => <button aria-pressed="false" data-d={n}>{fill(t.dayLabel, { n })}</button>)}
+        </div>
+        {[1, 2, 3].map((n) => {
+          const list = all.filter((s) => s.days.includes(n as 1 | 2 | 3));
+          return list.length > 0 && (
+            <div class="day" data-day={n} style="margin-bottom:48px">
+              <h2 class="sub-h">{fill(c.dayHeading, { n })}</h2>
+              <div class="logos">{list.map((s) => <SponsorLogo s={s} />)}</div>
+            </div>
+          );
+        })}
+      </>)}
+      {all.length > 0 && (
+        <div style="margin-top:24px"><span class="kick">{c.rolling}</span> <button type="button" class="pause" id="pause" aria-pressed="false">Pause</button>
+          <div class="strip" style="margin-top:12px"><div class="track">{[...all, ...all].map((s) => <img src={s.logo} alt={s.name} height="48" loading="lazy" />)}</div></div>
+        </div>
+      )}
+      <div class="panel" style="display:block;margin-top:56px"><h2 class="name">{c.partnerHeading}</h2><p class="lede" style="margin:12px 0 0;font-size:18px">{fill(c.partnerBody, { email: email ?? site.name })}</p>{email && <div class="btn-row"><Btn href={`mailto:${email}`}>{c.partnerCta}</Btn></div>}</div>
+    </div>
+  </section>
+  <script>
+    const pause = document.getElementById('pause');
+    pause?.addEventListener('click', () => {
+      const s = document.querySelector('.strip')!;
+      const on = s.classList.toggle('paused');
+      pause.setAttribute('aria-pressed', String(on));
+      pause.textContent = on ? 'Play' : 'Pause';
+    });
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('#chips button')];
+    const days = [...document.querySelectorAll<HTMLElement>('.day')];
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      days.forEach((d) => (d.hidden = !!b.dataset.d && d.dataset.day !== b.dataset.d));
+    }));
+  </script>
+</Base>

@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Intro from '../../components/Intro.astro';
+import PageHero from '../../components/PageHero.astro';
+import { pages, current, fill, site, loadGallery } from '../../lib/content';
+import { photoSrcset, photoSizes } from '../../lib/photos';
+import Lightbox from '../../components/Lightbox.astro';
+import Spotlight from '../../components/Spotlight.astro';
+import { year, instagram } from '../../lib/links';
+
+export function getStaticPaths() { return [{ params: { year: String(site.currentEdition) } }]; }
+
+const c = pages.showstoppers;
+const t = current.theme.labels;
+const revealed = current.edition.lineupRevealed && current.artists.length > 0;
+const days = [1, 2, 3].map((n) => ({
+  n,
+  name: t.dayNames[n - 1],
+  focus: current.days.find((d) => d.n === n)?.focus ?? 'highlights',
+  highlights: current.highlights.filter((h) => h.day === n),
+  artists: revealed ? current.artists.filter((a) => a.day === n).sort((a, b) => Number(b.headliner) - Number(a.headliner)) : [],
+}));
+// Night photos from the edition before, so nothing here reads as this year's lineup.
+const pastYear = site.currentEdition - 1;
+const past = loadGallery(pastYear);
+const nights = await Promise.all(
+  [...past.photos, ...past.days.flatMap((d) => d.photos)]
+    .filter((p) => p.night)
+    .map(async (p) => ({ ...p, srcset: await photoSrcset(p.src) })),
+);
+const waiting = days.some((d) => d.highlights.length === 0 && d.artists.length === 0);
+---
+<Base title={fill(c.title, { year })} description={fill(c.description, { year })} path={`/${year}/showstoppers/`}>
+  <PageHero kicker={`${c.kicker} \u00b7 ${t.lineupLabel}`} title={c.h1} lede={c.subhead} stickers={[{ name: 'vinyl', w: 130 }, { name: 'cassette-halftone', w: 150 }]} />
+  <Intro tone="light" paras={[c.intro]} />
+  <section class="sec" data-tone="charcoal"><div class="container"><div class="sec-head"><div><span class="kick">{c.spotKicker}</span><h2>{c.spotHeading}</h2><p class="lede muted sec-body mouse-only">{c.spotBody}</p><p class="lede muted sec-body touch-only">{c.spotBodyTouch}</p></div></div><Spotlight /></div></section>
+  <section class="sec">
+    <div class="container">
+      {days.map((d) => (
+        <div id={`day-${d.n}`} style="margin-bottom:56px;scroll-margin-top:100px">
+          <h2 class="day-head"><span class="kick">{fill(t.dayLabel, { n: d.n })}</span>{d.name}</h2>
+          {d.highlights.length > 0 && (
+            <div class="grid cols-3" style="margin-bottom:24px">
+              {d.highlights.map((h) => (
+                <div class="card">{h.tag && <span class="chip day">{h.tag}</span>}<h3 style="margin-top:12px">{h.title}</h3><p>{h.line}</p></div>
+              ))}
+            </div>
+          )}
+          {d.artists.length > 0 && (
+            <div>
+              <span class="kick">{c.artistHeading}</span>
+              <div class="grid cols-3" style="margin-top:12px">
+                {d.artists.map((a) => (
+                  <div class="card" style={a.headliner ? 'grid-column:span 2' : ''}>{a.tag && <span class="chip day">{a.tag}</span>}<h3 style="margin-top:12px">{a.name}</h3><p>{a.why}</p></div>
+                ))}
+              </div>
+            </div>
+          )}
+          {d.highlights.length === 0 && d.artists.length === 0 && (
+            d.focus === 'artist'
+              ? <div class="notice"><strong>{pages.home.artistsSoon}</strong><p>{c.beforeBody}</p></div>
+              : <div class="notice"><strong>{c.highlightsBeforeHeading}</strong><p>{c.highlightsBeforeBody}</p></div>
+          )}
+        </div>
+      ))}
+      {waiting && <p class="muted"><a href={instagram} target="_blank" rel="noopener">{pages.events.emptyCta}</a></p>}
+    </div>
+  </section>
+  {nights.length > 0 && (
+    <section class="sec" data-tone="charcoal">
+      <div class="container">
+        <div class="sec-head"><div><span class="kick">{fill(c.pastKicker, { year: pastYear })}</span><h2>{c.pastHeading}</h2></div></div>
+        <div class="photos">
+          {nights.map((p) => (
+            <button type="button" data-full={p.src} data-alt={p.alt} aria-label={`Enlarge photo: ${p.alt}`}><img src={p.src} srcset={p.srcset} sizes={photoSizes.gallery} alt="" loading="lazy" decoding="async" width="900" height="600" /></button>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  <Lightbox />
+</Base>

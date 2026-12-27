@@ -1,0 +1,23 @@
+# Short links for posters, reels and the Instagram bio. They always point at the current year.
+/register  /2027/#register  302
+/nautica   /2027/nautica/   302
+/events    /2027/events/    302
+/showstoppers  /2027/showstoppers/  302
+/lineup    /2027/showstoppers/  302
+/artists   /2027/showstoppers/  302
+/sponsors  /2027/sponsors/  302
+/team      /club/#team      302
+/club/team       /club/#team      301
+/club/team/      /club/#team      301
+/about     /club/           302
+/2027      /2027/           301
+/club      /club/           301
+/gallery   /gallery/        301
+/gallery/2026    /gallery/#2026   301
+/gallery/2026/   /gallery/#2026   301
+# Old site (checked 18 Dec 2026): /events, /collaborations, /gallery, /copy-of-team
+/collaborations  /2027/sponsors/  302
+/copy-of-team    /club/#team      301
+/2027/lineup    /2027/showstoppers/  301
+/2027/artists   /2027/showstoppers/  301
+/2027/artists/  /2027/showstoppers/  301

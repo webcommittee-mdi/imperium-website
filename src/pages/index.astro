@@ -1,0 +1,190 @@
+---
+import EventPoster from '../components/EventPoster.astro';
+import Base from '../layouts/Base.astro';
+import StageBanner from '../components/StageBanner.astro';
+import Intro from '../components/Intro.astro';
+import { buildTimeline } from '../lib/timeline';
+import Ticker from '../components/Ticker.astro';
+import { outlineLast } from '../lib/outline';
+import Sticker from '../components/Sticker.astro';
+import Days from '../components/Days.astro';
+import Btn from '../components/Btn.astro';
+import { pages, current, site, fill } from '../lib/content';
+import { formatRange } from '../lib/stage';
+import StageCta from '../components/StageCta.astro';
+import { photoSrcset, photoSizes } from '../lib/photos';
+import { year, stageButton, target, stage, registerLine, eventLinkLabel } from '../lib/links';
+import { labels } from '../lib/content';
+
+const c = pages.home;
+const t = current.theme.labels;
+const when = formatRange(current.edition.dates.start, current.edition.dates.end);
+const btn = stageButton();
+const showCd = current.edition.showCountdown && stage !== 'over';
+const evs = current.events.filter((e) => e.type === 'event').sort((a, b) => (a.day ?? 9) - (b.day ?? 9)).slice(0, 4);
+const evSlots = evs;
+const fest = target('fest').href;
+const media = current.theme.tokens.media;
+const clubSrcset = await photoSrcset(media.club);
+// The scroll-pinned reel only runs once at least two days have something to show.
+const daysReady = [1, 2, 3].filter((n) => current.highlights.some((h) => h.day === n) || (current.edition.lineupRevealed && current.artists.some((a) => a.day === n))).length >= 2;
+import { club } from '../lib/content';
+const tlv = stage === 'live' ? buildTimeline() : null;
+const onNow = tlv ? tlv.all.filter((f) => f.status === 'live') : [];
+const upNext = tlv ? tlv.all.filter((f) => f.status === 'announced').slice(0, 3) : [];
+const stats = club.stats.filter((s: any) => s.verified);
+const editions = stats.find((s: any) => /edition/i.test(s.label))?.value;
+const sp = [...current.sponsors].sort((a, b) => a.order - b.order);
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: 'Imperium', alternateName: 'Imperium, MDI Gurgaon', url: Astro.site?.href },
+    { '@type': 'Organization', name: 'Imperium', description: site.tagline, url: Astro.site?.href, logo: new URL('/apple-touch-icon.png', Astro.site).href, email: site.contactEmail ?? undefined, sameAs: site.socials.map((s) => s.url) },
+  ],
+};
+---
+<Base title={c.title} description={c.description} path="/" jsonLd={ld}>
+  <section class="hero grain">
+    <div class="hero-photo" aria-hidden="true">
+      <img src={media.hero} srcset={`${media.heroSmall} 900w, ${media.hero} 1600w`} sizes="100vw" alt="" width={media.heroWidth} height={media.heroHeight} fetchpriority="high" decoding="async" />
+    </div>
+    <div class="hero-bars" aria-hidden="true"></div>
+    <div class="vf" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><span class="rec"><b></b>REC <time id="tc">00:00:00:00</time></span><span class="third v1"></span><span class="third v2"></span></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="kick">{t.heroKicker} &middot; {c.heroKickerLine}</span>
+        <h1 class="display" set:html={outlineLast(fill(c.h1, { year }))}></h1>
+        <p class="lede">{c.heroLede}</p>
+      </div>
+      <div class="ticket">
+        <span class="note" aria-hidden="true">yours is next</span>
+        <div class="tk-body">
+          <span class="adm">Admit one</span>
+          <span class="name">IMPERIUM {year}</span>
+          <ul><li>{when}</li><li>MDI Gurgaon</li><li>{labels.stageLine[stage]}</li></ul>
+          {showCd && <div class="cd" id="countdown" data-start={current.edition.dates.start}></div>}
+        </div>
+        <div class="stub"><i class="perf" aria-hidden="true"></i><a class="btn bulbs" href={btn.href} target={btn.external ? '_blank' : undefined} rel={btn.external ? 'noopener' : undefined}>{btn.label}</a></div>
+      </div>
+      <Sticker name="camera-red" w={150} class="tk-stk" />
+    </div>
+    <div class="container" style="margin-top:56px"><StageBanner /></div>
+  </section>
+
+  <Intro id="story" tone="light" kicker={c.story.kicker} heading={c.story.heading} paras={[c.story.p1, c.story.p2]}>
+    {stats.length >= 3 && (
+      <div class="intro-stats" aria-label="Imperium in numbers">
+        {stats.map((s: any) => <div><span class="stat">{s.value}</span> <span class="muted">{s.label}</span></div>)}
+      </div>
+    )}
+    <p class="muted" style="margin:0">{editions ? fill(c.statsIntro, { editions }) : c.statsIntroFallback}</p>
+  </Intro>
+
+  {tlv && (onNow.length > 0 || upNext.length > 0) && (
+  <section class="sec" id="on-now">
+    <div class="container todaystrip">
+      <div class="sec-head" style="margin-bottom:8px"><div><span class="kick">{onNow.length > 0 ? 'On now' : 'Up next'}</span><h2>{onNow.length > 0 ? 'Rolling right now' : 'Coming up'}</h2></div><a class="more" href={`/${year}/events/#view-timeline`}>See the full timeline &rarr;</a></div>
+      <ul class="fl">
+        {(onNow.length > 0 ? onNow : upNext).map((f) => (
+          <li class={`ef${f.status === 'live' ? ' bulbs' : ''}`} data-s={f.status}><div class="tx"><span class="k">{f.club} &middot; {f.status === 'live' ? 'Rolling' : 'Announced'}</span><b class="n">{f.name}</b>{(f.start || f.venue) && <span class="r">{[f.start && f.end ? `${f.start} to ${f.end}` : f.start, f.venue].filter(Boolean).join(' \u00b7 ')}</span>}{f.url && <a class="go" href={f.url} target="_blank" rel="noopener">{eventLinkLabel} <span aria-hidden="true">&#8599;</span></a>}</div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  )}
+
+  <Ticker items={[t.tagline, 'MDI Gurgaon', 'End of January', 'Three days', 'Management, culture, sport', 'Competitions by day', 'Performances by night']} />
+  <section class="sec" id="by-day" data-tone="charcoal">
+    <div class="container">
+      <div class="sec-head">
+        <div><span class="kick">{c.eventsKicker}</span><h2>{c.eventsHeading}</h2><p class="lede muted sec-body">{c.eventsBody}</p></div>
+        <a class="more" href={`/${year}/events/`}>{c.eventsAll} &rarr;</a>
+      </div>
+      {evs.length === 0 ? (
+        <div class="lineup-strip">
+          <span class="d">{c.lineupSoon}</span>
+          <span class="by">{c.lineupSoonLine}</span>
+        </div>
+      ) : (
+      <div class="grid cols-4">
+        {evSlots.map((e) => (
+          <a class="ev" href={e.unstopUrl ?? fest} target="_blank" rel="noopener">
+            <EventPoster e={e} />
+            <div class="body"><span class="d">{e.day ? fill(t.dayLabel, { n: e.day }) : pages.events.dayTba}</span><h3>{e.name}</h3><span class="by">{eventLinkLabel} &#8599;</span></div>
+          </a>
+        ))}
+      </div>
+      )}
+    </div>
+  </section>
+
+  <section class="sec" id="nautica" data-tone="burgundy">
+    <div class="container">
+      <div class="panel">
+        <div class="l">
+          <span class="kick">{c.nauticaKicker}</span>
+          <h2 class="name">{c.nauticaHeading}</h2>
+          <p class="lede" style="font-size:18px;margin:0">{c.nauticaBody}</p>
+          <div><Btn href={`/${year}/nautica/`} kind="line">{c.nauticaMore}</Btn></div>
+        </div>
+        <div class="r rounds">
+          {current.nautica.stages.map((s, i) => (
+            <div class="round"><span class="n">0{i + 1}</span><b>{t.nauticaRounds[i]}: {s.name}</b><span>{s.line}</span></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="by-night" data-tone="dark">
+    <div class="container sec-head" style="margin-bottom:40px">
+      <div><span class="kick">{c.artistsKicker}</span><h2>{c.artistsHeading}</h2><p class="lede muted sec-body">{c.artistsBody}</p></div>
+      <a class="more" href={`/${year}/showstoppers/`}>{c.showstoppersAll} &rarr;</a>
+    </div>
+    <div class={daysReady ? 'reel-pin' : undefined}><div class={daysReady ? 'reel-stick' : undefined}><Days linkTo="showstoppers" showArtists={true} /></div></div>
+    <p class="container muted photo-note">{c.photoNote}</p>
+  </section>
+
+  <section class="sec" id="partners" data-tone="light">
+    <div class="container">
+      <div class="sec-head">
+        <div><span class="kick">{c.sponsorsKicker}</span><h2>{c.sponsorsHeading}</h2><p class="lede muted sec-body">{c.sponsorsBody}</p></div>
+        <a class="more" href={`/${year}/sponsors/`}>{c.sponsorsAll} &rarr;</a>
+      </div>
+      {sp.length > 0 && (
+      <div class="slots">
+        {sp.slice(0, 6).map((s) => <a class="slot" style="border-style:solid;background:var(--c-paper)" href={`/${year}/sponsors/`}><img src={s.logo} alt={s.name} style="max-height:56px;width:auto" loading="lazy" /></a>)}
+      </div>
+      )}
+    </div>
+  </section>
+
+  <section class="sec" id="about" data-tone="charcoal">
+    <div class="container club-block">
+      <div class="pic"><img src={media.club} srcset={clubSrcset} sizes={photoSizes.club} alt="" width="1200" height="776" loading="lazy" decoding="async" /></div>
+      <div class="txt">
+        <span class="kick">{c.clubKicker}</span>
+        <h2 class="h">{c.clubHeading}</h2>
+        <p class="lede" style="font-size:18px;margin:0">{c.clubBody}</p>
+        <div class="btn-row" style="margin:0"><Btn href="/club/" kind="line">{c.clubCta}</Btn></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="closing" data-tone="dark">
+    <div class="container closing">
+      <span class="kick">{fill(c.closing.kicker, { year })}</span>
+      <h2>{c.closing.line}</h2>
+      <p class="lede" style="margin:0">{registerLine}</p>
+      <StageCta />
+    </div>
+  </section>
+  {showCd && (
+    <script>
+      const el = document.getElementById('countdown');
+      if (el) {
+        const left = new Date(el.dataset.start + 'T00:00:00+05:30').getTime() - Date.now();
+        if (left > 0) { const d = Math.ceil(left / 864e5); el.textContent = `${d} ${d === 1 ? 'day' : 'days'} to go`; }
+      }
+    </script>
+  )}
+</Base>

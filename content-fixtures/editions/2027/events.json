@@ -1,0 +1,148 @@
+{
+  "events": [
+    {
+      "id": "e0",
+      "name": "Sample Quiz",
+      "club": "Sample Club A",
+      "day": 1,
+      "unstopUrl": "https://unstop.com/",
+      "category": "Case and strategy"
+    },
+    {
+      "id": "e1",
+      "name": "Sample Debate",
+      "club": "Sample Club B",
+      "day": 1,
+      "unstopUrl": "https://unstop.com/",
+      "category": "Culture"
+    },
+    {
+      "id": "e2",
+      "name": "Sample Dance Off",
+      "club": "Sample Club C",
+      "day": 2,
+      "unstopUrl": "https://unstop.com/",
+      "category": "Marketing"
+    },
+    {
+      "id": "e3",
+      "name": "Sample Hackathon",
+      "club": "Sample Club A",
+      "day": 2,
+      "unstopUrl": "https://unstop.com/",
+      "category": "Quizzes"
+    },
+    {
+      "id": "e4",
+      "name": "Sample Open Mic",
+      "club": "Sample Club B",
+      "day": 3,
+      "unstopUrl": "https://unstop.com/",
+      "category": "Gaming"
+    },
+    {
+      "id": "e5",
+      "name": "Sample Unscheduled",
+      "club": "Sample Club C",
+      "day": null,
+      "unstopUrl": "https://unstop.com/",
+      "category": null
+    },
+    {
+      "id": "t1",
+      "name": "Sample case clash",
+      "club": "Strategy",
+      "day": 1,
+      "band": "morning",
+      "order": 1,
+      "status": "done",
+      "start": "09:30",
+      "end": "12:00",
+      "result": "Winner: Sample team",
+      "unstopUrl": "https://unstop.com/sample"
+    },
+    {
+      "id": "t2",
+      "name": "Sample brand quiz",
+      "club": "Marketing",
+      "day": 1,
+      "band": "afternoon",
+      "order": 1,
+      "status": "done",
+      "unstopUrl": "https://unstop.com/sample"
+    },
+    {
+      "id": "t3",
+      "name": "Sample night one",
+      "club": "Culture",
+      "day": 1,
+      "band": "night",
+      "order": 1,
+      "status": "done",
+      "type": "highlight"
+    },
+    {
+      "id": "t4",
+      "name": "Sample stock sprint",
+      "club": "Finance",
+      "day": 2,
+      "band": "morning",
+      "order": 1,
+      "status": "done",
+      "unstopUrl": "https://unstop.com/sample"
+    },
+    {
+      "id": "t5",
+      "name": "Sample debate",
+      "club": "Debate",
+      "day": 2,
+      "band": "afternoon",
+      "order": 1,
+      "status": "live",
+      "start": "14:00",
+      "end": "16:00",
+      "venue": "Auditorium",
+      "unstopUrl": "https://unstop.com/sample"
+    },
+    {
+      "id": "t6",
+      "name": "Sample open mic",
+      "club": "Culture",
+      "day": 2,
+      "band": "afternoon",
+      "order": 2,
+      "status": "announced",
+      "unstopUrl": "https://unstop.com/sample"
+    },
+    {
+      "id": "t7",
+      "name": "Sample night two",
+      "club": "Culture",
+      "day": 2,
+      "band": "night",
+      "order": 1,
+      "status": "announced",
+      "type": "highlight"
+    },
+    {
+      "id": "t8",
+      "name": "Sample finals",
+      "club": "Nautica",
+      "day": 3,
+      "band": "morning",
+      "order": 1,
+      "status": "announced",
+      "unstopUrl": "https://unstop.com/sample"
+    },
+    {
+      "id": "t9",
+      "name": "Sample artist night",
+      "club": "Artist night",
+      "day": 3,
+      "band": "night",
+      "order": 1,
+      "status": "announced",
+      "type": "artist"
+    }
+  ]
+}

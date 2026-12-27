@@ -1,0 +1,74 @@
+---
+import EventPoster from '../../components/EventPoster.astro';
+import Base from '../../layouts/Base.astro';
+import Intro from '../../components/Intro.astro';
+import PageHero from '../../components/PageHero.astro';
+import { pages, current, fill, site } from '../../lib/content';
+import Timeline from '../../components/Timeline.astro';
+import { buildTimeline } from '../../lib/timeline';
+import { year, target, stage, instagram } from '../../lib/links';
+
+export function getStaticPaths() { return [{ params: { year: String(site.currentEdition) } }]; }
+
+const c = pages.events;
+const t = current.theme.labels;
+const events = current.events.filter((e) => e.type === 'event').sort((a, b) => (a.day ?? 9) - (b.day ?? 9) || a.name.localeCompare(b.name));
+const hasTimeline = buildTimeline().anyReal;
+const showFilters = events.length >= 6;
+const fallbackUrl = target('fest').href;
+---
+<Base title={fill(c.title, { year })} description={fill(c.description, { year })} path={`/${year}/events/`}>
+  <PageHero kicker={`${c.kicker} \u00b7 ${t.eventsLabel}`} title={c.h1} lede={fill(c.subhead, { year })} stickers={[{ name: 'lightning', w: 52 }, { name: 'music-note', w: 80 }]} />
+  <Intro tone="light" paras={[c.intro]} />
+  {hasTimeline && (<>
+  <section class="sec" data-tone="charcoal">
+    <div class="container viewsw" id="viewsw" data-default={stage === 'live' ? 'timeline' : 'list'} hidden>
+      <div class="chips" role="group" aria-label="Choose a view"><button type="button" aria-pressed="false" data-v="list">List</button><button type="button" aria-pressed="false" data-v="timeline">Timeline</button></div>
+    </div>
+  </section>
+  <section class="sec" id="view-timeline" data-tone="charcoal" style="scroll-margin-top:96px">
+    <div class="container"><div class="sec-head"><div><span class="kick">{c.timelineKicker}</span><h2>{c.timelineHeading}</h2></div></div><Timeline /></div>
+  </section>
+  </>)}
+  <section class="sec" id="view-list">
+    <div class="container">
+      {events.length > 0 && <h2 class="sub-h">{c.listHeading}</h2>}
+      {showFilters && <div class="chips" role="group" aria-label="Filter by day" id="chips">
+        <button aria-pressed="true" data-d="">{c.chipAll}</button>
+        {[1, 2, 3].map((n) => <button aria-pressed="false" data-d={n}>{fill(t.dayLabel, { n })}</button>)}
+        <button aria-pressed="false" data-d="tba">{c.dayTba}</button>
+      </div>}
+      <div class="grid cols-3" id="list">
+        {events.map((e) => (
+          <a class="ev" href={e.unstopUrl ?? fallbackUrl} target="_blank" rel="noopener" data-day={e.day ?? 'tba'}>
+            <EventPoster e={e} />
+            <div class="body"><span class="d">{e.day ? fill(t.dayLabel, { n: e.day }) : c.dayTba}</span><h3>{e.name}</h3><span class="by">By {e.club} &middot; {c.cardCta} &#8599;</span></div>
+          </a>
+        ))}
+      </div>
+      <p class="notice" id="none" hidden>{c.noMatch}</p>
+      {events.length === 0 && <div class="notice"><strong>{t.eventsEmpty}</strong><p>{c.empty} <a href={instagram} target="_blank" rel="noopener">{c.emptyCta}</a>.</p></div>}
+      <p class="muted" style="margin-top:32px">{events.length > 0 ? c.comingBox + ' ' : ''}{c.footerNote}</p>
+    </div>
+  </section>
+  <script>
+    const sw = document.getElementById('viewsw');
+    if (sw) {
+      const views = { list: document.getElementById('view-list')!, timeline: document.getElementById('view-timeline')! };
+      const vb = [...sw.querySelectorAll<HTMLButtonElement>('button')];
+      const setView = (v: string) => { (Object.keys(views) as (keyof typeof views)[]).forEach((k) => (views[k].hidden = k !== v)); vb.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v))); };
+      sw.hidden = false;
+      vb.forEach((b) => b.addEventListener('click', () => setView(b.dataset.v!)));
+      setView(location.hash === '#view-timeline' ? 'timeline' : location.hash === '#view-list' ? 'list' : sw.dataset.default!);
+    }
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('#chips button')];
+    const cards = [...document.querySelectorAll<HTMLElement>('#list > a')];
+    const none = document.getElementById('none')!;
+    chips.forEach((b) => b.addEventListener('click', () => {
+      chips.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      let n = 0;
+      cards.forEach((c) => { const ok = !b.dataset.d || c.dataset.day === b.dataset.d; c.hidden = !ok; if (ok) n++; });
+      none.hidden = n > 0 || cards.length === 0;
+    }));
+  </script>
+</Base>

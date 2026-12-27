@@ -1,0 +1,22 @@
+{
+  "name": "Imperium",
+  "institute": "MDI Gurgaon",
+  "tagline": "The annual flagship festival of MDI Gurgaon.",
+  "currentEdition": 2027,
+  "contactEmail": "imperium@mdi.ac.in",
+  "analyticsToken": null,
+  "socials": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/mdi_imperium/"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/imperium-mdi-gurgaon/"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/MDI.Imperium"
+    }
+  ]
+}

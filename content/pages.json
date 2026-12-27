@@ -1,0 +1,204 @@
+{
+  "home": {
+    "title": "Imperium | Annual flagship festival of MDI Gurgaon",
+    "description": "The annual flagship festival of MDI Gurgaon. 25 editions. Last edition: 50+ events and 10,000+ footfall.",
+    "h1": "Imperium {year}",
+    "heroKickerLine": "Life in Frames",
+    "heroLede": "MDI Gurgaon's annual flagship festival. Management, culture and sport, with 25 editions behind it.",
+    "story": {
+      "kicker": "01 · The festival",
+      "heading": "Three days on the MDI campus.",
+      "p1": "At the end of January, MDI Gurgaon hands its Gurugram campus to Imperium. Case rooms fill by day, the stage lights come on after dark, and each of the three evenings ends on a headline event.",
+      "p2": "This year's theme is Life in Frames."
+    },
+    "statsIntro": "{editions} editions. The last one, in numbers.",
+    "statsIntroFallback": "The last edition, in numbers.",
+    "eventsKicker": "02 · By day",
+    "eventsHeading": "Competitions by day.",
+    "eventsBody": "Bring a case, a pitch or a quick answer. Competitions cover marketing, finance, operations, strategy and HR, each hosted by an MDI club or committee, with its rules, dates and team size listed on Unstop.",
+    "eventsAll": "All events",
+    "lineupSoon": "2027 events coming soon",
+    "lineupSoonLine": "Follow @mdi_imperium on Instagram to hear first.",
+    "nauticaKicker": "03 · Nautica",
+    "nauticaHeading": "Nautica",
+    "nauticaBody": "Built in-house at MDI Gurgaon. Teams clear a timed quiz, run a company in a real-time simulation, then pitch one case to the judges. Only one team takes the title.",
+    "nauticaMore": "About Nautica",
+    "artistsKicker": "04 · By night",
+    "artistsHeading": "Three nights on stage.",
+    "artistsBody": "Shaan, Sachin-Jigar, Benny Dayal, Amit Trivedi, The Local Train, Rahul Dua and Anubhav Bassi have all been on this stage. In 2027, Day 3 is artist night, and Instagram will have the names first.",
+    "showstoppersAll": "All showstoppers",
+    "artistsSoon": "Artist to be announced",
+    "highlightsSoon": "To be announced",
+    "photoNote": "Photographs from the last edition.",
+    "sponsorsKicker": "05 · Partners",
+    "sponsorsHeading": "Partners of Imperium.",
+    "sponsorsBody": "150+ institutions and 10,000+ footfall came through three days of competitions and performances at the last edition. To put your brand on the MDI campus at the end of January, ask Imperium for the 2027 partnership deck.",
+    "sponsorsAll": "Partner with Imperium",
+    "clubKicker": "06 · The record",
+    "clubHeading": "25 editions, a new theme each year.",
+    "clubBody": "Elysium, Viva La World and The Sixth Synapse were recent themes. Next is Life in Frames, at MDI Gurgaon at the end of January.",
+    "clubCta": "About Imperium",
+    "closing": {
+      "kicker": "Imperium {year}",
+      "line": "End of January, MDI Gurgaon."
+    }
+  },
+  "year": {
+    "title": "Imperium {year} | MDI Gurgaon",
+    "description": "Imperium {year} at MDI Gurgaon. Three days of competitions and three nights of performances.",
+    "h1": "Imperium {year}",
+    "heroLede": "Three days at MDI Gurgaon, end of January.",
+    "intro": {
+      "kicker": "The plan",
+      "heading": "The festival at a glance.",
+      "p1": "Teams from B-schools across India come to compete in cases, simulations, quizzes and debates. When the competition rooms empty, the campus turns to the stage. Three days, three evenings, and artist night on Day 3."
+    },
+    "nightsKicker": "The three days",
+    "nightsHeading": "Day by day.",
+    "nightsBody": "Days 1 and 2 each have their own showstopper, and Day 3 belongs to artist night. Highlight and artist names go up on Instagram first.",
+    "getInKicker": "Competitions",
+    "getInHeading": "How to take part.",
+    "getInBody": "Entry is open to everyone, and any fee is paid there. Each competition lists who is eligible, how big a team can be, and its dates and rules, so read its page before you sign up.",
+    "steps": [
+      "Open the Imperium page on Unstop.",
+      "Sign in and pick your competitions.",
+      "Register, pay any fee and keep your confirmation."
+    ],
+    "faqHeading": "Quick answers",
+    "unstopKicker": "Updates",
+    "unstopHeading": "Competitions run on Unstop.",
+    "unstopBody": "Once you have registered, keep an eye on your competition's Unstop page. Shortlists, schedules and any changes are posted there first."
+  },
+  "events": {
+    "title": "Events | Imperium {year}",
+    "description": "Competitions at Imperium {year}, MDI Gurgaon: cases, simulations, quizzes and debates. Registration runs on Unstop.",
+    "kicker": "By day",
+    "h1": "Events",
+    "subhead": "Cases, simulations, quizzes and debates.",
+    "intro": "Pick what suits your team across three days at the end of January. Read the rules and team size on Unstop, then register and pay there. MDI clubs and committees host every competition, from marketing and finance to operations, strategy and HR.",
+    "timelineKicker": "Timeline",
+    "timelineHeading": "Three days, frame by frame",
+    "listHeading": "All competitions",
+    "noMatch": "No events match. Clear filters and try again.",
+    "footerNote": "Dates, times and rules for every competition are on Unstop.",
+    "cardCta": "View on Unstop",
+    "comingBox": "More events are on the way.",
+    "empty": "It will show up on Instagram first.",
+    "emptyCta": "Follow Imperium on Instagram",
+    "dayTba": "Day to be announced",
+    "chipAll": "All"
+  },
+  "nautica": {
+    "title": "Nautica | Imperium {year}",
+    "description": "Nautica is the flagship business competition of MDI Gurgaon at Imperium. Quiz, simulation and case.",
+    "kicker": "The flagship",
+    "h1": "Nautica",
+    "subhead": "The flagship business competition of MDI Gurgaon. Quiz, simulation, case. One winner.",
+    "intro": {
+      "heading": "About Nautica.",
+      "p1": "Teams from B-schools across India take on Nautica, and in 2024 it drew 800+ registrations. It is built in-house at MDI Gurgaon as the flagship of Imperium, with three rounds that each test something different."
+    },
+    "stageNote": "Format on Unstop",
+    "eligibilityHeading": "Who can enter",
+    "eligibilityBody": "Who can enter and how big a team can be are set out on the Nautica page on Unstop. Read it before you sign up, and have your team ready, because round one is a timed quiz.",
+    "resultsHeading": "Shortlists and results",
+    "resultsBody": "Watch the Nautica page on Unstop after each round. That is where the shortlists go up, and where you find out whether your team is still in.",
+    "prizesHeading": "Prizes",
+    "prizesBody": "Prize details for Nautica are listed on its Unstop page, along with the rules. Check both there before your team signs up.",
+    "prizesClosing": "Bring your team.",
+    "lastWinners": "Last edition's winners: {winner}."
+  },
+  "showstoppers": {
+    "title": "Showstoppers | Imperium {year}",
+    "description": "Three nights at MDI Gurgaon during Imperium {year}. One headline event each evening, and artist night on Day 3.",
+    "kicker": "By night",
+    "h1": "Showstoppers",
+    "subhead": "Three nights at MDI Gurgaon.",
+    "intro": "Every evening ends on one headline event, and the third is artist night. Shaan, Sachin-Jigar, Benny Dayal, Nikhil D'Souza, The Local Train, Amit Trivedi, Rahul Dua and Anubhav Bassi have been here before.",
+    "spotKicker": "Lights out",
+    "spotHeading": "Find the stage",
+    "spotBody": "Move the light to find all three nights.",
+    "spotBodyTouch": "Tap around to find all three nights.",
+    "artistHeading": "Artist night",
+    "beforeBody": "Instagram will have the name first.",
+    "highlightsBeforeHeading": "To be announced",
+    "highlightsBeforeBody": "Instagram will have it first.",
+    "pastKicker": "Imperium {year}",
+    "pastHeading": "Last edition, after dark"
+  },
+  "sponsors": {
+    "title": "Sponsors | Imperium {year}",
+    "description": "Partners of Imperium {year} at MDI Gurgaon, and how to become one.",
+    "kicker": "Backed by",
+    "h1": "Sponsors",
+    "subhead": "Partners of Imperium {year}.",
+    "intro": "These brands join Imperium on the MDI campus for three days at the end of January. Find them among the competitions by day and the performances after dark.",
+    "introEmpty": "The last edition brought 150+ institutions and 10,000+ footfall to the MDI campus in Gurugram. The next one runs for three days at the end of January, with competitions by day and performances after dark.",
+    "all": "All",
+    "dayHeading": "Day {n} partners",
+    "rolling": "Partners",
+    "partnerHeading": "Partner with Imperium.",
+    "partnerBody": "The last edition had 50+ events and 18L+ in prizes across three days. Tell Imperium what your brand wants from the next one, and ask for the 2027 partnership deck at {email}. The festival runs at MDI Gurgaon at the end of January.",
+    "partnerCta": "Email Imperium"
+  },
+  "gallery": {
+    "title": "Gallery | Imperium",
+    "description": "Photographs from past editions of Imperium at MDI Gurgaon.",
+    "h1": "Gallery",
+    "subhead": "Stages, crowds and lights from past editions.",
+    "generalHeading": "Across the three days",
+    "nauticaHeading": "Nautica {year}",
+    "credit": "Photos by {names}",
+    "empty": "Photographs from Imperium are on the way.",
+    "albumHeading": "Imperium {year}",
+    "nauticaWinners": "Winners: {winner}.",
+    "nauticaRunnersUp": "Runners-up: {runnerUp}."
+  },
+  "club": {
+    "title": "About Imperium | MDI Gurgaon",
+    "description": "The annual flagship festival of MDI Gurgaon. Management, culture and sport.",
+    "h1": "About Imperium",
+    "ctaTeam": "Meet the team",
+    "subhead": "The annual flagship festival of MDI Gurgaon.",
+    "who": {
+      "kicker": "01 · What Imperium is",
+      "heading": "Management, culture and sport.",
+      "p1": "Imperium is MDI Gurgaon's annual flagship festival, with 25 editions behind it. For three days on the Gurugram campus, competitions in marketing, finance, operations, strategy and HR run by day, and the stage takes over at night."
+    },
+    "why": {
+      "kicker": "02 · On stage",
+      "heading": "On the MDI stage.",
+      "body": "Shaan, Sachin-Jigar, Benny Dayal, Amit Trivedi, Nikhil D'Souza and The Local Train have performed here, and so have comedians Rahul Dua and Anubhav Bassi. In 2027, Day 3 is artist night."
+    },
+    "story": {
+      "heading": "Every edition, a new theme.",
+      "p1": "Elysium, Viva La World and The Sixth Synapse are among the recent ones. The Sixth Synapse ran from 30 January to 1 February 2026. Next comes Life in Frames, for three days at the end of January 2027.",
+      "statsHeading": "The last edition, in numbers"
+    }
+  },
+  "team": {
+    "title": "Our team | Imperium",
+    "people": {
+      "kicker": "04 · The people",
+      "heading": "The 2027 team.",
+      "p1": "Five verticals are putting the 2027 edition together: Marketing, Sponsorship, Nautica, Event Management, and Creativity and Design. Each owns a part of the three days, from bringing in partners to building Nautica and designing what you see on campus."
+    },
+    "seniorHeading": "Senior Team",
+    "juniorHeading": "Junior Team",
+    "groupLines": {
+      "Sponsorship": "Brings in sponsors and partners.",
+      "Event Management": "Plans the schedule and runs the events.",
+      "Marketing": "Gets the word out.",
+      "Creativity and Design": "Designs the posters, stage and identity.",
+      "Nautica": "Builds and runs the flagship competition."
+    },
+    "pending": "The 2027 team will be announced soon.",
+    "next": {
+      "kicker": "05 · Get in touch",
+      "heading": "Contact the team.",
+      "body": "For events, sponsorship or press, send the team an email. Brands can ask for the partnership deck, and anyone entering a competition can send questions about the 2027 edition to the same address.",
+      "cta": "Email Imperium",
+      "ctaFallback": "Message Imperium on Instagram"
+    }
+  }
+}

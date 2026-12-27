@@ -1,0 +1,63 @@
+---
+// The team block on the Club page. /club/#team is the address other pages link to.
+import Btn from './Btn.astro';
+import Person from './Person.astro';
+import { pages, team, site } from '../lib/content';
+import { photoSrcset, photoSizes } from '../lib/photos';
+const c = pages.team;
+const officers = await Promise.all([team.secretary, team.jointSecretary].filter((m) => m !== null)
+  .map(async (m) => ({ ...m, srcset: m.photo && await photoSrcset(m.photo.src) })));
+const hasTeam = officers.length > 0 || team.groups.length > 0;
+// The whole senior team, vertical by vertical, then the whole junior team.
+// Members with no known batch are listed last, without a team heading.
+const described = new Set<string>();
+const sections = ([['senior', c.seniorHeading], ['junior', c.juniorHeading], [undefined, null]] as const)
+  .map(([level, heading]) => ({
+    heading,
+    groups: team.groups
+      .map((g) => ({ area: g.area, members: g.members.filter((m) => m.level === level) }))
+      .filter((g) => g.members.length > 0)
+      // Each vertical is described once, where it first appears.
+      .map((g) => {
+        const line: string | undefined = described.has(g.area) || !(g.area in c.groupLines) ? undefined : c.groupLines[g.area];
+        described.add(g.area);
+        return { ...g, line };
+      }),
+  }))
+  .filter((s) => s.groups.length > 0);
+const insta = site.socials.find((s) => /instagram/i.test(s.label));
+---
+  <section class="sec" id="team" style="scroll-margin-top:96px">
+    <div class="container">
+      <div class="sec-head"><div><span class="kick">{c.people.kicker}</span><h2>{c.people.heading}</h2></div></div>
+      <p class="lede muted">{c.people.p1}</p>
+      {team.groupPhoto && <img class="letterbox" src={team.groupPhoto.src} alt={team.groupPhoto.alt} style="margin-top:48px" />}
+      {!hasTeam && <div class="notice" style="margin-top:48px"><strong>{c.pending}</strong></div>}
+      {officers.length > 0 && (
+        <div style="margin-top:64px">
+          <div class="grid cols-2">
+            {officers.map((m) => (
+              <div class="person big"><div class="ph">{m.photo && <img src={m.photo.src} srcset={m.srcset} sizes={photoSizes.officer} alt={m.photo.alt} width="240" height="240" loading="lazy" decoding="async" />}</div><div><h2 style="font-size:clamp(1.75rem,2.6vw,2.25rem)">{m.role}</h2><h3>{m.name}</h3>{m.linkedin && <a href={m.linkedin} target="_blank" rel="noopener" aria-label={`${m.name} on LinkedIn`}>LinkedIn</a>}</div></div>
+            ))}
+          </div>
+        </div>
+      )}
+      {sections.map((sec) => (
+        <div style="margin-top:72px">
+          {sec.heading && <h2>{sec.heading}</h2>}
+          <div class="team-groups">{sec.groups.map((g) => (
+            <div class="team-group" style={`--n:${Math.min(4, g.members.length)}`}>
+              <h3>{g.area}</h3>{g.line && <p class="lede muted sec-body">{g.line}</p>}
+              <div class="people-grid">{g.members.map((m) => <Person m={m} />)}</div>
+            </div>
+          ))}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="sec">
+    <div class="container closing">
+      <div><span class="kick">{c.next.kicker}</span><h2 style="margin:8px 0">{c.next.heading}</h2><p class="lede" style="margin:0">{c.next.body}</p></div>
+      {site.contactEmail ? <Btn href={`mailto:${site.contactEmail}`}>{c.next.cta}</Btn> : insta ? <Btn href={insta.url}>{c.next.ctaFallback}</Btn> : null}
+    </div>
+  </section>

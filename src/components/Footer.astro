@@ -1,0 +1,44 @@
+---
+import Sticker from './Sticker.astro';
+import { site, labels, current } from '../lib/content';
+import { p, stageButton } from '../lib/links';
+const reg = stageButton();
+const f = labels.footer;
+const email = site.contactEmail;
+// End credits: only real data. Organiser, host, sponsors (published and signed), socials, registration, team names when present.
+const sponsorNames = (current.sponsors ?? []).map((x: any) => x.name).filter(Boolean);
+const credits: [string, string[]][] = [
+  ['Presented by', ['Imperium']],
+  ['Hosted at', [site.institute]],
+  ...(sponsorNames.length ? [['Sponsors', sponsorNames] as [string, string[]]] : []),
+  ['Follow', site.socials.map((x: any) => x.label)],
+];
+const fest = [['Imperium {year}', '/{year}/'], ['Events', '/{year}/events/'], ['Nautica', '/{year}/nautica/'], ['Showstoppers', '/{year}/showstoppers/'], ['Sponsors', '/{year}/sponsors/']];
+const club = [['About Imperium', '/club/'], ['Our team', '/club/#team'], ['Gallery', '/gallery/']];
+---
+<footer class="site-footer" id="contact">
+  <Sticker name="cassette-red-star" w={130} class="footer-stk" />
+  <div class="container">
+    <div class="end-credits" id="credits" aria-label="End credits">
+      <div class="credits-scroll" tabindex="0">
+        {[0, 1].map((n) => (
+          <div class="credits-set" aria-hidden={n === 1 ? 'true' : undefined} inert={n === 1 ? true : undefined}>
+            <a class="wordmark logo-link" href="/" tabindex={n === 1 ? -1 : undefined}><img src="/brand/imperium27-white-ring.webp" alt={n === 1 ? '' : 'Imperium 27'} width="874" height="354" loading="lazy" /></a>
+            <p class="muted tag">{f.brandLine}</p>
+            <section><h2>{f.colFest}</h2><ul>{fest.map(([l, h]) => <li><a href={p(h)}>{p(l)}</a></li>)}</ul></section>
+            <section><h2>{f.colClub}</h2><ul>{club.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul></section>
+            <section><h2>{f.contactHeading}</h2><ul>
+              {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
+              {site.socials.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.label}</a></li>)}
+            </ul></section>
+            <section><h2>{f.registerHeading}</h2><ul><li><a href={reg.href} target={reg.external ? '_blank' : undefined} rel={reg.external ? 'noopener' : undefined}>{reg.label}</a></li></ul></section>
+            {credits.filter(([role]) => role !== 'Follow').map(([role, names]) => (
+              <section class="cr"><h2>{role}</h2><ul>{names.map((nm) => <li>{nm}</li>)}</ul></section>
+            ))}
+            <p class="strap">{current.theme.labels.tagline}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>

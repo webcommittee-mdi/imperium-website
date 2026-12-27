@@ -1,0 +1,33 @@
+{
+  "name": "imperium-website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "preview:relative": "python3 scripts/relative-preview.py dist ../preview && node scripts/check.mjs ../preview /some/folder/",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "build:fixtures": "FIXTURES=1 astro build --outDir dist-fixtures && mkdir -p dist-fixtures/media/fixtures && cp content-fixtures/media/* dist-fixtures/media/fixtures/",
+    "types": "astro check",
+    "check": "node scripts/check.mjs dist",
+    "check:fixtures": "node scripts/check.mjs dist-fixtures"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/gochi-hand": "^5.3.1",
+    "@fontsource/permanent-marker": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "axe-core": "^4.14.1",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,10 @@
+---
+import { photoSrcset, photoSizes } from '../lib/photos';
+const { m } = Astro.props;
+const srcset = m.photo && await photoSrcset(m.photo.src);
+---
+<div class="person">
+  <div class="ph">{m.photo && <img src={m.photo.src} srcset={srcset} sizes={photoSizes.person} alt={m.photo.alt} loading="lazy" width="320" height="320" />}</div>
+  <strong>{m.name}</strong>{m.role && <span class="muted">{m.role}</span>}
+  {m.linkedin && <div><a href={m.linkedin} target="_blank" rel="noopener" aria-label={`${m.name} on LinkedIn`}>LinkedIn</a></div>}
+</div>

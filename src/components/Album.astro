@@ -1,0 +1,37 @@
+---
+// One edition's photos, shown in full on the Gallery page. Photos with a known day are grouped by day.
+import { pages, current, loadGallery, fill } from '../lib/content';
+import { photoSrcset, photoSizes } from '../lib/photos';
+interface Props { year: number; eager?: boolean; tone?: string }
+const { year, eager = false, tone } = Astro.props;
+const g = loadGallery(year);
+const c = pages.gallery;
+const sets = [
+  { label: c.generalHeading as string, photos: g.photos },
+  ...g.days.map((d) => ({ label: fill(current.theme.labels.dayLabel, { n: d.n }), photos: d.photos })),
+].filter((s) => s.photos.length > 0);
+const srcsets = new Map(await Promise.all(sets.flatMap((s) => s.photos).map(async (ph) => [ph.src, await photoSrcset(ph.src)] as const)));
+---
+<section class="sec album" id={String(year)} data-tone={tone}>
+  <div class="container">
+    <div class="sec-head"><div><span class="kick">{[g.themeName, g.dates].filter(Boolean).join(' \u00b7 ')}</span><h2>{fill(c.albumHeading, { year })}</h2></div></div>
+    {sets.map((s, i) => (
+      <div class="album-set">
+        {sets.length > 1 && <h3>{s.label}</h3>}
+        <div class="photos">
+          {s.photos.map((ph, n) => (
+            <button type="button" data-full={ph.src} data-alt={ph.alt} aria-label={`Enlarge photo: ${ph.alt}`}><img src={ph.src} srcset={srcsets.get(ph.src)} sizes={photoSizes.gallery} alt="" loading={eager && i === 0 && n < 2 ? 'eager' : 'lazy'} decoding="async" width="900" height="600" /></button>
+          ))}
+        </div>
+      </div>
+    ))}
+    {g.nautica && (
+      <div class="album-set">
+        <h3>{fill(c.nauticaHeading, { year })}</h3>
+        <p class="lede">{fill(c.nauticaWinners, { winner: g.nautica.winner })}{g.nautica.runnerUp ? ` ${fill(c.nauticaRunnersUp, { runnerUp: g.nautica.runnerUp })}` : ''}</p>
+        {g.nautica.photo && <img class="letterbox" src={g.nautica.photo.src} alt={g.nautica.photo.alt} loading="lazy" />}
+      </div>
+    )}
+    {g.photographers.length > 0 && <p class="muted album-credit">{fill(c.credit, { names: g.photographers.join(', ') })}</p>}
+  </div>
+</section>

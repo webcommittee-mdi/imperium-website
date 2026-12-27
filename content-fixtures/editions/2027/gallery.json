@@ -1,0 +1,80 @@
+{
+  "themeName": "Life in Frames",
+  "dates": "End of January 2027",
+  "photographers": [
+    "Sample Photographer"
+  ],
+  "nautica": {
+    "winner": "Sample Team",
+    "runnerUp": "Sample Runners",
+    "photo": {
+      "src": "/media/fixtures/photo-2.svg",
+      "alt": "Sample photo 2"
+    }
+  },
+  "days": [
+    {
+      "n": 1,
+      "photos": [
+        {
+          "src": "/media/fixtures/photo-1.svg",
+          "alt": "Sample photo 1"
+        },
+        {
+          "src": "/media/fixtures/photo-2.svg",
+          "alt": "Sample photo 2"
+        },
+        {
+          "src": "/media/fixtures/photo-3.svg",
+          "alt": "Sample photo 3"
+        },
+        {
+          "src": "/media/fixtures/photo-4.svg",
+          "alt": "Sample photo 4"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "photos": [
+        {
+          "src": "/media/fixtures/photo-5.svg",
+          "alt": "Sample photo 5"
+        },
+        {
+          "src": "/media/fixtures/photo-6.svg",
+          "alt": "Sample photo 6"
+        },
+        {
+          "src": "/media/fixtures/photo-7.svg",
+          "alt": "Sample photo 7"
+        },
+        {
+          "src": "/media/fixtures/photo-8.svg",
+          "alt": "Sample photo 8"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "photos": [
+        {
+          "src": "/media/fixtures/photo-9.svg",
+          "alt": "Sample photo 9"
+        },
+        {
+          "src": "/media/fixtures/photo-10.svg",
+          "alt": "Sample photo 10"
+        },
+        {
+          "src": "/media/fixtures/photo-11.svg",
+          "alt": "Sample photo 11"
+        },
+        {
+          "src": "/media/fixtures/photo-12.svg",
+          "alt": "Sample photo 12"
+        }
+      ]
+    }
+  ]
+}

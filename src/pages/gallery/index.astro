@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Album from '../../components/Album.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import { pages, albumYears } from '../../lib/content';
+const c = pages.gallery;
+---
+<Base title={c.title} description={c.description} path="/gallery/">
+  <PageHero title={c.h1} lede={c.subhead} plain={true} stickers={[{ name: 'cassette-loose-tape', w: 150 }, { name: 'vinyl', w: 110 }]} />
+  {albumYears.map((y, i) => <Album year={y} eager={i === 0} tone={i % 2 === 0 ? 'charcoal' : 'dark'} />)}
+  {albumYears.length === 0 && <div class="container gallery-note"><p class="muted">{c.empty}</p></div>}
+  <Lightbox />
+</Base>

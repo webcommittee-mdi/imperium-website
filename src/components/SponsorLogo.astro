@@ -1,0 +1,6 @@
+---
+const { s } = Astro.props;
+---
+{s.url
+  ? <a href={s.url} target="_blank" rel="noopener sponsored" aria-label={s.name}><img src={s.logo} alt={s.name} loading="lazy" /></a>
+  : <span><img src={s.logo} alt={s.name} loading="lazy" /></span>}

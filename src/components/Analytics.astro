@@ -1,0 +1,6 @@
+---
+// Visitor counts without cookies (Cloudflare Web Analytics). Loads nothing until site.json has a token, and never in dev.
+import { site } from '../lib/content';
+const token = import.meta.env.PROD ? site.analyticsToken : null;
+---
+{token && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token })}></script>}

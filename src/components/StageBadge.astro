@@ -1,0 +1,5 @@
+---
+import { current } from '../lib/content';
+import { stage } from '../lib/links';
+---
+<span class="stage" data-stage={stage}><span class="dot" aria-hidden="true"></span>{current.theme.labels.stageLabels[stage]}</span>

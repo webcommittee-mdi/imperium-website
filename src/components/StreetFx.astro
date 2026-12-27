@@ -1,0 +1,126 @@
+---
+// Street skin behaviours. Removable with src/styles/street.css: delete this file, its import in Base.astro and the "street" class on <html>.
+// Draws one chosen word per heading by hand, places stickers and notes as overlays, boils hero lettering, slaps stickers in once.
+import { labels } from '../lib/content';
+const stickers = { camera: 'camera-red', cassette: 'cassette-halftone', tape: 'cassette-loose-tape', note: 'music-note', hand: 'rock-hand', vinyl: 'vinyl' };
+---
+<i id="street-hand" hidden data-words={labels.handWords.join(',').toLowerCase()}></i>
+{/* The script copies its stickers from here, so their addresses are part of the page and not written in the script. Nothing in a template loads until it is copied out. */}
+<template id="street-stickers">
+  {Object.entries(stickers).map(([key, file]) => <img class="si" data-key={key} src={`/brand/stickers/sticker-${file}.webp`} alt="" aria-hidden="true" draggable="false" loading="lazy" />)}
+</template>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  {[['a',3],['b',11],['c',23],['d',37]].map(([k, seed]) => (
+    <filter id={`st-boil-${k}`} x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed={seed} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="3" /></filter>
+  ))}
+</defs></svg>
+<script>
+  const q = (s: string, c: ParentNode = document) => c.querySelector(s) as HTMLElement | null;
+  const qa = (s: string, c: ParentNode = document) => Array.from(c.querySelectorAll(s)) as HTMLElement[];
+  const rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // At most one handwritten word per heading. Only words listed in content/labels.json "handWords" are drawn by hand.
+  const HAND = new Set((q('#street-hand')?.dataset.words ?? '').split(','));
+  function handWord(el: HTMLElement) {
+    if (el.querySelector('.hw')) return;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes: Text[] = [];
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n as Text);
+    for (const tn of nodes.reverse()) {
+      const hit = [...tn.nodeValue!.matchAll(/([\p{L}\p{N}']+)([.,!?]*)/gu)].reverse().find((m) => HAND.has(m[1].toLowerCase()));
+      if (!hit) continue;
+      const after = tn.splitText(hit.index!);
+      after.nodeValue = after.nodeValue!.slice(hit[0].length);
+      const word = document.createElement('span');
+      word.className = 'hw'; word.textContent = hit[1];
+      // Word and punctuation stay on one line.
+      const keep = document.createElement('span');
+      keep.className = 'nw'; keep.append(word, hit[2]);
+      after.before(keep);
+      return;
+    }
+  }
+  const h1 = q('h1.display');
+  const out = h1 && q('.out', h1);
+  if (out) { out.classList.add('hw'); out.classList.remove('out'); }
+  qa('.intro .h,.sec-head h2,.closing h2,.page-hero h1,.club-block h2.h').forEach(handWord);
+
+  // Stickers and notes sit on top of the existing layout: absolute, anchored to the container edge.
+  const sheet = document.getElementById('street-stickers') as HTMLTemplateElement;
+  function sti(host: HTMLElement | undefined | null, key: string, w: string, r: number, pos: string, cls = '') {
+    if (!host) return;
+    const i = document.importNode(sheet.content.querySelector<HTMLImageElement>(`[data-key="${key}"]`)!, true);
+    if (cls) i.classList.add(cls);
+    i.style.cssText = `--w:${w};--r:${r}deg;${pos}`;
+    host.appendChild(i);
+  }
+  function note(host: HTMLElement | undefined | null, txt: string, r: number, pos: string) {
+    if (!host) return;
+    const n = document.createElement('p');
+    n.className = 'hn'; n.setAttribute('aria-hidden', 'true'); n.textContent = txt;
+    n.style.cssText = `--r:${r}deg;${pos}`;
+    host.appendChild(n);
+  }
+  const hero = q('.hero');
+  const at = (id: string) => document.getElementById(id);
+  if (hero) {
+    sti(hero, 'cassette', 'clamp(110px,11vw,170px)', -9, 'right:calc(var(--edge) + 30px);top:clamp(84px,9vh,104px)', 'hide-s');
+    sti(at('story'), 'vinyl', 'clamp(70px,8vw,120px)', 10, 'right:calc(var(--edge) - 10px);top:40px', 'hide-s');
+    sti(at('by-day'), 'note', 'clamp(36px,4vw,60px)', -12, 'right:calc(var(--edge) + 150px);top:50px', 'hide-s');
+    note(at('by-day'), 'pick your fight', -4, 'right:calc(var(--edge) + 20px);top:110px');
+    sti(at('nautica'), 'hand', 'clamp(60px,7vw,100px)', 8, 'right:calc(var(--edge) - 10px);top:0', 'hide-s');
+    note(at('by-night'), 'day three is loud', -5, 'right:calc(var(--edge) + 30px);top:118px');
+    note(at('partners'), 'this could be you', -3, 'right:calc(var(--edge) + 20px);top:70px');
+    sti(at('about'), 'tape', 'clamp(80px,9vw,140px)', -8, 'left:calc(var(--edge) + 20px);bottom:-20px', 'hide-s');
+    sti(at('closing'), 'camera', 'clamp(100px,11vw,170px)', 8, 'right:calc(var(--edge) + 20px);top:40px', 'hide-s');
+    note(at('closing'), 'bring your people', -4, 'left:calc(var(--edge) + 20px);top:60px');
+  }
+
+  // Stickers fade while any part is under the floating nav, so they never sit behind it or its button.
+  const bar = q('.site-header .bar');
+  const stks = qa('.si');
+  if (bar && stks.length && 'IntersectionObserver' in window) {
+    let nio: IntersectionObserver | undefined;
+    const watch = () => {
+      nio?.disconnect();
+      const top = Math.ceil(bar.getBoundingClientRect().bottom + 10);
+      nio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('nav-hide', e.intersectionRatio < 0.98 && e.boundingClientRect.top < top + e.boundingClientRect.height)), { rootMargin: `-${top}px 0px 0px 0px`, threshold: [0, 0.98, 1] });
+      stks.forEach((x) => nio!.observe(x));
+    };
+    watch(); addEventListener('resize', watch);
+  }
+
+  // Drag stickers (mouse or pen), slap each in once when first seen.
+  qa('.si').forEach((el) => {
+    let sx = 0, sy = 0, ox = 0, oy = 0, on = false;
+    el.addEventListener('pointerdown', (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      on = true; sx = e.clientX; sy = e.clientY;
+      ox = parseFloat(el.style.getPropertyValue('--dx')) || 0; oy = parseFloat(el.style.getPropertyValue('--dy')) || 0;
+      el.setPointerCapture(e.pointerId); el.classList.add('drag'); e.preventDefault();
+    });
+    el.addEventListener('pointermove', (e: PointerEvent) => { if (!on) return; el.style.setProperty('--dx', ox + e.clientX - sx + 'px'); el.style.setProperty('--dy', oy + e.clientY - sy + 'px'); });
+    const up = () => { on = false; el.classList.remove('drag'); };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
+  if (!rm && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.3 });
+    qa('.si').forEach((x) => io.observe(x));
+
+    // Line boil on hero and page titles (max 6), paused off screen.
+    const els = qa('.hero h1.display,.page-hero h1').slice(0, 6);
+    if (els.length) {
+      const vis = new Set<Element>();
+      const vio = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target))));
+      let n = 0;
+      setTimeout(() => {
+        els.forEach((h) => { h.classList.add('boil-on'); vio.observe(h); });
+        setInterval(() => {
+          if (!vis.size || document.hidden) return;
+          n = (n + 1) % 4;
+          els.forEach((h) => { h.classList.remove('f2', 'f3', 'f4'); if (n) h.classList.add('f' + (n + 1)); });
+        }, 140);
+      }, 1000);
+    }
+  }
+</script>

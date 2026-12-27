@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Btn from '../../components/Btn.astro';
+import TeamSection from '../../components/TeamSection.astro';
+import { pages, club } from '../../lib/content';
+const c = pages.club;
+// The edition count is a running total, so it goes in the kicker and not with the last edition's numbers.
+const editions = club.stats.find((s) => s.label === 'editions')?.value ?? '25';
+const stats = club.stats.filter((s) => s.verified && s.label !== 'editions');
+---
+<Base title={c.title} description={c.description} path="/club/">
+  <PageHero title={c.h1} lede={c.subhead} plain={true} stickers={[{ name: 'rock-hand', w: 90 }, { name: 'lightning', w: 46 }]} />
+  <section class="sec" data-tone="light">
+    <div class="container">
+      <div class="sec-head"><div><span class="kick">{c.who.kicker}</span><h2>{c.who.heading}</h2></div></div>
+      <p class="lede muted">{c.who.p1}</p>
+    </div>
+  </section>
+  <section class="sec" data-tone="charcoal">
+    <div class="container">
+      <div class="sec-head"><div><span class="kick">{c.why.kicker}</span><h2>{c.why.heading}</h2><p class="lede muted sec-body">{c.why.body}</p></div></div>
+    </div>
+  </section>
+  <section class="sec" data-tone="burgundy">
+    <div class="container">
+      <div class="sec-head"><div><span class="kick">03 · {editions} editions</span><h2>{c.story.heading}</h2><p class="lede muted sec-body">{c.story.p1}</p></div></div>
+      {stats.length > 0 && (<><h3>{c.story.statsHeading}</h3><div class="stats">{stats.map((s) => <div><div class="stat">{s.value}</div><div class="muted">{s.label}</div></div>)}</div></>)}
+    </div>
+  </section>
+  <TeamSection />
+</Base>
