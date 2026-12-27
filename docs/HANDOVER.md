@@ -35,11 +35,11 @@ A private repository needs a paid GitHub plan for Pages (Pro for a personal acco
 | A | `@` | `185.199.109.153` |
 | A | `@` | `185.199.110.153` |
 | A | `@` | `185.199.111.153` |
-| CNAME | `www` | `mdi-harshpreet.github.io` |
+| CNAME | `www` | `webcommittee-mdi.github.io` |
 
 If the repository moves to another account, change the `CNAME` value to match. Also verify the domain (account Settings, Pages, "Add a domain") so nobody else can claim it on GitHub.
 
-The site must be served from the root of the domain, so it looks broken at the `github.io/<repository>` address before the domain is connected.
+Before the domain is connected, the site is published at `https://webcommittee-mdi.github.io/imperium-website/`. After you set the custom domain, run Actions, Publish website, "Run workflow" once, so the site is rebuilt for the root of the domain.
 
 To roll back, revert the pull request that caused the problem. The merge of the revert redeploys.
 
