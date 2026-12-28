@@ -10,7 +10,7 @@ content/                 EVERYTHING that gets edited, as JSON. No code here.
   site.json              name, email, socials, analytics token
   pages.json             copy for every page
   labels.json            menu, buttons and lines per stage, footer, handwritten words
-  club.json  team.json   verified stats, team
+  team.json              the team
   tokens.identity.json   Imperium identity: colours, fonts (constant every year)
   themes/<theme>/        this year's skin: accent colour, display font, day names, Nautica round names
   editions/<year>/       this year's data: edition (dates, stage, links), days, highlights, events, artists, sponsors, nautica, faq, gallery
