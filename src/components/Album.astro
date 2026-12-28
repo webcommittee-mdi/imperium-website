@@ -14,7 +14,7 @@ const srcsets = new Map(await Promise.all(sets.flatMap((s) => s.photos).map(asyn
 ---
 <section class="sec album" id={String(year)} data-tone={tone}>
   <div class="container">
-    <div class="sec-head"><div><span class="kick">{[g.themeName, g.dates].filter(Boolean).join(' \u00b7 ')}</span><h2>{fill(c.albumHeading, { year })}</h2></div></div>
+    <div class="sec-head"><div><h2>{fill(c.albumHeading, { year })}</h2></div></div>
     {sets.map((s, i) => (
       <div class="album-set">
         {sets.length > 1 && <h3>{s.label}</h3>}
