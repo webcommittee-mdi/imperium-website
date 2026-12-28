@@ -12,69 +12,66 @@
       "alt": "Sample photo 2"
     }
   },
-  "days": [
+  "photos": [
     {
-      "n": 1,
-      "photos": [
-        {
-          "src": "/media/fixtures/photo-1.svg",
-          "alt": "Sample photo 1"
-        },
-        {
-          "src": "/media/fixtures/photo-2.svg",
-          "alt": "Sample photo 2"
-        },
-        {
-          "src": "/media/fixtures/photo-3.svg",
-          "alt": "Sample photo 3"
-        },
-        {
-          "src": "/media/fixtures/photo-4.svg",
-          "alt": "Sample photo 4"
-        }
-      ]
+      "src": "/media/fixtures/photo-1.svg",
+      "alt": "Sample photo 1",
+      "category": "management"
     },
     {
-      "n": 2,
-      "photos": [
-        {
-          "src": "/media/fixtures/photo-5.svg",
-          "alt": "Sample photo 5"
-        },
-        {
-          "src": "/media/fixtures/photo-6.svg",
-          "alt": "Sample photo 6"
-        },
-        {
-          "src": "/media/fixtures/photo-7.svg",
-          "alt": "Sample photo 7"
-        },
-        {
-          "src": "/media/fixtures/photo-8.svg",
-          "alt": "Sample photo 8"
-        }
-      ]
+      "src": "/media/fixtures/photo-4.svg",
+      "alt": "Sample photo 4",
+      "category": "management"
     },
     {
-      "n": 3,
-      "photos": [
-        {
-          "src": "/media/fixtures/photo-9.svg",
-          "alt": "Sample photo 9"
-        },
-        {
-          "src": "/media/fixtures/photo-10.svg",
-          "alt": "Sample photo 10"
-        },
-        {
-          "src": "/media/fixtures/photo-11.svg",
-          "alt": "Sample photo 11"
-        },
-        {
-          "src": "/media/fixtures/photo-12.svg",
-          "alt": "Sample photo 12"
-        }
-      ]
+      "src": "/media/fixtures/photo-7.svg",
+      "alt": "Sample photo 7",
+      "category": "management"
+    },
+    {
+      "src": "/media/fixtures/photo-10.svg",
+      "alt": "Sample photo 10",
+      "category": "management"
+    },
+    {
+      "src": "/media/fixtures/photo-2.svg",
+      "alt": "Sample photo 2",
+      "category": "cultural"
+    },
+    {
+      "src": "/media/fixtures/photo-5.svg",
+      "alt": "Sample photo 5",
+      "category": "cultural"
+    },
+    {
+      "src": "/media/fixtures/photo-8.svg",
+      "alt": "Sample photo 8",
+      "category": "cultural"
+    },
+    {
+      "src": "/media/fixtures/photo-11.svg",
+      "alt": "Sample photo 11",
+      "category": "cultural"
+    },
+    {
+      "src": "/media/fixtures/photo-3.svg",
+      "alt": "Sample photo 3",
+      "category": "sports"
+    },
+    {
+      "src": "/media/fixtures/photo-6.svg",
+      "alt": "Sample photo 6",
+      "category": "sports"
+    },
+    {
+      "src": "/media/fixtures/photo-9.svg",
+      "alt": "Sample photo 9",
+      "category": "sports"
+    },
+    {
+      "src": "/media/fixtures/photo-12.svg",
+      "alt": "Sample photo 12",
+      "category": "sports"
     }
   ]
 }

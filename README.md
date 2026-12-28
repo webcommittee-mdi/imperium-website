@@ -77,7 +77,7 @@ npm run preview:relative                           # a copy in ../preview that w
 
 - One site every year: club pages stay, the fest lives under `/<year>/`.
 - Imperium identity first. A theme decorates and renames, it never adds, removes or reorders pages.
-- No exact dates are printed until the club makes them public (the site says "End of January").
+- Fest dates come from `edition.json`; a single day's date shows once `date` is set for it in `days.json`. Update the written dates in `pages.json` to match.
 - A page in the menu is an end point: its content never links on to another page of the site. Home may link to menu pages. `npm run check` enforces this.
 - A script never holds the address of an image or other file. Put the address in the HTML and let the script read it, so the site also works from a folder. `npm run preview:relative` enforces this.
 - No event categories, no "Notify me", no forms.

@@ -69,9 +69,10 @@ export const events = z.object({
 });
 
 const day = z.union([z.literal(1), z.literal(2), z.literal(3)]);
+// A day's date shows only once it is fixed and filled in here.
 // What each day leads with. Days 1 and 2 lead with highlights, Day 3 with an artist. Change per year in days.json.
 export const days = z.object({
-  days: z.array(z.object({ n: day, focus: z.enum(['highlights', 'artist']) })).length(3),
+  days: z.array(z.object({ n: day, focus: z.enum(['highlights', 'artist']), date: isoDate.optional() })).length(3),
 });
 export const highlights = z.object({
   highlights: z.array(
@@ -128,9 +129,8 @@ export const gallery = z.object({
   dates: z.string().nullable(),
   photographers: z.array(str),
   nautica: z.object({ winner: str, runnerUp: z.string().nullable(), photo: image.nullable() }).nullable(),
-  // Photos whose day is not known. Photos with a known day go under days.
-  photos: z.array(image).default([]),
-  days: z.array(z.object({ n: z.number().int(), photos: z.array(image) })),
+  // category decides which Gallery tab shows the photo.
+  photos: z.array(image.extend({ category: z.enum(['management', 'cultural', 'sports']) })),
 });
 
 export const faq = z.object({

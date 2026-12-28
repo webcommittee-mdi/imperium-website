@@ -3,6 +3,7 @@
 // linkTo makes each frame a link to that day on another page. Without it the frames are plain text.
 import { current, fill, pages } from '../lib/content';
 import { photoSrcset, photoSizes } from '../lib/photos';
+import { formatDay } from '../lib/stage';
 interface Props { linkTo?: string; showArtists?: boolean }
 const { linkTo, showArtists = false } = Astro.props;
 const Frame = linkTo ? 'a' : 'div';
@@ -17,7 +18,8 @@ const revealed = showArtists && current.edition.lineupRevealed;
   <div class="spr" aria-hidden="true"></div>
   <div class={linkTo ? 'frames' : 'frames plain'}>
     {[1, 2, 3].map((n, i) => {
-      const focus = current.days.find((d) => d.n === n)?.focus ?? 'highlights';
+      const day = current.days.find((d) => d.n === n);
+      const focus = day?.focus ?? 'highlights';
       const hl = current.highlights.filter((h) => h.day === n).map((h) => h.title);
       const ar = revealed ? current.artists.filter((a) => a.day === n).map((a) => a.name) : [];
       const items = focus === 'artist' ? [...ar, ...hl] : [...hl, ...ar];
@@ -29,6 +31,7 @@ const revealed = showArtists && current.edition.lineupRevealed;
           <span class="d">{fill(t.dayLabel, { n })}{focus === 'artist' ? ' \u00b7 Artist night' : ''}</span>
           <div>
             <span class="act">{t.dayNames[i]}</span>
+            {day?.date && <span class="when">{formatDay(day.date)}</span>}
             {items.length > 0 ? <ul>{items.slice(0, 3).map((x) => <li>{x}</li>)}</ul> : <span class="sub">{focus === 'artist' ? home.artistsSoon : home.highlightsSoon}</span>}
           </div>
         </Frame>

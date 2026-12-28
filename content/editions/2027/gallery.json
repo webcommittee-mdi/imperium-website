@@ -1,20 +1,7 @@
 {
   "themeName": "Life in Frames",
-  "dates": "End of January 2027",
+  "dates": "29 to 31 January 2027",
   "photographers": [],
-  "days": [
-    {
-      "n": 1,
-      "photos": []
-    },
-    {
-      "n": 2,
-      "photos": []
-    },
-    {
-      "n": 3,
-      "photos": []
-    }
-  ],
-  "nautica": null
+  "nautica": null,
+  "photos": []
 }

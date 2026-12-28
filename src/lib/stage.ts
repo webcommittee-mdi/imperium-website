@@ -17,11 +17,16 @@ export function computeStage(
 }
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-// No exact dates are printed on the site. "End of January 2027" until the dates are confirmed for public use.
-export function formatRange(start: string, _end?: string): string {
-  const [y, m, d] = start.split('-').map(Number);
-  const part = d >= 21 ? 'End of' : d <= 10 ? 'Start of' : 'Mid';
-  return `${part} ${MONTH_NAMES[m - 1]} ${y}`;
+// "31 January"
+export function formatDay(date: string): string {
+  const [, m, d] = date.split('-').map(Number);
+  return `${d} ${MONTH_NAMES[m - 1]}`;
+}
+
+// "29 to 31 January 2027"
+export function formatRange(start: string, end: string): string {
+  const from = start.slice(0, 7) === end.slice(0, 7) ? String(Number(start.slice(8))) : formatDay(start);
+  return `${from} to ${formatDay(end)} ${end.slice(0, 4)}`;
 }
 
 // Which fest day is it (1-3) or null.

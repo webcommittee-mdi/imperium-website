@@ -3,12 +3,36 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Album from '../../components/Album.astro';
 import Lightbox from '../../components/Lightbox.astro';
-import { pages, albumYears } from '../../lib/content';
+import { pages, albumYears, loadGallery } from '../../lib/content';
+import { categories } from '../../lib/gallery';
 const c = pages.gallery;
+// A tab shows only when some album has something for it.
+const albums = albumYears.map(loadGallery);
+const tabs = categories.filter(([key]) => albums.some((g) => g.photos.some((p) => p.category === key) || (key === 'management' && g.nautica)));
 ---
 <Base title={c.title} description={c.description} path="/gallery/">
   <PageHero title={c.h1} lede={c.subhead} plain={true} stickers={[{ name: 'cassette-loose-tape', w: 150 }, { name: 'vinyl', w: 110 }]} />
+  {tabs.length > 1 && (
+    <div class="container">
+      <div class="chips gallery-tabs" role="group" aria-label={c.h1} id="gallery-tabs">
+        <button type="button" aria-pressed="true" data-cat="">{c.all}</button>
+        {tabs.map(([key, label]) => <button type="button" aria-pressed="false" data-cat={key}>{label}</button>)}
+      </div>
+    </div>
+  )}
   {albumYears.map((y, i) => <Album year={y} eager={i === 0} tone={i % 2 === 0 ? 'charcoal' : 'dark'} />)}
   {albumYears.length === 0 && <div class="container gallery-note"><p class="muted">{c.empty}</p></div>}
   <Lightbox />
+  <script>
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('#gallery-tabs button')];
+    const albums = [...document.querySelectorAll<HTMLElement>('.album')];
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      albums.forEach((album) => {
+        const sets = [...album.querySelectorAll<HTMLElement>('.album-set')];
+        sets.forEach((s) => (s.hidden = !!b.dataset.cat && s.dataset.cat !== b.dataset.cat));
+        album.hidden = sets.every((s) => s.hidden);
+      });
+    }));
+  </script>
 </Base>

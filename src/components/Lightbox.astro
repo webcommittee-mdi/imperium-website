@@ -12,7 +12,8 @@
   const lb = document.getElementById('lb') as HTMLDialogElement;
   const img = document.getElementById('lb-img') as HTMLImageElement;
   const cap = document.getElementById('lb-cap')!;
-  const tiles = [...document.querySelectorAll<HTMLButtonElement>('.photos button')];
+  const all = [...document.querySelectorAll<HTMLButtonElement>('.photos button')];
+  let tiles = all;
   let i = 0, from: HTMLElement | null = null;
   const show = (n: number) => {
     i = (n + tiles.length) % tiles.length;
@@ -20,7 +21,7 @@
     img.classList.remove('swap'); void img.offsetWidth; img.classList.add('swap');
     img.src = b.dataset.full!; img.alt = b.dataset.alt!; cap.textContent = b.dataset.alt!;
   };
-  tiles.forEach((b, n) => b.addEventListener('click', () => { from = b; show(n); lb.showModal(); }));
+  all.forEach((b) => b.addEventListener('click', () => { from = b; tiles = all.filter((t) => !t.closest('[hidden]')); show(tiles.indexOf(b)); lb.showModal(); }));
   document.getElementById('lb-close')?.addEventListener('click', () => lb.close());
   document.getElementById('lb-prev')?.addEventListener('click', () => show(i - 1));
   document.getElementById('lb-next')?.addEventListener('click', () => show(i + 1));
