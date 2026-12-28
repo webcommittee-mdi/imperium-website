@@ -210,7 +210,9 @@ h2.sub-h{font-size:clamp(1.5rem,2.2vw,2rem)}
 .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .photos button:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2.39/1}
 @media (max-width:640px){.photos{grid-template-columns:minmax(0,1fr)}.photos button:last-child:nth-child(odd){aspect-ratio:3/2}}
+.gallery-tabs{margin:24px 0}
 .album{scroll-margin-top:72px}
+.album[hidden],.album-set[hidden]{display:none}
 .album-set + .album-set{margin-top:56px}
 .album-set h3{margin-bottom:20px}
 .album-credit{margin:24px 0 0}
