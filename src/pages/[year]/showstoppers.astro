@@ -5,6 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import { pages, current, fill, site } from '../../lib/content';
 import Spotlight from '../../components/Spotlight.astro';
 import { year, instagram } from '../../lib/links';
+import { formatDay } from '../../lib/stage';
 
 export function getStaticPaths() { return [{ params: { year: String(site.currentEdition) } }]; }
 
@@ -15,6 +16,7 @@ const days = [1, 2, 3].map((n) => ({
   n,
   name: t.dayNames[n - 1],
   focus: current.days.find((d) => d.n === n)?.focus ?? 'highlights',
+  date: current.days.find((d) => d.n === n)?.date,
   highlights: current.highlights.filter((h) => h.day === n),
   artists: revealed ? current.artists.filter((a) => a.day === n).sort((a, b) => Number(b.headliner) - Number(a.headliner)) : [],
 }));
@@ -29,6 +31,7 @@ const waiting = days.some((d) => d.highlights.length === 0 && d.artists.length =
       {days.map((d) => (
         <div id={`day-${d.n}`} style="margin-bottom:56px;scroll-margin-top:100px">
           <h2 class="day-head"><span class="kick">{fill(t.dayLabel, { n: d.n })}</span>{d.name}</h2>
+          {d.date && <p class="when">{formatDay(d.date)}</p>}
           {d.highlights.length > 0 && (
             <div class="grid cols-3" style="margin-bottom:24px">
               {d.highlights.map((h) => (
