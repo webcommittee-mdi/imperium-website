@@ -2,15 +2,18 @@
   "days": [
     {
       "n": 1,
-      "focus": "highlights"
+      "focus": "highlights",
+      "date": "2027-01-29"
     },
     {
       "n": 2,
-      "focus": "highlights"
+      "focus": "highlights",
+      "date": "2027-01-30"
     },
     {
       "n": 3,
-      "focus": "artist"
+      "focus": "artist",
+      "date": "2027-01-31"
     }
   ]
 }
