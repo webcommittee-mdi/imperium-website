@@ -141,13 +141,18 @@
     "description": "Photographs from past editions of Imperium at MDI Gurgaon.",
     "h1": "Gallery",
     "subhead": "Stages, crowds and lights of Imperium.",
-    "generalHeading": "Across the three days",
     "nauticaHeading": "Nautica {year}",
     "credit": "Photos by {names}",
     "empty": "Photographs from Imperium are on the way.",
     "albumHeading": "Imperium {year}",
     "nauticaWinners": "Winners: {winner}.",
-    "nauticaRunnersUp": "Runners-up: {runnerUp}."
+    "nauticaRunnersUp": "Runners-up: {runnerUp}.",
+    "all": "All",
+    "categories": {
+      "management": "Management",
+      "cultural": "Cultural",
+      "sports": "Sports"
+    }
   },
   "club": {
     "title": "About Imperium | MDI Gurgaon",
