@@ -2,108 +2,112 @@
   "themeName": "The Sixth Synapse",
   "dates": "30 Jan to 1 Feb 2026",
   "photographers": [],
-  "days": [
-    {
-      "n": 1,
-      "photos": [
-        {
-          "src": "/media/2026/gallery/football.webp",
-          "alt": "Players jump for the ball at a goalmouth during a football match"
-        },
-        {
-          "src": "/media/2026/gallery/volleyball.webp",
-          "alt": "A volleyball match on an outdoor court"
-        },
-        {
-          "src": "/media/2026/gallery/build-challenge.webp",
-          "alt": "Two people build a structure from paper rods on a classroom floor"
-        },
-        {
-          "src": "/media/2026/gallery/food-challenge.webp",
-          "alt": "People eat at a round table beside an orange stall tent"
-        },
-        {
-          "src": "/media/2026/gallery/stall.webp",
-          "alt": "A team poses with their goods inside a yellow stall tent"
-        },
-        {
-          "src": "/media/2026/gallery/painting.webp",
-          "alt": "Two people paint at a red table outdoors"
-        },
-        {
-          "src": "/media/2026/gallery/entrance-arch.webp",
-          "alt": "A decorated entrance arch over the campus road"
-        },
-        {
-          "src": "/media/2026/gallery/red-carpet-band.webp",
-          "alt": "A band plays on a red stage under string lights"
-        }
-      ]
-    },
-    {
-      "n": 2,
-      "photos": [
-        {
-          "src": "/media/2026/gallery/gaming.webp",
-          "alt": "Players at a console game on a large screen"
-        },
-        {
-          "src": "/media/2026/gallery/chess.webp",
-          "alt": "Two players over a chess board"
-        }
-      ]
-    },
-    {
-      "n": 3,
-      "photos": [
-        {
-          "src": "/media/2026/gallery/confetti-crowd.webp",
-          "alt": "Confetti falls over a crowd at night"
-        },
-        {
-          "src": "/media/2026/gallery/crowd-selfie.webp",
-          "alt": "Friends crowd into a selfie in front of the night audience"
-        }
-      ]
-    }
-  ],
   "nautica": null,
   "photos": [
     {
+      "src": "/media/2026/gallery/build-challenge.webp",
+      "alt": "Two people build a structure from paper rods on a classroom floor",
+      "category": "management"
+    },
+    {
+      "src": "/media/2026/gallery/stall.webp",
+      "alt": "A team poses with their goods inside a yellow stall tent",
+      "category": "management"
+    },
+    {
       "src": "/media/2026/gallery/stage-crowd.webp",
-      "alt": "A performer on stage facing a full crowd at night"
+      "alt": "A performer on stage facing a full crowd at night",
+      "category": "cultural"
     },
     {
       "src": "/media/2026/gallery/night-crowd.webp",
-      "alt": "The crowd under light beams at night"
+      "alt": "The crowd under light beams at night",
+      "category": "cultural"
     },
     {
       "src": "/media/2026/gallery/main-stage.webp",
-      "alt": "The main stage lit up behind the crowd"
+      "alt": "The main stage lit up behind the crowd",
+      "category": "cultural"
     },
     {
       "src": "/media/2026/gallery/performer-crowd.webp",
-      "alt": "A performer raises an arm to the crowd"
+      "alt": "A performer raises an arm to the crowd",
+      "category": "cultural"
     },
     {
       "src": "/media/2026/gallery/prom-walkway.webp",
-      "alt": "Two people walk down a lit walkway under a draped canopy"
+      "alt": "Two people walk down a lit walkway under a draped canopy",
+      "category": "cultural"
     },
     {
       "src": "/media/2026/gallery/light-tunnel.webp",
-      "alt": "A tunnel of string lights at the campus entrance"
+      "alt": "A tunnel of string lights at the campus entrance",
+      "category": "cultural"
     },
     {
       "src": "/media/2026/gallery/day-dance.webp",
-      "alt": "A dance group performs on the outdoor stage by day"
+      "alt": "A dance group performs on the outdoor stage by day",
+      "category": "cultural"
     },
     {
       "src": "/media/2026/gallery/band-on-stage.webp",
-      "alt": "A band plays on a dark stage"
+      "alt": "A band plays on a dark stage",
+      "category": "cultural"
     },
     {
       "src": "/media/2026/gallery/neon-sign.webp",
-      "alt": "A neon Imperium sign"
+      "alt": "A neon Imperium sign",
+      "category": "cultural"
+    },
+    {
+      "src": "/media/2026/gallery/food-challenge.webp",
+      "alt": "People eat at a round table beside an orange stall tent",
+      "category": "cultural"
+    },
+    {
+      "src": "/media/2026/gallery/painting.webp",
+      "alt": "Two people paint at a red table outdoors",
+      "category": "cultural"
+    },
+    {
+      "src": "/media/2026/gallery/entrance-arch.webp",
+      "alt": "A decorated entrance arch over the campus road",
+      "category": "cultural"
+    },
+    {
+      "src": "/media/2026/gallery/red-carpet-band.webp",
+      "alt": "A band plays on a red stage under string lights",
+      "category": "cultural"
+    },
+    {
+      "src": "/media/2026/gallery/gaming.webp",
+      "alt": "Players at a console game on a large screen",
+      "category": "cultural"
+    },
+    {
+      "src": "/media/2026/gallery/confetti-crowd.webp",
+      "alt": "Confetti falls over a crowd at night",
+      "category": "cultural"
+    },
+    {
+      "src": "/media/2026/gallery/crowd-selfie.webp",
+      "alt": "Friends crowd into a selfie in front of the night audience",
+      "category": "cultural"
+    },
+    {
+      "src": "/media/2026/gallery/football.webp",
+      "alt": "Players jump for the ball at a goalmouth during a football match",
+      "category": "sports"
+    },
+    {
+      "src": "/media/2026/gallery/volleyball.webp",
+      "alt": "A volleyball match on an outdoor court",
+      "category": "sports"
+    },
+    {
+      "src": "/media/2026/gallery/chess.webp",
+      "alt": "Two players over a chess board",
+      "category": "sports"
     }
   ]
 }
