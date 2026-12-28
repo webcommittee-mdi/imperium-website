@@ -28,12 +28,9 @@ const media = current.theme.tokens.media;
 const clubSrcset = await photoSrcset(media.club);
 // The scroll-pinned reel only runs once at least two days have something to show.
 const daysReady = [1, 2, 3].filter((n) => current.highlights.some((h) => h.day === n) || (current.edition.lineupRevealed && current.artists.some((a) => a.day === n))).length >= 2;
-import { club } from '../lib/content';
 const tlv = stage === 'live' ? buildTimeline() : null;
 const onNow = tlv ? tlv.all.filter((f) => f.status === 'live') : [];
 const upNext = tlv ? tlv.all.filter((f) => f.status === 'announced').slice(0, 3) : [];
-const stats = club.stats.filter((s: any) => s.verified);
-const editions = stats.find((s: any) => /edition/i.test(s.label))?.value;
 const sp = [...current.sponsors].sort((a, b) => a.order - b.order);
 const ld = {
   '@context': 'https://schema.org',
@@ -52,8 +49,9 @@ const ld = {
     <div class="vf" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><span class="rec"><b></b>REC <time id="tc">00:00:00:00</time></span><span class="third v1"></span><span class="third v2"></span></div>
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="kick">{t.heroKicker} &middot; {c.heroKickerLine}</span>
+        <span class="kick">{t.heroKicker}</span>
         <h1 class="display" set:html={outlineLast(fill(c.h1, { year }))}></h1>
+        <p class="theme"><span class="theme-name">{t.themeName}</span><span class="theme-line">{t.themeLine}</span></p>
         <p class="lede">{c.heroLede}</p>
       </div>
       <div class="ticket">
@@ -71,14 +69,7 @@ const ld = {
     <div class="container" style="margin-top:56px"><StageBanner /></div>
   </section>
 
-  <Intro id="story" tone="light" kicker={c.story.kicker} heading={c.story.heading} paras={[c.story.p1, c.story.p2]}>
-    {stats.length >= 3 && (
-      <div class="intro-stats" aria-label="Imperium in numbers">
-        {stats.map((s: any) => <div><span class="stat">{s.value}</span> <span class="muted">{s.label}</span></div>)}
-      </div>
-    )}
-    <p class="muted" style="margin:0">{editions ? fill(c.statsIntro, { editions }) : c.statsIntroFallback}</p>
-  </Intro>
+  <Intro id="story" tone="light" kicker={c.story.kicker} heading={c.story.heading} paras={[c.story.p1, c.story.p2]} />
 
   {tlv && (onNow.length > 0 || upNext.length > 0) && (
   <section class="sec" id="on-now">
