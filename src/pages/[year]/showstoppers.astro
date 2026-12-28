@@ -2,9 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Intro from '../../components/Intro.astro';
 import PageHero from '../../components/PageHero.astro';
-import { pages, current, fill, site, loadGallery } from '../../lib/content';
-import { photoSrcset, photoSizes } from '../../lib/photos';
-import Lightbox from '../../components/Lightbox.astro';
+import { pages, current, fill, site } from '../../lib/content';
 import Spotlight from '../../components/Spotlight.astro';
 import { year, instagram } from '../../lib/links';
 
@@ -20,14 +18,6 @@ const days = [1, 2, 3].map((n) => ({
   highlights: current.highlights.filter((h) => h.day === n),
   artists: revealed ? current.artists.filter((a) => a.day === n).sort((a, b) => Number(b.headliner) - Number(a.headliner)) : [],
 }));
-// Night photos from the edition before, so nothing here reads as this year's lineup.
-const pastYear = site.currentEdition - 1;
-const past = loadGallery(pastYear);
-const nights = await Promise.all(
-  [...past.photos, ...past.days.flatMap((d) => d.photos)]
-    .filter((p) => p.night)
-    .map(async (p) => ({ ...p, srcset: await photoSrcset(p.src) })),
-);
 const waiting = days.some((d) => d.highlights.length === 0 && d.artists.length === 0);
 ---
 <Base title={fill(c.title, { year })} description={fill(c.description, { year })} path={`/${year}/showstoppers/`}>
@@ -66,17 +56,4 @@ const waiting = days.some((d) => d.highlights.length === 0 && d.artists.length =
       {waiting && <p class="muted"><a href={instagram} target="_blank" rel="noopener">{pages.events.emptyCta}</a></p>}
     </div>
   </section>
-  {nights.length > 0 && (
-    <section class="sec" data-tone="charcoal">
-      <div class="container">
-        <div class="sec-head"><div><span class="kick">{fill(c.pastKicker, { year: pastYear })}</span><h2>{c.pastHeading}</h2></div></div>
-        <div class="photos">
-          {nights.map((p) => (
-            <button type="button" data-full={p.src} data-alt={p.alt} aria-label={`Enlarge photo: ${p.alt}`}><img src={p.src} srcset={p.srcset} sizes={photoSizes.gallery} alt="" loading="lazy" decoding="async" width="900" height="600" /></button>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-  <Lightbox />
 </Base>
