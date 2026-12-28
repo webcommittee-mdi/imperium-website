@@ -69,9 +69,10 @@ export const events = z.object({
 });
 
 const day = z.union([z.literal(1), z.literal(2), z.literal(3)]);
+// A day's date shows only once it is fixed and filled in here.
 // What each day leads with. Days 1 and 2 lead with highlights, Day 3 with an artist. Change per year in days.json.
 export const days = z.object({
-  days: z.array(z.object({ n: day, focus: z.enum(['highlights', 'artist']) })).length(3),
+  days: z.array(z.object({ n: day, focus: z.enum(['highlights', 'artist']), date: isoDate.optional() })).length(3),
 });
 export const highlights = z.object({
   highlights: z.array(
