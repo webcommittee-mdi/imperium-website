@@ -24,8 +24,6 @@ html.street .ticket .note{font-family:var(--note);text-transform:uppercase;font-
 html.street .stage-banner{background:transparent}
 html.street .stage-banner .stage{background:var(--gold);color:#090909;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%);padding:8px 14px 8px 22px}
 /* stats and round numbers: hand numerals, alternating tilt */
-html.street .intro-stats .stat{text-transform:uppercase;font-family:var(--numf);font-weight:400;color:var(--cream);text-shadow:var(--hs) var(--hs) 0 var(--burg);display:block;width:fit-content;white-space:nowrap}
-html.street .intro-stats>div:nth-child(odd) .stat{transform:rotate(-3deg)}html.street .intro-stats>div:nth-child(even) .stat{transform:rotate(2deg)}
 /* ticker as tape */
 html.street .ticker{background:var(--char);color:var(--cream);transform:rotate(-.7deg);box-shadow:0 -2px 0 var(--cream),0 2px 0 var(--cream);position:relative;z-index:3}
 /* event rows: dashed poster slots, hand day note */

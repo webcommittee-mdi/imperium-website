@@ -39,7 +39,7 @@ a.ev:hover,a.ev:focus-visible{border-top-color:var(--t-accent-hover)}
 .hero-photo img{animation:lights-up var(--dur-hero) var(--ease-out) both}
 @keyframes lights-up{from{opacity:0;transform:scale(1.12);filter:brightness(.2)}to{opacity:1;transform:none}}
 .hero h1{animation:rise 900ms var(--ease-out) 100ms both}
-.hero .lede,.hero .kick{animation:rise 700ms var(--ease-out) 250ms both}
+.hero .lede,.hero .kick,.hero .theme{animation:rise 700ms var(--ease-out) 250ms both}
 .ticket{animation:slide-in 500ms var(--ease-out) 200ms both}
 @keyframes rise{from{opacity:0;transform:translateY(64px)}to{opacity:1;transform:none}}
 @keyframes slide-in{from{opacity:0;transform:translateX(60px) rotate(2deg)}to{opacity:1;transform:none}}
@@ -114,7 +114,7 @@ a.frame:hover .shot::after,a.frame:focus-visible .shot::after{background:linear-
   ::view-transition-new(root){animation:120ms linear both fade-in}
   @keyframes fade-out{to{opacity:0}}@keyframes fade-in{from{opacity:0}}
   .hero-bars::before,.hero-bars::after,.bulbs::after{animation:none;height:0;opacity:0}
-  .hero-photo img,.hero h1,.hero .lede,.hero .kick,.ticket,
+  .hero-photo img,.hero h1,.hero .lede,.hero .kick,.hero .theme,.ticket,
   .stage .dot,.sec .sec-head,.intro-body>*,.round,.steps li,.sec .grid>*,.closing>*,.spr,.frame,.site-header .bar,.hero-photo img,.burn .inner::before{animation:none!important}
   .ev .poster img,.person .ph img,.club-block .pic img{filter:none!important;transition:none}
   .ev .poster::after,.person .ph::after,.club-block .pic::after{display:none}

@@ -36,8 +36,7 @@
         },
         {
           "src": "/media/2026/gallery/red-carpet-band.webp",
-          "alt": "A band plays on a red stage under string lights",
-          "night": true
+          "alt": "A band plays on a red stage under string lights"
         }
       ]
     },
@@ -59,13 +58,11 @@
       "photos": [
         {
           "src": "/media/2026/gallery/confetti-crowd.webp",
-          "alt": "Confetti falls over a crowd at night",
-          "night": true
+          "alt": "Confetti falls over a crowd at night"
         },
         {
           "src": "/media/2026/gallery/crowd-selfie.webp",
-          "alt": "Friends crowd into a selfie in front of the night audience",
-          "night": true
+          "alt": "Friends crowd into a selfie in front of the night audience"
         }
       ]
     }
@@ -74,23 +71,19 @@
   "photos": [
     {
       "src": "/media/2026/gallery/stage-crowd.webp",
-      "alt": "A performer on stage facing a full crowd at night",
-      "night": true
+      "alt": "A performer on stage facing a full crowd at night"
     },
     {
       "src": "/media/2026/gallery/night-crowd.webp",
-      "alt": "The crowd under light beams at night",
-      "night": true
+      "alt": "The crowd under light beams at night"
     },
     {
       "src": "/media/2026/gallery/main-stage.webp",
-      "alt": "The main stage lit up behind the crowd",
-      "night": true
+      "alt": "The main stage lit up behind the crowd"
     },
     {
       "src": "/media/2026/gallery/performer-crowd.webp",
-      "alt": "A performer raises an arm to the crowd",
-      "night": true
+      "alt": "A performer raises an arm to the crowd"
     },
     {
       "src": "/media/2026/gallery/prom-walkway.webp",
@@ -106,24 +99,11 @@
     },
     {
       "src": "/media/2026/gallery/band-on-stage.webp",
-      "alt": "A band plays on a dark stage",
-      "night": true
+      "alt": "A band plays on a dark stage"
     },
     {
       "src": "/media/2026/gallery/neon-sign.webp",
       "alt": "A neon Imperium sign"
-    },
-    {
-      "src": "/media/2026/gallery/bubbles.webp",
-      "alt": "Bubbles over the crowd beside the stage"
-    },
-    {
-      "src": "/media/2026/gallery/opening-fire.webp",
-      "alt": "The Imperium letters set alight on the opening night"
-    },
-    {
-      "src": "/media/2026/gallery/opening-crowd.webp",
-      "alt": "A crowd gathers round the burning Imperium letters"
     }
   ]
 }

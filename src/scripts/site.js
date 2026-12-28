@@ -4,7 +4,7 @@
 // Menu: the button opens and closes it. Esc, a tap outside or following a link closes it.
 (function () {
   var btn = document.querySelector('.menu-toggle'), nav = document.getElementById('nav'); if (!btn || !nav) return;
-  function set(open, focus) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Close' : 'Menu'; if (focus) btn.focus(); }
+  function set(open, focus) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? 'Close' : 'Menu'); if (focus) btn.focus(); }
   btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) set(false, true); });
   document.addEventListener('pointerdown', function (e) { if (nav.classList.contains('open') && !e.target.closest('.site-header .bar')) set(false); });
