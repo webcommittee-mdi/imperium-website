@@ -27,7 +27,13 @@ body:has(dialog[open]) .vf-page{display:none}
 [data-skin=digital] .site-header .btn{border-radius:var(--radius-pill,999px)}
 [data-skin=digital] .nav .btn{padding:12px 22px;min-height:44px;font-size:16px}
 [data-skin=digital] .site-header .logo-link img{height:44px}
-[data-skin=digital] .menu-toggle{border-radius:var(--radius-pill,999px);padding:8px 18px}
+[data-skin=digital] .menu-toggle{border-radius:var(--radius-pill,999px);width:44px;height:44px;padding:0;place-content:center}
+.menu-toggle .bars{display:block;position:relative;width:18px;height:12px}
+.menu-toggle .bars i{position:absolute;left:0;width:100%;height:2px;background:currentColor;transition:transform .2s,opacity .2s,top .2s}
+.menu-toggle .bars i:nth-child(1){top:0}.menu-toggle .bars i:nth-child(2){top:5px}.menu-toggle .bars i:nth-child(3){top:10px}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(1){top:5px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(3){top:5px;transform:rotate(-45deg)}
 @media (max-width:1240px){
   [data-skin=digital] .nav{top:calc(100% + var(--space-2));left:0;right:0;border:1px solid var(--c-line);border-radius:var(--radius);background:var(--c-surface);padding:var(--space-3) var(--space-5) var(--space-5)}
 }
@@ -49,6 +55,10 @@ body:has(dialog[open]) .vf-page{display:none}
 @media (hover:hover) and (pointer:fine){.stk{cursor:grab;touch-action:none}.stk.peeled{cursor:grabbing;--sc:1.1;filter:drop-shadow(0 22px 26px rgba(0,0,0,.6))}}
 @media (hover:none),(pointer:coarse){.stk{pointer-events:none}}
 .hero-grid{position:relative}
+/* Theme name and line, highlighted under the headline */
+.hero .theme{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0;font-family:var(--font-heading);text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.theme-name{font-size:clamp(2rem,4.4vw,3.25rem);color:var(--c-text)}
+.theme-line{font-size:clamp(1.5rem,3vw,2.25rem);background:var(--c-primary);color:#fff;padding:8px 14px 5px}
 .tk-stk{right:3%;bottom:calc(50% + 118px);--rot:9deg}
 .page-hero{position:relative}
 .ph-stk-1{right:9%;bottom:-34px;--rot:-9deg}

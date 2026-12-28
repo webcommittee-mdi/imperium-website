@@ -42,8 +42,7 @@
 [data-tone=light]>:not(.si):not(.hn){position:relative;z-index:1}
 /* large handwritten words take the red, the one place red text is allowed on light */
 html.street [data-tone=light] .hw{color:var(--c-primary);text-shadow:none}
-[data-tone=light] .sec-head h2,[data-tone=light] .intro .h,[data-tone=light] .intro-stats .stat{text-shadow:var(--hs) var(--hs) 0 color-mix(in srgb,var(--c-primary) 28%,transparent)}
-[data-tone=light] .intro-stats .stat{color:var(--c-ink-on-film)}
+[data-tone=light] .sec-head h2,[data-tone=light] .intro .h{text-shadow:var(--hs) var(--hs) 0 color-mix(in srgb,var(--c-primary) 28%,transparent)}
 [data-tone=light] .slot::before{background:color-mix(in srgb,var(--c-gold) 55%,transparent)}
 [data-tone=light] .si{filter:drop-shadow(0 4px 0 color-mix(in srgb,var(--c-ink-on-film) 22%,transparent))}
 [data-tone=light] :focus-visible{outline-color:var(--c-ink-on-film)}
