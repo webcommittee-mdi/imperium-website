@@ -37,7 +37,6 @@ function strict(node: any, path: string): any {
 }
 export const labels = strict(load('labels.json', S.labels), 'content/labels.json');
 export const pages = strict(load('pages.json', S.copy), 'content/pages.json');
-export const club = load('club.json', S.club);
 export const team = load('team.json', S.team);
 export const identityTokens = JSON.parse(readFileSync(join(ROOT, 'tokens.identity.json'), 'utf8'));
 

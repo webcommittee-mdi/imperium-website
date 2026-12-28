@@ -123,25 +123,18 @@ export const sponsors = z.object({
   ),
 });
 
-// `night` puts the photo on the next edition's Showstoppers page too.
-const galleryPhoto = image.extend({ night: z.boolean().optional() });
-
 export const gallery = z.object({
   themeName: str,
   dates: z.string().nullable(),
   photographers: z.array(str),
   nautica: z.object({ winner: str, runnerUp: z.string().nullable(), photo: image.nullable() }).nullable(),
   // Photos whose day is not known. Photos with a known day go under days.
-  photos: z.array(galleryPhoto).default([]),
-  days: z.array(z.object({ n: z.number().int(), photos: z.array(galleryPhoto) })),
+  photos: z.array(image).default([]),
+  days: z.array(z.object({ n: z.number().int(), photos: z.array(image) })),
 });
 
 export const faq = z.object({
   faq: z.array(z.object({ group: str, question: str, answer: str })),
-});
-
-export const club = z.object({
-  stats: z.array(z.object({ value: str, label: str, verified: z.boolean() })),
 });
 
 const person = z.object({ name: str, role: str.optional(), level: z.enum(['senior', 'junior']).optional(), photo: image.nullable().default(null), linkedin: z.string().url().optional() });
@@ -155,6 +148,7 @@ export const team = z.object({
 export const themeLabels = z.object({
   themeName: str,
   tagline: str,
+  themeLine: str,
   heroKicker: str,
   dayNames: z.array(str).length(3),
   dayLabel: str,
