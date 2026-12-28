@@ -13,7 +13,7 @@ Edit only files in `content/`. Never type placeholder text. If you do not have a
 | Set the contact email | `content/site.json` `contactEmail` | Shows in the footer and on the Sponsors page. |
 | Turn on visitor counts | `content/site.json` `analyticsToken` | The token from Cloudflare Web Analytics (Manage site). No cookies. `null` means off. |
 | Add team members | `scripts/import-team.mjs` | Rebuilds `content/team.json` and the photos from the form responses. Usage is at the top of the script. |
-| Add gallery photos | `editions/<year>/gallery.json` | Every photo needs `alt` text. Use `photos` when the day is not known, or the day's own list. The year appears on the Gallery page once it has a photo or the Nautica winners. Two photos per row, so an even number looks best. Photos go in `public/media/<year>/`. |
+| Add gallery photos | `editions/<year>/gallery.json` | Every photo needs `alt` text. Each goes in `photos` with a `category`: `management`, `cultural` or `sports`. The year appears on the Gallery page once it has a photo or the Nautica winners. Two photos per row, so an even number looks best. Photos go in `public/media/<year>/`. |
 | Publish Nautica results | `editions/<year>/gallery.json` `nautica` | Winner, runner-up, optional photo. |
 | Change page wording | `content/pages.json` | One key per string. A missing or empty line stops the build. |
 | Change the theme words | `content/themes/<key>/labels.json` | Day names, stage names, Nautica round names. |
