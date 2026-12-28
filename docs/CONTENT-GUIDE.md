@@ -14,9 +14,7 @@ Edit only files in `content/`. Never type placeholder text. If you do not have a
 | Turn on visitor counts | `content/site.json` `analyticsToken` | The token from Cloudflare Web Analytics (Manage site). No cookies. `null` means off. |
 | Add team members | `scripts/import-team.mjs` | Rebuilds `content/team.json` and the photos from the form responses. Usage is at the top of the script. |
 | Add gallery photos | `editions/<year>/gallery.json` | Every photo needs `alt` text. Use `photos` when the day is not known, or the day's own list. The year appears on the Gallery page once it has a photo or the Nautica winners. Two photos per row, so an even number looks best. Photos go in `public/media/<year>/`. |
-| Show past nights on Showstoppers | last edition's `gallery.json` | Add `"night": true` to a photo. |
 | Publish Nautica results | `editions/<year>/gallery.json` `nautica` | Winner, runner-up, optional photo. |
-| Verify a stat | `content/club.json` `stats` | A stat shows only when `verified` is true. |
 | Change page wording | `content/pages.json` | One key per string. A missing or empty line stops the build. |
 | Change the theme words | `content/themes/<key>/labels.json` | Day names, stage names, Nautica round names. |
 
