@@ -7,7 +7,7 @@
     "story": {
       "kicker": "01 · The festival",
       "heading": "Three days on the MDI campus.",
-      "p1": "At the end of January, MDI Gurgaon hands its Gurugram campus to Imperium. Case rooms fill by day, the stage lights come on after dark, and each of the three evenings ends on a headline event.",
+      "p1": "From 29 to 31 January, MDI Gurgaon hands its Gurugram campus to Imperium. Case rooms fill by day, the stage lights come on after dark, and each of the three evenings ends on a headline event.",
       "p2": "This year's theme is Life in Frames."
     },
     "eventsKicker": "02 · By day",
@@ -29,22 +29,22 @@
     "photoNote": "Photographs from Imperium.",
     "sponsorsKicker": "05 · Partners",
     "sponsorsHeading": "Partners of Imperium.",
-    "sponsorsBody": "Imperium brings competitions and performances to the MDI campus for three days at the end of January. To put your brand there, ask Imperium for the 2027 partnership deck.",
+    "sponsorsBody": "Imperium brings competitions and performances to the MDI campus from 29 to 31 January. To put your brand there, ask Imperium for the 2027 partnership deck.",
     "sponsorsAll": "Partner with Imperium",
     "clubKicker": "06 · The club",
     "clubHeading": "25 editions, a new theme each year.",
-    "clubBody": "Every edition of Imperium arrives with its own theme. The 2027 theme is Life in Frames, and it takes over the MDI Gurgaon campus for three days at the end of January.",
+    "clubBody": "Every edition of Imperium arrives with its own theme. The 2027 theme is Life in Frames, and it takes over the MDI Gurgaon campus from 29 to 31 January.",
     "clubCta": "About Imperium",
     "closing": {
       "kicker": "Imperium {year}",
-      "line": "End of January, MDI Gurgaon."
+      "line": "29 to 31 January, MDI Gurgaon."
     }
   },
   "year": {
     "title": "Imperium {year} | MDI Gurgaon",
     "description": "Imperium {year} at MDI Gurgaon. Three days of competitions and three nights of performances.",
     "h1": "Imperium {year}",
-    "heroLede": "Three days at MDI Gurgaon, end of January.",
+    "heroLede": "Three days at MDI Gurgaon, 29 to 31 January.",
     "intro": {
       "kicker": "The plan",
       "heading": "The festival at a glance.",
@@ -72,7 +72,7 @@
     "kicker": "By day",
     "h1": "Events",
     "subhead": "Cases, simulations, quizzes and debates.",
-    "intro": "Pick what suits your team across three days at the end of January. Read the rules and team size on Unstop, then register and pay there. MDI clubs and committees host every competition, from marketing and finance to operations, strategy and HR.",
+    "intro": "Pick what suits your team across three days, 29 to 31 January. Read the rules and team size on Unstop, then register and pay there. MDI clubs and committees host every competition, from marketing and finance to operations, strategy and HR.",
     "timelineKicker": "Timeline",
     "timelineHeading": "Three days, frame by frame",
     "listHeading": "All competitions",
@@ -127,13 +127,13 @@
     "kicker": "Backed by",
     "h1": "Sponsors",
     "subhead": "Partners of Imperium {year}.",
-    "intro": "These brands join Imperium on the MDI campus for three days at the end of January. Find them among the competitions by day and the performances after dark.",
-    "introEmpty": "Imperium runs for three days at the end of January on the MDI campus in Gurugram, with competitions by day and performances after dark. Brands can be part of both.",
+    "intro": "These brands join Imperium on the MDI campus from 29 to 31 January. Find them among the competitions by day and the performances after dark.",
+    "introEmpty": "Imperium runs from 29 to 31 January on the MDI campus in Gurugram, with competitions by day and performances after dark. Brands can be part of both.",
     "all": "All",
     "dayHeading": "Day {n} partners",
     "rolling": "Partners",
     "partnerHeading": "Partner with Imperium.",
-    "partnerBody": "Tell Imperium what your brand wants from the festival, and ask for the 2027 partnership deck at {email}. Imperium runs for three days at MDI Gurgaon at the end of January.",
+    "partnerBody": "Tell Imperium what your brand wants from the festival, and ask for the 2027 partnership deck at {email}. Imperium runs from 29 to 31 January at MDI Gurgaon.",
     "partnerCta": "Email Imperium"
   },
   "gallery": {
@@ -173,7 +173,7 @@
     "story": {
       "kicker": "03 · 25 editions",
       "heading": "Every edition, a new theme.",
-      "p1": "Every edition of Imperium takes a theme that runs through its three days, from the stage to the campus around it. Next comes Life in Frames, for three days at the end of January 2027."
+      "p1": "Every edition of Imperium takes a theme that runs through its three days, from the stage to the campus around it. Next comes Life in Frames, for three days from 29 to 31 January 2027."
     }
   },
   "team": {
