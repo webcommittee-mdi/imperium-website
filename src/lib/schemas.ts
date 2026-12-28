@@ -128,9 +128,8 @@ export const gallery = z.object({
   dates: z.string().nullable(),
   photographers: z.array(str),
   nautica: z.object({ winner: str, runnerUp: z.string().nullable(), photo: image.nullable() }).nullable(),
-  // Photos whose day is not known. Photos with a known day go under days.
-  photos: z.array(image).default([]),
-  days: z.array(z.object({ n: z.number().int(), photos: z.array(image) })),
+  // category decides which Gallery tab shows the photo.
+  photos: z.array(image.extend({ category: z.enum(['management', 'cultural', 'sports']) })),
 });
 
 export const faq = z.object({

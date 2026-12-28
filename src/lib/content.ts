@@ -76,7 +76,7 @@ export const current = loadEdition(site.currentEdition);
 
 // Albums are listed and built only once they hold a photo or the Nautica winners.
 type Gallery = ReturnType<typeof loadGallery>;
-export const photoCount = (g: Gallery) => g.photos.length + g.days.reduce((n, d) => n + d.photos.length, 0);
+export const photoCount = (g: Gallery) => g.photos.length;
 export const albumYears = readdirSync(join(ROOT, 'editions'))
   .map(Number)
   .filter((y) => { const g = loadGallery(y); return photoCount(g) > 0 || g.nautica !== null; })
