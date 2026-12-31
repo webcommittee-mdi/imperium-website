@@ -224,3 +224,18 @@ function timecode(ms) {
     requestAnimationFrame(tick)
   }
 })();
+
+// Home hero film: plays once on every load and holds the last frame. Reduced motion, data saver or a
+// blocked play show that frame as a still. File addresses are read from the page, not written here.
+(function () {
+  var v = document.querySelector('.hero-film video'), img = document.querySelector('.hero-film img');
+  if (!v || !img) return;
+  var still = function () { v.poster = img.src; };
+  var net = navigator.connection || {};
+  if (net.saveData || /2g/.test(net.effectiveType || '') || matchMedia('(prefers-reduced-motion: reduce)').matches) { still(); return; }
+  v.muted = true;
+  v.querySelector('source:last-of-type').addEventListener('error', still);
+  var start = function () { var p = v.play(); if (p) p.catch(still); };
+  if (document.hidden) document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); }, { once: true });
+  else start();
+})();
