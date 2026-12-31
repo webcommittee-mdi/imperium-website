@@ -6,7 +6,6 @@ import Intro from '../components/Intro.astro';
 import { buildTimeline } from '../lib/timeline';
 import Ticker from '../components/Ticker.astro';
 import { outlineLast } from '../lib/outline';
-import Sticker from '../components/Sticker.astro';
 import Days from '../components/Days.astro';
 import Btn from '../components/Btn.astro';
 import { pages, current, site, fill } from '../lib/content';
@@ -41,12 +40,16 @@ const ld = {
 };
 ---
 <Base title={c.title} description={c.description} path="/" jsonLd={ld}>
-  <section class="hero grain">
-    <div class="hero-photo" aria-hidden="true">
-      <img src={media.hero} srcset={`${media.heroSmall} 900w, ${media.hero} 1600w`} sizes="100vw" alt="" width={media.heroWidth} height={media.heroHeight} fetchpriority="high" decoding="async" />
-    </div>
-    <div class="hero-bars" aria-hidden="true"></div>
+  <section class="hero grain has-film">
     <div class="vf" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><span class="rec"><b></b>REC <time id="tc">00:00:00:00</time></span><span class="third v1"></span><span class="third v2"></span></div>
+    {/* The stage film. Plays once on every load and holds the last frame (see site.js). */}
+    <div class="hero-film">
+      <video muted playsinline preload="none" aria-label="The Imperium 2027 stage lighting up">
+        <source src="/media/2027/film/stage-phone.mp4" type="video/mp4" media="(max-width: 900px)" />
+        <source src="/media/2027/film/stage-laptop.mp4" type="video/mp4" />
+      </video>
+      <img src="/media/2027/film/stage-still.jpg" alt="" loading="lazy" hidden />
+    </div>
     <div class="container hero-grid">
       <div class="hero-copy">
         <span class="kick">{t.heroKicker}</span>
@@ -64,7 +67,6 @@ const ld = {
         </div>
         <div class="stub"><i class="perf" aria-hidden="true"></i><a class="btn bulbs" href={btn.href} target={btn.external ? '_blank' : undefined} rel={btn.external ? 'noopener' : undefined}>{btn.label}</a></div>
       </div>
-      <Sticker name="camera-red" w={150} class="tk-stk" />
     </div>
     <div class="container" style="margin-top:56px"><StageBanner /></div>
   </section>
