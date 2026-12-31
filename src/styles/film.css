@@ -13,7 +13,7 @@
 @media (max-width:1000px){.has-film .ticket{grid-column:1/-1}}
 /* Phones and tall screens: the film sits under the menu, wide enough that the stage is never cut. */
 @media (orientation:portrait){
-  .has-film .hero-film{width:124%;margin-left:-12%;margin-top:calc(80px - 11vw);-webkit-mask:linear-gradient(180deg,transparent,#000 16%,#000 82%,transparent);mask:linear-gradient(180deg,transparent,#000 16%,#000 82%,transparent)}
+  .has-film .hero-film{width:124%;margin-left:-12%;margin-top:calc(10px - 10vw);-webkit-mask:linear-gradient(180deg,transparent,#000 12%,#000 82%,transparent);mask:linear-gradient(180deg,transparent,#000 12%,#000 82%,transparent)}
   [data-skin=digital] .has-film .hero-grid{margin-top:-18px}
   [data-skin=digital] .has-film h1{font-size:clamp(2.6rem,12.5vw,6rem)}
 }
@@ -36,3 +36,4 @@
   .hero.has-film .theme{height:132px;justify-content:center;gap:12px}
   .hero.has-film .ticket{min-height:132px;display:flex;flex-direction:column;justify-content:center}
 }
+@media (orientation:portrait){[data-skin=digital] .has-film .vf .tl,[data-skin=digital] .has-film .vf .tr{display:none}}
