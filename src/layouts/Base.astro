@@ -12,6 +12,7 @@ import '../styles/digital.css';
 import '../styles/cd.css';
 import '../styles/street.css';
 import '../styles/tones.css';
+import '../styles/film.css';
 import bebas from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url';
 import dmSans from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 import StreetFx from '../components/StreetFx.astro';
@@ -59,26 +60,6 @@ const image = new URL(imagePath, Astro.site).href;
   </head>
   <body>
     <StreetFx />
-    <script is:inline define:vars={{ tagline: current.theme.labels.tagline }}>
-    // Film countdown opener. Home only, first visit this session, skipped for reduced motion. Content stays in the page underneath.
-    (function () {
-      try {
-        if (location.pathname !== '/' || sessionStorage.getItem('imperium-opener') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        sessionStorage.setItem('imperium-opener', '1');
-        var o = document.createElement('div'); o.className = 'opener';
-        o.innerHTML = '<i class="half t"></i><i class="half b"></i><div class="ring" aria-hidden="true"><span class="num">3</span></div><div class="tag" aria-hidden="true"></div><button type="button" class="skip-op">Skip intro</button>';
-        o.querySelector('.tag').textContent = tagline;
-        document.body.insertBefore(o, document.body.firstChild);
-        // While the opener covers the page, keyboard focus stays on Skip.
-        function cover(on) { ['.site-header', 'main', '.site-footer', '.skip', '.rec-hud'].forEach(function (s) { var e = document.querySelector(s); if (e) e.inert = on; }); }
-        document.addEventListener('DOMContentLoaded', function () { if (!done) cover(true); });
-        var n = 3, num = o.querySelector('.num'), done = false;
-        function end() { if (done) return; done = true; clearInterval(iv); cover(false); o.classList.add('go'); setTimeout(function () { o.remove(); }, 500); }
-        var iv = setInterval(function () { n--; if (n < 1) { end(); return; } num.textContent = n; num.style.animation = 'none'; void num.offsetWidth; num.style.animation = ''; }, 400);
-        o.addEventListener('click', end); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') end(); });
-      } catch (e) {}
-    })();
-    </script>
     <a class="skip" href="#main">Skip to content</a>
     <Header currentPath={path} />
     <div class="vf-page" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
