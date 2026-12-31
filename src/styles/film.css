@@ -13,14 +13,14 @@
 @media (max-width:1000px){.has-film .ticket{grid-column:1/-1}}
 /* Phones and tall screens: the film sits under the menu, wide enough that the stage is never cut. */
 @media (orientation:portrait){
-  .has-film .hero-film{width:124%;margin-left:-12%;margin-top:64px;-webkit-mask:linear-gradient(180deg,transparent,#000 16%,#000 82%,transparent);mask:linear-gradient(180deg,transparent,#000 16%,#000 82%,transparent)}
+  .has-film .hero-film{width:124%;margin-left:-12%;margin-top:calc(80px - 11vw);-webkit-mask:linear-gradient(180deg,transparent,#000 16%,#000 82%,transparent);mask:linear-gradient(180deg,transparent,#000 16%,#000 82%,transparent)}
   [data-skin=digital] .has-film .hero-grid{margin-top:-18px}
   [data-skin=digital] .has-film h1{font-size:clamp(2.6rem,12.5vw,6rem)}
 }
 .has-film .stk,.has-film .spr,.has-film .ticket::before,.hero.has-film::after{display:none}
 @media (orientation:landscape){
-  .has-film .hero-film{width:min(100%,calc(92svh * 16 / 9));margin-top:-2svh}
-  [data-skin=digital] .has-film .hero-grid{margin-top:-20svh;align-items:start}
+  .has-film .hero-film{width:min(100%,calc(92svh * 16 / 9));margin-top:calc(14px - min(8.15vw, 13.3svh))}
+  [data-skin=digital] .has-film .hero-grid{margin-top:calc(-1 * min(9vw, 14.7svh));align-items:start}
   .has-film .hero-copy{grid-column:1/8}
   .has-film .ticket{font-size:14px}
   .has-film .ticket .tk-body{padding:14px 20px 6px}
@@ -29,7 +29,10 @@
   .has-film .ticket .perf{display:none}
 }
 .hero.has-film img.si{display:none}
-/* The ticket spans the same height as the headline and theme beside it. */
-@media (orientation:landscape) and (min-width:1001px) and (min-height:700px){
-  .has-film .ticket{min-height:210px;display:flex;flex-direction:column;justify-content:center}
+/* The film already shows the festival's name, so the big heading is kept for screen readers only. */
+[data-skin=digital] .hero.has-film h1.display{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}
+/* The ticket and the theme beside it share a top and a bottom edge. */
+@media (orientation:landscape) and (min-width:1001px){
+  .hero.has-film .theme{height:132px;justify-content:center;gap:12px}
+  .hero.has-film .ticket{min-height:132px;display:flex;flex-direction:column;justify-content:center}
 }
