@@ -1,0 +1,35 @@
+/* Stage film as the top of the home hero. Screen blend turns the film's black into the page itself. */
+[data-skin=digital] .hero.has-film{padding-top:0;background:var(--c-canvas)}
+.has-film .hero-film{position:relative;width:min(100%,calc(108svh * 16 / 9));margin:0 auto;aspect-ratio:16/9;overflow:hidden;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 17%,#000 78%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 17%,#000 78%,transparent);mask-composite:intersect}
+.has-film .hero-film video{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen}
+.has-film .vf .third,.has-film .vf .rec,.has-film .tk-stk,.has-film .ticket .note,.has-film .ticket .adm,.has-film .ticket .name{display:none}
+[data-skin=digital] .has-film .hero-grid{position:relative;z-index:1;margin-top:max(-11vw,-20svh);padding-top:0;align-items:end}
+[data-skin=digital] .has-film .hero-copy{gap:10px;text-shadow:0 2px 18px #000}
+[data-skin=digital] .has-film .hero-copy .kick{display:none}
+[data-skin=digital] .has-film h1{font-size:clamp(2.6rem,6vw,5.5rem);white-space:nowrap}
+.has-film .ticket{grid-column:9/-1;align-self:start}
+@media (max-width:1000px){.has-film .ticket{grid-column:1/-1}}
+/* Phones and tall screens: the film sits under the menu, wide enough that the stage is never cut. */
+@media (orientation:portrait){
+  .has-film .hero-film{width:124%;margin-left:-12%;margin-top:64px;-webkit-mask:linear-gradient(180deg,transparent,#000 16%,#000 82%,transparent);mask:linear-gradient(180deg,transparent,#000 16%,#000 82%,transparent)}
+  [data-skin=digital] .has-film .hero-grid{margin-top:-18px}
+  [data-skin=digital] .has-film h1{font-size:clamp(2.6rem,12.5vw,6rem)}
+}
+.has-film .stk,.has-film .spr,.has-film .ticket::before,.hero.has-film::after{display:none}
+@media (orientation:landscape){
+  .has-film .hero-film{width:min(100%,calc(92svh * 16 / 9));margin-top:-2svh}
+  [data-skin=digital] .has-film .hero-grid{margin-top:-20svh;align-items:start}
+  .has-film .hero-copy{grid-column:1/8}
+  .has-film .ticket{font-size:14px}
+  .has-film .ticket .tk-body{padding:14px 20px 6px}
+  .has-film .ticket ul{margin:0;gap:4px 14px;display:flex;flex-wrap:wrap}
+  .has-film .ticket .stub{padding:6px 20px 14px}
+  .has-film .ticket .perf{display:none}
+}
+.hero.has-film img.si{display:none}
+/* The ticket spans the same height as the headline and theme beside it. */
+@media (orientation:landscape) and (min-width:1001px) and (min-height:700px){
+  .has-film .ticket{min-height:210px;display:flex;flex-direction:column;justify-content:center}
+}
