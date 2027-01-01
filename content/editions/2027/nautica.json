@@ -3,17 +3,17 @@
     {
       "n": 1,
       "name": "Quiz",
-      "line": "A timed quiz opens the competition."
+      "line": "The clock starts, and your team has to think fast."
     },
     {
       "n": 2,
       "name": "Business simulation",
-      "line": "Teams run a company in real time."
+      "line": "You run a company in real time and live with every decision."
     },
     {
       "n": 3,
       "name": "Case",
-      "line": "One business problem. One pitch to the judges."
+      "line": "One business problem, one pitch, and judges to convince."
     }
   ],
   "prizeLine": null

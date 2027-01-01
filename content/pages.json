@@ -1,117 +1,117 @@
 {
   "home": {
     "title": "Imperium | Annual flagship festival of MDI Gurgaon",
-    "description": "The annual flagship festival of MDI Gurgaon. 25 editions. Management, culture and sport.",
+    "description": "MDI Gurgaon's annual flagship festival of management, culture and sport. Days that keep you hooked, nights made to celebrate. 29 to 31 January 2027.",
     "h1": "Imperium {year}",
-    "heroLede": "MDI Gurgaon's annual flagship festival. Management, culture and sport, with 25 editions behind it.",
+    "heroLede": "MDI Gurgaon's annual flagship festival. Three days that keep you hooked, three nights made to celebrate.",
     "story": {
       "kicker": "01 · The festival",
-      "heading": "Three days on the MDI campus.",
-      "p1": "From 29 to 31 January, MDI Gurgaon hands its Gurugram campus to Imperium. Case rooms fill by day, the stage lights come on after dark, and each of the three evenings ends on a headline event.",
-      "p2": "This year's theme is Life in Frames."
+      "heading": "Full days. Loud nights.",
+      "p1": "From 29 to 31 January, MDI Gurgaon gives its campus over to Imperium, and there is always something to get into. Walk into a competition, play a match, watch someone you have never met win over a crowd, and cheer until it is your turn. Then the sun goes down, the stage lights up and the whole campus celebrates.",
+      "p2": "That is the plan this year: no empty hours in the day, and a reason to celebrate every night. The theme is Life in Frames, and you are in the shot."
     },
     "eventsKicker": "02 · By day",
-    "eventsHeading": "Competitions by day.",
-    "eventsBody": "Bring a case, a pitch or a quick answer. Competitions cover marketing, finance, operations, strategy and HR, each hosted by an MDI club or committee, with its rules, dates and team size listed on Unstop.",
+    "eventsHeading": "Something to win, all day.",
+    "eventsBody": "Solve a case, pitch an idea or trust your first answer in a quiz. Competitions run across marketing, finance, operations, strategy and HR, so one of them will suit what you are good at. MDI's clubs and committees set the challenge, and you bring the team that beats it.",
     "eventsAll": "All events",
     "lineupSoon": "2027 events coming soon",
     "lineupSoonLine": "Follow @mdi_imperium on Instagram to hear first.",
     "nauticaKicker": "03 · Nautica",
     "nauticaHeading": "Nautica",
-    "nauticaBody": "MDI Gurgaon's flagship case competition. Teams clear a timed quiz, run a company in a real-time simulation, then pitch one case to the judges. Only one team takes the title.",
+    "nauticaBody": "MDI Gurgaon's flagship case competition, made to show how your team thinks under pressure. Beat the clock in a quiz, run a company in a real-time simulation, then stand up and convince the judges. Only one team takes the title.",
     "nauticaMore": "About Nautica",
     "artistsKicker": "04 · By night",
-    "artistsHeading": "Three nights on stage.",
-    "artistsBody": "Three nights, three moods. Prom Night is for dressing up and the dance floor. Neon Night turns the campus into a glow party. Pro Night brings a headline artist to the stage.",
+    "artistsHeading": "Three nights to celebrate.",
+    "artistsBody": "When the day's competitions are done, the celebration starts. Dress up and dance at Prom Night, glow with the crowd at Neon Night, and sing till your voice goes at Pro Night, when a headline artist takes the stage.",
     "showstoppersAll": "All showstoppers",
     "artistsSoon": "Artist to be announced",
     "highlightsSoon": "To be announced",
     "photoNote": "Photographs from Imperium.",
     "sponsorsKicker": "05 · Partners",
-    "sponsorsHeading": "Partners of Imperium.",
-    "sponsorsBody": "Imperium brings competitions and performances to the MDI campus from 29 to 31 January. To put your brand there, ask Imperium for the 2027 partnership deck.",
+    "sponsorsHeading": "Be part of Imperium.",
+    "sponsorsBody": "For three days, students from B-schools across India compete, cheer and celebrate on one campus. Imperium gives brands a place in the middle of it, by day and by night. Ask for the 2027 partnership deck to see where yours fits.",
     "sponsorsAll": "Partner with Imperium",
     "clubKicker": "06 · The club",
-    "clubHeading": "25 editions, a new theme each year.",
-    "clubBody": "Every edition of Imperium arrives with its own theme. The 2027 theme is Life in Frames, and it takes over the MDI Gurgaon campus from 29 to 31 January.",
+    "clubHeading": "What Imperium is for.",
+    "clubBody": "A classroom teaches you how to think. Imperium gives you three days to use it, with a clock running and rivals across the room, and three nights to enjoy it with everyone you met. That is what MDI Gurgaon wants you to take home from the festival.",
     "clubCta": "About Imperium",
     "closing": {
       "kicker": "Imperium {year}",
-      "line": "29 to 31 January, MDI Gurgaon."
+      "line": "29 to 31 January. See you at MDI Gurgaon."
     }
   },
   "year": {
     "title": "Imperium {year} | MDI Gurgaon",
-    "description": "Imperium {year} at MDI Gurgaon. Three days of competitions and three nights of performances.",
+    "description": "Imperium {year} at MDI Gurgaon, 29 to 31 January. Competitions that keep you busy all day, and three nights made to celebrate.",
     "h1": "Imperium {year}",
-    "heroLede": "Three days at MDI Gurgaon, 29 to 31 January.",
+    "heroLede": "Three days to compete, three nights to celebrate. 29 to 31 January, MDI Gurgaon.",
     "intro": {
       "kicker": "The plan",
-      "heading": "The festival at a glance.",
-      "p1": "Teams from B-schools across India come to compete in cases, simulations, quizzes and debates. When the competition rooms empty, the campus turns to the stage. Three days, three evenings, and artist night on Day 3."
+      "heading": "Your three days at Imperium.",
+      "p1": "Come ready to compete. Teams from B-schools across India will be there, and the days are packed with cases, simulations, quizzes and debates, with sport and culture alongside. If you are not in a round, you will be cheering for someone who is. When evening comes, you can stop competing and start celebrating."
     },
     "nightsKicker": "The three days",
     "nightsHeading": "Day by day.",
-    "nightsBody": "Days 1 and 2 each have their own showstopper, and Day 3 belongs to artist night. Highlight and artist names go up on Instagram first.",
+    "nightsBody": "Every day builds up to its own night. Start with Prom Night, turn up the colour for Neon Night, and finish with a headline artist on Pro Night. Follow Imperium on Instagram, where the names go up first.",
     "getInKicker": "Competitions",
     "getInHeading": "How to take part.",
-    "getInBody": "Entry is open to everyone, and any fee is paid there. Each competition lists who is eligible, how big a team can be, and its dates and rules, so read its page before you sign up.",
+    "getInBody": "Find a competition that suits you and get your team together. Its Unstop page tells you who can enter, how big a team can be, what it costs and how it runs. Read that first, then sign up.",
     "steps": [
       "Open the Imperium page on Unstop.",
-      "Sign in and pick your competitions.",
+      "Sign in and pick the competitions you want to win.",
       "Register, pay any fee and keep your confirmation."
     ],
     "faqHeading": "Quick answers",
     "unstopKicker": "Updates",
-    "unstopHeading": "Competitions run on Unstop.",
-    "unstopBody": "Once you have registered, keep an eye on your competition's Unstop page. Shortlists, schedules and any changes are posted there first."
+    "unstopHeading": "Know when you are up.",
+    "unstopBody": "Once you have registered, your competition's Unstop page is the one to watch. Shortlists, schedules and any changes go up there first, so keep checking it and you will know when your round is on."
   },
   "events": {
     "title": "Events | Imperium {year}",
-    "description": "Competitions at Imperium {year}, MDI Gurgaon: cases, simulations, quizzes and debates. Registration runs on Unstop.",
+    "description": "Competitions at Imperium {year}, MDI Gurgaon: cases, simulations, quizzes and debates that give you something to play for all day. Registration runs on Unstop.",
     "kicker": "By day",
     "h1": "Events",
-    "subhead": "Cases, simulations, quizzes and debates.",
-    "intro": "Pick what suits your team across three days, 29 to 31 January. Read the rules and team size on Unstop, then register and pay there. MDI clubs and committees host every competition, from marketing and finance to operations, strategy and HR.",
+    "subhead": "Something to play for, all day long.",
+    "intro": "Whatever you are good at, there is a competition here that will test it. Take apart a case, run a simulation, argue your side in a debate or race through a quiz, all against teams who came to win. MDI's clubs and committees host every one of them, from marketing and finance to operations, strategy and HR. Pick the one you know you can win, or the one that scares you a little.",
     "timelineKicker": "Timeline",
     "timelineHeading": "Three days, frame by frame",
     "listHeading": "All competitions",
     "noMatch": "No events match. Clear filters and try again.",
-    "footerNote": "Dates, times and rules for every competition are on Unstop.",
+    "footerNote": "Dates, times and rules for every competition go up on Unstop.",
     "cardCta": "View on Unstop",
     "comingBox": "More events are on the way.",
-    "empty": "It will show up on Instagram first.",
+    "empty": "Be the first to see them.",
     "emptyCta": "Follow Imperium on Instagram",
     "dayTba": "Day to be announced",
     "chipAll": "All"
   },
   "nautica": {
     "title": "Nautica | Imperium {year}",
-    "description": "Nautica is MDI Gurgaon's flagship case competition at Imperium. Quiz, simulation and case.",
+    "description": "Nautica is MDI Gurgaon's flagship case competition at Imperium. Beat the quiz, run a company in a real-time simulation and convince the judges.",
     "kicker": "The flagship",
     "h1": "Nautica",
-    "subhead": "MDI Gurgaon's flagship case competition. Quiz, simulation, case. One winner.",
+    "subhead": "Three rounds, one title, and every decision is yours.",
     "intro": {
-      "heading": "About Nautica.",
-      "p1": "Teams from B-schools across India take on Nautica, MDI Gurgaon's flagship case competition. It is the flagship of Imperium too, with three rounds that each test something different."
+      "heading": "Could you run a company?",
+      "p1": "Nautica lets you find out. MDI Gurgaon's flagship case competition puts your team up against B-schools from across India over three rounds, and each one asks for something different: speed in the quiz, judgement in the simulation, and the nerve to face the judges at the end. You will disagree with your teammates, change your plan halfway and feel every minute of it."
     },
     "stageNote": "Format on Unstop",
     "eligibilityHeading": "Who can enter",
-    "eligibilityBody": "Who can enter and how big a team can be are set out on the Nautica page on Unstop. Read it before you sign up, and have your team ready, because round one is a timed quiz.",
+    "eligibilityBody": "The Nautica page on Unstop tells you who can enter and how many people you need. Choose teammates you trust under pressure, because round one is a timed quiz and the clock will not wait for you to settle in.",
     "resultsHeading": "Shortlists and results",
-    "resultsBody": "Watch the Nautica page on Unstop after each round. That is where the shortlists go up, and where you find out whether your team is still in.",
+    "resultsBody": "The wait after each round is the hard part. Shortlists go up on the Nautica page on Unstop, so keep it open and find out if your team is through.",
     "prizesHeading": "Prizes",
-    "prizesBody": "Prize details for Nautica are listed on its Unstop page, along with the rules. Check both there before your team signs up.",
-    "prizesClosing": "Bring your team.",
+    "prizesBody": "Win, and your team takes the Nautica title. Prizes and rules are listed on the Nautica page on Unstop, so look there before you sign up.",
+    "prizesClosing": "Get your team together.",
     "lastWinners": "Last edition's winners: {winner}."
   },
   "showstoppers": {
     "title": "Showstoppers | Imperium {year}",
-    "description": "Three nights at MDI Gurgaon during Imperium {year}. One headline event each evening, and artist night on Day 3.",
+    "description": "Three nights to celebrate at Imperium {year}, MDI Gurgaon: Prom Night, Neon Night, and Pro Night with a headline artist.",
     "kicker": "By night",
     "h1": "Showstoppers",
-    "subhead": "Three nights at MDI Gurgaon.",
-    "intro": "Every evening ends on one headline event, and the third is artist night. Dress up for Prom Night, glow through Neon Night and catch the headline artist on Pro Night.",
+    "subhead": "Three nights made to celebrate.",
+    "intro": "After a day of competing, you have earned a night out. Dress up for Prom Night and stay on the dance floor. Come back in your brightest colours for Neon Night, when the campus glows. Then Pro Night brings a headline artist to the stage, and all you have to do is sing along.",
     "spotKicker": "Lights out",
     "spotHeading": "Find the stage",
     "spotBody": "Move the light to find all three nights.",
@@ -123,24 +123,24 @@
   },
   "sponsors": {
     "title": "Sponsors | Imperium {year}",
-    "description": "Partners of Imperium {year} at MDI Gurgaon, and how to become one.",
+    "description": "Partner with Imperium {year} at MDI Gurgaon, and meet students where they compete by day and celebrate by night.",
     "kicker": "Backed by",
     "h1": "Sponsors",
-    "subhead": "Partners of Imperium {year}.",
-    "intro": "These brands join Imperium on the MDI campus from 29 to 31 January. Find them among the competitions by day and the performances after dark.",
-    "introEmpty": "Imperium runs from 29 to 31 January on the MDI campus in Gurugram, with competitions by day and performances after dark. Brands can be part of both.",
+    "subhead": "Put your brand in the frame.",
+    "intro": "These brands are part of the three days with you. Look out for them at the competitions by day and at the celebrations after dark, from 29 to 31 January at MDI Gurgaon.",
+    "introEmpty": "Students come to Imperium to compete, cheer and celebrate, and for three days they do it all on one campus. Imperium wants its partners in the middle of that, at the competitions by day and at the celebrations after dark. From 29 to 31 January, your brand can be part of what they remember.",
     "all": "All",
     "dayHeading": "Day {n} partners",
     "rolling": "Partners",
     "partnerHeading": "Partner with Imperium.",
-    "partnerBody": "Tell Imperium what your brand wants from the festival, and ask for the 2027 partnership deck at {email}. Imperium runs from 29 to 31 January at MDI Gurgaon.",
+    "partnerBody": "Tell Imperium who you want to meet and what you would like to do. Write to {email} for the 2027 partnership deck, and find the part of the three days that suits your brand.",
     "partnerCta": "Email Imperium"
   },
   "gallery": {
     "title": "Gallery | Imperium",
-    "description": "Photographs from past editions of Imperium at MDI Gurgaon.",
+    "description": "Photographs from Imperium at MDI Gurgaon: competitions, matches, stages and crowds.",
     "h1": "Gallery",
-    "subhead": "Stages, crowds and lights of Imperium.",
+    "subhead": "See what three days of Imperium feel like.",
     "nauticaHeading": "Nautica {year}",
     "credit": "Photos by {names}",
     "empty": "Photographs from Imperium are on the way.",
@@ -156,47 +156,47 @@
   },
   "club": {
     "title": "About Imperium | MDI Gurgaon",
-    "description": "The annual flagship festival of MDI Gurgaon. Management, culture and sport.",
+    "description": "Imperium is MDI Gurgaon's annual flagship festival of management, culture and sport. Read what it sets out to do, and meet the team behind it.",
     "h1": "About Imperium",
     "ctaTeam": "Meet the team",
-    "subhead": "The annual flagship festival of MDI Gurgaon.",
+    "subhead": "MDI Gurgaon's annual flagship festival, and what it sets out to do.",
     "who": {
       "kicker": "01 · What Imperium is",
       "heading": "Management, culture and sport.",
-      "p1": "Imperium is MDI Gurgaon's flagship annual festival, celebrating the spirit of management, culture and sports. With a legacy of 25 editions, it brings three days of competitions, sport, culture and live performances to MDI Gurgaon."
+      "p1": "Imperium is MDI Gurgaon's annual flagship festival, celebrating the spirit of management, culture and sport. For three days the campus is yours to compete, play and perform. For three nights it is yours to celebrate. Whatever brings you here, Imperium wants you to find something you will still be talking about on the way home."
     },
     "why": {
-      "kicker": "02 · On stage",
-      "heading": "On the MDI stage.",
-      "body": "When the competition rooms close, the stage takes over with music and comedy. Imperium runs three evenings, each ending on one headline event, and Day 3 is artist night."
+      "kicker": "02 · What it sets out to do",
+      "heading": "Test yourself. Then celebrate.",
+      "body": "MDI Gurgaon wants you to take what you know out of the classroom and try it on people who will push back. You will walk into a round nervous, argue with your teammates, find the answer with a minute to go and walk out grinning. Then there is a night waiting, because a day like that deserves one."
     },
     "story": {
-      "kicker": "03 · 25 editions",
-      "heading": "Every edition, a new theme.",
-      "p1": "Every edition of Imperium takes a theme that runs through its three days, from the stage to the campus around it. Next comes Life in Frames, for three days from 29 to 31 January 2027."
+      "kicker": "03 · The theme",
+      "heading": "Life in Frames.",
+      "p1": "Think of the moments from college you replay in your head: the idea that worked at the last minute, the friend who cheered the loudest, the song everyone knew. Life in Frames is about moments like those. From 29 to 31 January 2027, Imperium wants to fill three days with them. Lights, camera, and a fair amount of chaos."
     }
   },
   "team": {
     "title": "Our team | Imperium",
     "people": {
       "kicker": "04 · The people",
-      "heading": "The 2027 team.",
-      "p1": "Five verticals are putting the 2027 edition together: Marketing, Sponsorship, Nautica, Event Management, and Creativity and Design. Each owns a part of the three days, from bringing in partners to building Nautica and designing what you see on campus."
+      "heading": "Meet the 2027 team.",
+      "p1": "Behind every round, every light and every poster at Imperium is someone on this page. Five verticals run the 2027 edition: Marketing, Sponsorship, Nautica, Event Management, and Creativity and Design. Between them they bring in the partners, build Nautica, run the events and design what you see on campus."
     },
     "seniorHeading": "Senior Team",
     "juniorHeading": "Junior Team",
     "groupLines": {
-      "Sponsorship": "Brings in sponsors and partners.",
-      "Event Management": "Plans the schedule and runs the events.",
-      "Marketing": "Gets the word out.",
-      "Creativity and Design": "Designs the posters, stage and identity.",
-      "Nautica": "Builds and runs the flagship competition."
+      "Sponsorship": "Finds the partners who help make it happen.",
+      "Event Management": "Plans the three days and keeps them running.",
+      "Marketing": "Makes sure you hear about it.",
+      "Creativity and Design": "Designs what you see, from the posters to the stage.",
+      "Nautica": "Builds the flagship competition and runs every round."
     },
     "pending": "The 2027 team will be announced soon.",
     "next": {
       "kicker": "05 · Get in touch",
-      "heading": "Contact the team.",
-      "body": "For events, sponsorship or press, send the team an email. Brands can ask for the partnership deck, and anyone entering a competition can send questions about the 2027 edition to the same address.",
+      "heading": "Ask the team.",
+      "body": "Have a question about a competition, a story to write or a partnership in mind? Email the team and they will point you the right way. Brands can ask for the 2027 partnership deck at the same address.",
       "cta": "Email Imperium",
       "ctaFallback": "Message Imperium on Instagram"
     }

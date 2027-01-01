@@ -5,7 +5,6 @@
 3. Set `currentEdition` in `content/site.json`.
 4. In `src/pages/[year]/*.astro` the `getStaticPaths` already reads `currentEdition`. No template change is needed.
 5. Keep the old year's `gallery.json`. The Gallery page shows every year that has photos, newest first.
-   The edition count counts finished editions (25 before 2027): add one in `content/pages.json` (search "editions").
 6. Update the short links in `public/_redirects`.
 7. Run `npm run build && npm run check`.
 
